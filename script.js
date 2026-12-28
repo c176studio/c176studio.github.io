@@ -1,20 +1,59 @@
 /* ==========================================================================
  * 秦康民 · c176 — Personal Resume & Audio Portfolio Interactions
- * Performance-First Audio Engine:
- * - Smart idle & pointerenter prefetch + in-memory Blob cache for 30s previews
- * - Progressive HTTP Range streaming for full tracks (zero waiting for full file)
- * - 60fps requestAnimationFrame scrubber + live buffered range indicator
- * - Explicit buffering spinner + error recovery + Media Session API + shortcuts
- * - Dual-purpose (求职面试 / 项目接单) contact form switcher
+ * Apple-grade Motion & Audio Engine:
+ * - Living multi-harmonic acoustic wave Hero canvas (reactive to pointer & real audio)
+ * - Scroll-driven Hero depth parallax, Liquid Glass topbar morph, gliding nav pill
+ * - Staggered scroll-reveals, metric count-ups, anodized card sheen, EQ560 3D tilt
+ * - Performance-first audio: smart idle/hover Blob prefetch + HTTP Range full streaming
+ * - Live Web Audio API AnalyserNode driving EQ bars & Hero waves (with smooth fallback)
  * ========================================================================== */
 
 (() => {
   'use strict';
 
-  /* ---------- 1. Navigation Active State & Mobile Menu ---------- */
+  const prefersReducedMotion = Boolean(
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+  const darkSchemeQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  /* ---------- 1. Topbar Scroll Morph, Scroll Progress & Gliding Nav Pill ---------- */
+  const topbar = document.getElementById('topbar');
+  const scrollProgress = document.getElementById('scrollProgress');
+  const heroParallax = document.getElementById('heroParallax');
+  const desktopNav = document.getElementById('desktopNav');
+  const navIndicator = document.getElementById('navIndicator');
+  const desktopNavLinks = Array.from(document.querySelectorAll('#desktopNav .nav__link'));
   const navToggle = document.getElementById('navToggle');
   const mobileMenu = document.getElementById('mobileMenu');
   const allNavLinks = document.querySelectorAll('.nav__link, .mobile-menu__link');
+
+  function moveNavIndicator(targetLink) {
+    if (!desktopNav || !navIndicator) return;
+    if (!targetLink) {
+      navIndicator.classList.remove('is-visible');
+      return;
+    }
+    const navRect = desktopNav.getBoundingClientRect();
+    const linkRect = targetLink.getBoundingClientRect();
+    if (!linkRect.width) return;
+    navIndicator.style.width = `${linkRect.width}px`;
+    navIndicator.style.transform = `translate3d(${linkRect.left - navRect.left}px, -50%, 0)`;
+    navIndicator.classList.add('is-visible');
+  }
+
+  let currentActiveNav = null;
+  desktopNavLinks.forEach((link) => {
+    link.addEventListener('pointerenter', () => moveNavIndicator(link));
+  });
+  desktopNav?.addEventListener('pointerleave', () => moveNavIndicator(currentActiveNav));
+
+  window.addEventListener(
+    'resize',
+    () => {
+      if (currentActiveNav) moveNavIndicator(currentActiveNav);
+    },
+    { passive: true }
+  );
 
   function closeMobileMenu() {
     if (!navToggle || !mobileMenu) return;
@@ -41,20 +80,156 @@
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
           const id = '#' + entry.target.id;
+          let matchedDesktop = null;
           allNavLinks.forEach((a) => {
             const match = a.getAttribute('href') === id;
             a.classList.toggle('is-active', match);
-            if (match) a.setAttribute('aria-current', 'location');
-            else a.removeAttribute('aria-current');
+            if (match) {
+              a.setAttribute('aria-current', 'location');
+              if (a.classList.contains('nav__link')) matchedDesktop = a;
+            } else {
+              a.removeAttribute('aria-current');
+            }
           });
+          currentActiveNav = matchedDesktop;
+          moveNavIndicator(matchedDesktop);
         });
       },
-      { rootMargin: '-35% 0px -55% 0px' }
+      { rootMargin: '-32% 0px -56% 0px' }
     );
     sections.forEach((sec) => sectionObserver.observe(sec));
   }
 
-  /* ---------- 2. Works Category Segmented Filter ---------- */
+  // Smooth GPU-only scroll choreography (topbar morph + hairline progress + Hero depth)
+  let scrollTicking = false;
+  function updateScrollEffects() {
+    scrollTicking = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+
+    if (topbar) {
+      topbar.classList.toggle('is-scrolled', y > 20);
+    }
+
+    if (scrollProgress) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, y / maxScroll));
+      scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    if (heroParallax && !prefersReducedMotion) {
+      if (y < 640) {
+        const p = Math.min(1, Math.max(0, y / 520));
+        const scale = 1 - p * 0.042;
+        const shiftY = -p * 26;
+        const opacity = 1 - p * 0.65;
+        heroParallax.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
+        heroParallax.style.opacity = opacity.toFixed(3);
+      } else {
+        heroParallax.style.opacity = '0.35';
+      }
+    }
+  }
+
+  window.addEventListener(
+    'scroll',
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollEffects);
+      }
+    },
+    { passive: true }
+  );
+  updateScrollEffects();
+
+  /* ---------- 2. Apple-Style Scroll Reveals & Metric Count-Up ---------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && revealEls.length) {
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('is-revealed');
+          revealObserver.unobserve(entry.target);
+        });
+      },
+      { rootMargin: '0px 0px -54px 0px', threshold: 0.06 }
+    );
+    revealEls.forEach((el) => revealObserver.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-revealed'));
+  }
+
+  // Metric Count-up (55.6 万, 50 强, 1529)
+  const metricEls = document.querySelectorAll('.metric-num[data-count-to]');
+  if (!prefersReducedMotion && 'IntersectionObserver' in window && metricEls.length) {
+    const metricObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target;
+          metricObserver.unobserve(el);
+          const target = parseFloat(el.dataset.countTo || '0');
+          const decimals = parseInt(el.dataset.decimals || '0', 10);
+          const suffix = el.dataset.suffix || '';
+          const duration = 680;
+          const start = performance.now();
+
+          function step(now) {
+            const t = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - t, 3);
+            const val = target * eased;
+            el.textContent = (decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString()) + suffix;
+            if (t < 1) requestAnimationFrame(step);
+            else el.textContent = (decimals > 0 ? target.toFixed(decimals) : Math.round(target).toString()) + suffix;
+          }
+          requestAnimationFrame(step);
+        });
+      },
+      { threshold: 0.35 }
+    );
+    metricEls.forEach((el) => metricObserver.observe(el));
+  }
+
+  /* ---------- 3. Anodized Specular Card Sheen & EQ560 3D Tilt ---------- */
+  const finePointer = Boolean(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  if (finePointer && !prefersReducedMotion) {
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+          card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+        },
+        { passive: true }
+      );
+    });
+
+    const pluginTilt = document.getElementById('pluginTilt');
+    const pluginFrame = pluginTilt?.querySelector('.plugin-showcase__frame');
+    if (pluginTilt && pluginFrame) {
+      pluginTilt.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = pluginTilt.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          pluginFrame.style.setProperty('--rx', `${(-ny * 6).toFixed(2)}deg`);
+          pluginFrame.style.setProperty('--ry', `${(nx * 6).toFixed(2)}deg`);
+          pluginFrame.style.setProperty('--gx', `${((nx + 0.5) * 100).toFixed(1)}%`);
+          pluginFrame.style.setProperty('--gy', `${((ny + 0.5) * 100).toFixed(1)}%`);
+        },
+        { passive: true }
+      );
+      pluginTilt.addEventListener('pointerleave', () => {
+        pluginFrame.style.setProperty('--rx', '0deg');
+        pluginFrame.style.setProperty('--ry', '0deg');
+      });
+    }
+  }
+
+  /* ---------- 4. Works Category Segmented Filter ---------- */
   const filterBtns = document.querySelectorAll('#works .segmented__btn');
   const workCards = Array.from(document.querySelectorAll('.work-card'));
   const worksEmpty = document.getElementById('worksEmpty');
@@ -86,14 +261,48 @@
     });
   });
 
-  /* ---------- 3. Performance-First Audio Engine ---------- */
+  /* ---------- 5. Performance-First Audio Engine + Live Web Audio Analyser ---------- */
   const audio = new Audio();
   audio.preload = 'metadata';
+
+  let audioCtx = null;
+  let analyser = null;
+  let freqData = null;
+  let webAudioReady = false;
+  let audioEnergy = 0; // 0..1 smoothed real-time audio energy shared with Hero acoustic waves
+
+  function ensureWebAudio() {
+    if (webAudioReady) {
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return;
+    }
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      const source = audioCtx.createMediaElementSource(audio);
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      analyser.smoothingTimeConstant = 0.78;
+      source.connect(analyser);
+      analyser.connect(audioCtx.destination);
+      freqData = new Uint8Array(analyser.frequencyBinCount);
+      webAudioReady = true;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+    } catch (_) {
+      webAudioReady = false;
+    }
+  }
 
   const dock = document.getElementById('playerDock');
   const dockCover = document.getElementById('dockCover');
   const dockTitle = document.getElementById('dockTitle');
   const dockSub = document.getElementById('dockSub');
+  const dockEqBars = document.getElementById('dockEqBars');
   const dockPlayBtn = document.getElementById('dockPlayBtn');
   const dockPrevBtn = document.getElementById('dockPrevBtn');
   const dockNextBtn = document.getElementById('dockNextBtn');
@@ -155,7 +364,6 @@
     return promise;
   }
 
-  // Warm the first preview silently when #works approaches the viewport
   const worksSection = document.getElementById('works');
   if (worksSection && !saveData && 'IntersectionObserver' in window) {
     const warmObserver = new IntersectionObserver(
@@ -173,7 +381,6 @@
     warmObserver.observe(worksSection);
   }
 
-  // Prefetch a card's 30s preview on pointer hover / focus / touchstart
   workCards.forEach((card) => {
     const previewUrl = card.dataset.preview;
     if (!previewUrl) return;
@@ -213,6 +420,63 @@
       });
       navigator.mediaSession.playbackState = audio.paused ? 'paused' : 'playing';
     } catch (_) {}
+  }
+
+  function updateLiveEqBars(now) {
+    if (audio.paused || isLoading || prefersReducedMotion) {
+      audioEnergy *= 0.88;
+      return;
+    }
+
+    let levels = [0.35, 0.65, 0.5, 0.4];
+    if (analyser && freqData) {
+      analyser.getByteFrequencyData(freqData);
+      const b0 = (freqData[1] + freqData[2]) / 510;
+      const b1 = (freqData[4] + freqData[6]) / 510;
+      const b2 = (freqData[9] + freqData[12]) / 510;
+      const b3 = (freqData[15] + freqData[18]) / 510;
+      const sum = b0 + b1 + b2 + b3;
+      if (sum > 0.02) {
+        levels = [
+          Math.max(0.22, Math.min(1, b0 * 1.25)),
+          Math.max(0.22, Math.min(1, b1 * 1.35)),
+          Math.max(0.22, Math.min(1, b2 * 1.45)),
+          Math.max(0.22, Math.min(1, b3 * 1.6)),
+        ];
+        audioEnergy += (Math.min(1, sum / 2.2) - audioEnergy) * 0.22;
+      } else {
+        const t = now * 0.006;
+        levels = [
+          0.32 + 0.45 * Math.abs(Math.sin(t * 1.1)),
+          0.38 + 0.52 * Math.abs(Math.sin(t * 1.45 + 1.2)),
+          0.30 + 0.50 * Math.abs(Math.sin(t * 1.85 + 2.4)),
+          0.25 + 0.42 * Math.abs(Math.sin(t * 1.25 + 3.6)),
+        ];
+        audioEnergy += (0.45 - audioEnergy) * 0.1;
+      }
+    } else {
+      const t = now * 0.006;
+      levels = [
+        0.32 + 0.45 * Math.abs(Math.sin(t * 1.1)),
+        0.38 + 0.52 * Math.abs(Math.sin(t * 1.45 + 1.2)),
+        0.30 + 0.50 * Math.abs(Math.sin(t * 1.85 + 2.4)),
+        0.25 + 0.42 * Math.abs(Math.sin(t * 1.25 + 3.6)),
+      ];
+      audioEnergy += (0.45 - audioEnergy) * 0.1;
+    }
+
+    const applyBars = (container) => {
+      if (!container) return;
+      const bars = container.children;
+      for (let i = 0; i < bars.length && i < levels.length; i++) {
+        bars[i].style.transform = `scaleY(${levels[i].toFixed(3)})`;
+      }
+    };
+
+    applyBars(dockEqBars);
+    if (activeCard) {
+      applyBars(activeCard.querySelector('.eq-bars'));
+    }
   }
 
   function updateCardLabels() {
@@ -278,9 +542,10 @@
     const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : knownDur;
     const cur = audio.currentTime || 0;
     const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
-    const bufPct = previewBlobCache.has(activeCard.dataset.preview) && activeMode === 'preview'
-      ? 100
-      : getBufferedPct(dur);
+    const bufPct =
+      previewBlobCache.has(activeCard.dataset.preview) && activeMode === 'preview'
+        ? 100
+        : getBufferedPct(dur);
 
     if (!isSeeking) {
       if (dockScrubber) dockScrubber.value = pct;
@@ -305,12 +570,14 @@
       cancelAnimationFrame(rafId);
       rafId = 0;
     }
+    audioEnergy = 0;
   }
 
   function startRaf() {
     if (rafId || audio.paused || document.hidden) return;
-    const tick = () => {
+    const tick = (now) => {
       syncTimeUI();
+      updateLiveEqBars(now);
       if (!audio.paused && !document.hidden) {
         rafId = requestAnimationFrame(tick);
       } else {
@@ -328,6 +595,8 @@
   async function loadAndPlay(card, mode, autoPlay = true) {
     const rawSrc = mode === 'full' ? card.dataset.full : card.dataset.preview;
     if (!rawSrc) return;
+
+    if (autoPlay) ensureWebAudio();
 
     const reqId = ++loadRequestId;
     const changedTrack = activeCard !== card;
@@ -348,13 +617,11 @@
       if (dockDuration) dockDuration.textContent = knownDur > 0 ? formatTime(knownDur) : '--:--';
       updateCardLabels();
 
-      // Use cached Blob URL immediately for 30s previews when available; otherwise stream progressively
       let resolvedSrc = rawSrc;
       if (mode === 'preview') {
         if (previewBlobCache.has(rawSrc)) {
           resolvedSrc = previewBlobCache.get(rawSrc);
         } else if (!saveData) {
-          // Kick off background cache while letting audio stream directly without delay
           prefetchPreview(rawSrc);
         }
       }
@@ -372,7 +639,6 @@
           loadError = false;
           updateCardLabels();
           startRaf();
-          // Opportunistically pre-warm the next track's preview after current track starts playing
           warmAdjacentPreview(card);
         }
       } catch (err) {
@@ -401,11 +667,15 @@
   function togglePlayForCard(card) {
     if (activeCard === card && audio.src && !loadError) {
       if (audio.paused) {
-        audio.play().then(() => {
-          isLoading = false;
-          updateCardLabels();
-          startRaf();
-        }).catch(() => {});
+        ensureWebAudio();
+        audio
+          .play()
+          .then(() => {
+            isLoading = false;
+            updateCardLabels();
+            startRaf();
+          })
+          .catch(() => {});
       } else {
         audio.pause();
         stopRaf();
@@ -511,7 +781,6 @@
     updateCardLabels();
   });
 
-  // Audio lifecycle events
   audio.addEventListener('waiting', () => {
     if (!activeCard) return;
     isLoading = true;
@@ -557,7 +826,6 @@
     updateCardLabels();
   });
 
-  // Wire OS Media Session controls (macOS Now Playing / iOS Lock Screen / media keys)
   if ('mediaSession' in navigator) {
     try {
       navigator.mediaSession.setActionHandler('play', () => {
@@ -577,7 +845,143 @@
     } catch (_) {}
   }
 
-  /* ---------- 4. Dual-Purpose Contact Form Switcher & Submit ---------- */
+  /* ---------- 6. Living Acoustic Wave Hero Canvas (Auto-Pauses Offscreen) ---------- */
+  const heroSection = document.getElementById('home');
+  const heroCanvas = document.getElementById('heroCanvas');
+  if (heroCanvas && heroSection) {
+    const ctx = heroCanvas.getContext('2d');
+    let heroVisible = true;
+    let waveRaf = 0;
+    let cw = 0;
+    let ch = 0;
+    let pointerX = 0.5;
+    let pointerY = 0.5;
+    let smoothX = 0.5;
+    let smoothY = 0.5;
+    let phase = 0;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = heroSection.getBoundingClientRect();
+      cw = rect.width;
+      ch = rect.height;
+      heroCanvas.width = Math.max(1, Math.floor(cw * dpr));
+      heroCanvas.height = Math.max(1, Math.floor(ch * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function drawAcousticWaves(staticFrame = false) {
+      if (!ctx || !cw || !ch) return;
+      ctx.clearRect(0, 0, cw, ch);
+
+      const isDark = Boolean(darkSchemeQuery && darkSchemeQuery.matches);
+      smoothX += (pointerX - smoothX) * 0.05;
+      smoothY += (pointerY - smoothY) * 0.05;
+      if (!staticFrame) {
+        phase += 0.011 + audioEnergy * 0.024;
+      }
+
+      const centerY = ch * 0.46 + (smoothY - 0.5) * 18;
+      const waves = [
+        { amp: 24, freq: 0.0046, speed: 1.0, width: 1.5, alpha: isDark ? 0.28 : 0.16, color: isDark ? '10,132,255' : '0,113,227' },
+        { amp: 17, freq: 0.0068, speed: -0.78, width: 1.2, alpha: isDark ? 0.22 : 0.12, color: isDark ? '100,210,255' : '45,125,235' },
+        { amp: 32, freq: 0.0032, speed: 0.56, width: 1.1, alpha: isDark ? 0.16 : 0.09, color: isDark ? '94,92,230' : '88,86,214' },
+        { amp: 12, freq: 0.0092, speed: 1.35, width: 1.0, alpha: isDark ? 0.14 : 0.08, color: isDark ? '180,218,255' : '0,91,193' },
+      ];
+
+      const step = cw < 640 ? 10 : 8;
+      const boost = 1 + audioEnergy * 1.15;
+
+      waves.forEach((w, idx) => {
+        ctx.beginPath();
+        const grad = ctx.createLinearGradient(0, 0, cw, 0);
+        grad.addColorStop(0, `rgba(${w.color}, 0)`);
+        grad.addColorStop(0.22, `rgba(${w.color}, ${w.alpha})`);
+        grad.addColorStop(0.5, `rgba(${w.color}, ${(w.alpha * 1.25).toFixed(3)})`);
+        grad.addColorStop(0.78, `rgba(${w.color}, ${w.alpha})`);
+        grad.addColorStop(1, `rgba(${w.color}, 0)`);
+
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = w.width;
+
+        for (let x = 0; x <= cw; x += step) {
+          const normX = x / cw;
+          // Smooth bell-curve envelope peaking gently across center & cursor X
+          const distCenter = (normX - 0.5) * 2;
+          const envelope = Math.exp(-distCenter * distCenter * 2.2);
+          const pointerPull = Math.exp(-Math.pow((normX - smoothX) * 3.5, 2)) * 8;
+          const y =
+            centerY +
+            Math.sin(x * w.freq + phase * w.speed + idx * 1.4) * (w.amp * boost + pointerPull) * envelope +
+            Math.sin(x * w.freq * 2.1 - phase * 0.65) * (w.amp * 0.28 * boost) * envelope;
+
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+    }
+
+    function loopWave() {
+      if (!heroVisible || document.hidden || prefersReducedMotion) {
+        waveRaf = 0;
+        return;
+      }
+      drawAcousticWaves(false);
+      waveRaf = requestAnimationFrame(loopWave);
+    }
+
+    function startWave() {
+      if (prefersReducedMotion) {
+        drawAcousticWaves(true);
+        return;
+      }
+      if (!waveRaf && heroVisible && !document.hidden) {
+        waveRaf = requestAnimationFrame(loopWave);
+      }
+    }
+
+    resizeCanvas();
+    startWave();
+
+    window.addEventListener(
+      'resize',
+      () => {
+        resizeCanvas();
+        if (prefersReducedMotion) drawAcousticWaves(true);
+      },
+      { passive: true }
+    );
+
+    if (finePointer) {
+      heroSection.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          pointerX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          pointerY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+        },
+        { passive: true }
+      );
+    }
+
+    if ('IntersectionObserver' in window) {
+      const heroVisObs = new IntersectionObserver(
+        (entries) => {
+          heroVisible = entries.some((e) => e.isIntersecting);
+          if (heroVisible) startWave();
+        },
+        { threshold: 0.02 }
+      );
+      heroVisObs.observe(heroSection);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && heroVisible) startWave();
+    });
+  }
+
+  /* ---------- 7. Dual-Purpose Contact Form Switcher & Submit ---------- */
   const inquiryBtns = document.querySelectorAll('[data-inquiry]');
   const inquiryIntent = document.getElementById('inquiryIntent');
   const labelMeta = document.getElementById('labelMeta');
@@ -672,7 +1076,7 @@
     if (e.target === contactModal) closeContactModal();
   });
 
-  /* ---------- 5. Keyboard Shortcuts ---------- */
+  /* ---------- 8. Keyboard Shortcuts ---------- */
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       closeContactModal();
@@ -705,7 +1109,7 @@
     }
   });
 
-  /* ---------- 6. Copy Email to Clipboard ---------- */
+  /* ---------- 9. Copy Email to Clipboard ---------- */
   document.querySelectorAll('.copyable').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const text = btn.dataset.copy || btn.textContent.trim();
