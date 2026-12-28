@@ -1,257 +1,355 @@
-/* =================================================================
- * c176 · Mixing Portfolio — 交互逻辑
- * ================================================================= */
+/* ==========================================================================
+ * c176 — Personal Audio Portfolio Interactions
+ * - Single-instance audio engine synced across cards & Liquid Glass player dock
+ * - Preview (30s) <-> Full track seamless switch
+ * - Segmented category filter, mobile navigation drawer, contact sheet + clipboard
+ * ========================================================================== */
 
-/* ---------- 1. 数字递增动画 ---------- */
-function animateNumber(el) {
-  const target = parseInt(el.dataset.count, 10) || 0;
-  const duration = 1500;
-  const start = performance.now();
-  function step(now) {
-    const t = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3);
-    el.textContent = Math.round(target * eased);
-    if (t < 1) requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
-const numObserver = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) {
-      animateNumber(e.target);
-      numObserver.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.5 });
-document.querySelectorAll('.meta-num').forEach((el) => numObserver.observe(el));
-
-/* ---------- 2. 导航高亮 + 平滑滚动 ---------- */
-const navLinks = document.querySelectorAll('.nav__links a');
-navLinks.forEach((a) => {
-  a.addEventListener('click', (e) => {
-    e.preventDefault();
-    const id = a.getAttribute('href');
-    document.querySelector(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-});
-
-const sections = document.querySelectorAll('section[id]');
-const navObserver = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) {
-      const id = '#' + e.target.id;
-      navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === id));
-    }
-  });
-}, { rootMargin: '-40% 0px -50% 0px' });
-sections.forEach((s) => navObserver.observe(s));
-
-/* ---------- 3. Hero 频谱动画(Canvas) ---------- */
 (() => {
-  const canvas = document.getElementById('spectrum');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-  let w, h, bars;
-  const BAR_COUNT = 64;
+  'use strict';
 
-  function resize() {
-    const dpr = window.devicePixelRatio || 1;
-    w = canvas.clientWidth;
-    h = canvas.clientHeight;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.scale(dpr, dpr);
+  /* ---------- 1. Navigation Active State & Mobile Menu ---------- */
+  const navToggle = document.getElementById('navToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const allNavLinks = document.querySelectorAll('.nav__link, .mobile-menu__link');
+
+  function closeMobileMenu() {
+    if (!navToggle || !mobileMenu) return;
+    navToggle.setAttribute('aria-expanded', 'false');
+    navToggle.setAttribute('aria-label', '打开导航菜单');
+    mobileMenu.hidden = true;
   }
-  resize();
-  window.addEventListener('resize', resize);
 
-  bars = Array.from({ length: BAR_COUNT }, () => Math.random());
-  let phase = 0;
-  function frame() {
-    ctx.clearRect(0, 0, w, h);
-    phase += 0.025;
-    const cx = w / 2, cy = h * 0.65;
-    const radius = Math.min(w, h) * 0.18;
-    const barW = 3;
-    const gap = (Math.PI * 2 * radius) / BAR_COUNT;
-    for (let i = 0; i < BAR_COUNT; i++) {
-      const angle = (i / BAR_COUNT) * Math.PI * 2 - Math.PI / 2;
-      // 模拟频谱 — 多个正弦叠加 + 缓动
-      const v =
-        Math.sin(phase * 2 + i * 0.3) * 0.3 +
-        Math.sin(phase * 3.7 + i * 0.15) * 0.25 +
-        Math.sin(phase * 5.1 + i * 0.5) * 0.15;
-      const amp = (v + 0.7) * 30 + Math.random() * 6;
-      const x1 = cx + Math.cos(angle) * radius;
-      const y1 = cy + Math.sin(angle) * radius;
-      const x2 = cx + Math.cos(angle) * (radius + amp);
-      const y2 = cy + Math.sin(angle) * (radius + amp);
-      // 颜色:青→粉渐变
-      const t = i / BAR_COUNT;
-      const r = Math.round(40 + (255 - 40) * t);
-      const g = Math.round(224 - (224 - 45) * t);
-      const b = Math.round(196 - (196 - 138) * t);
-      ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.85)`;
-      ctx.lineWidth = barW;
-      ctx.lineCap = 'round';
-      ctx.shadowColor = `rgba(${r}, ${g}, ${b}, 0.6)`;
-      ctx.shadowBlur = 8;
-      ctx.beginPath();
-      ctx.moveTo(x1, y1);
-      ctx.lineTo(x2, y2);
-      ctx.stroke();
-    }
-    ctx.shadowBlur = 0;
-    requestAnimationFrame(frame);
-  }
-  frame();
-})();
+  navToggle?.addEventListener('click', () => {
+    const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? '打开导航菜单' : '关闭导航菜单');
+    mobileMenu.hidden = isOpen;
+  });
 
-/* ---------- 4. 作品分类切换 ---------- */
-const tabs = document.querySelectorAll('.works__tabs .tab');
-const tracks = document.querySelectorAll('.works__grid .track');
-tabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
-    tabs.forEach((t) => t.classList.remove('is-active'));
-    tab.classList.add('is-active');
-    const cat = tab.dataset.cat;
-    tracks.forEach((tr) => {
-      const show = cat === 'all' || tr.dataset.cat.split(' ').includes(cat);
-      tr.classList.toggle('is-hidden', !show);
+  allNavLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      closeMobileMenu();
     });
   });
-});
 
-/* ---------- 5. Before/After 模态框 ---------- */
-// 在这里绑定你的对比音频文件:键名对应 <button data-target="...">
-const baTracks = {
-  'pop-01':    { title: '深海蓝 (Demo) — Pop',     before: 'assets/pop-01-before.mp3',    after: 'assets/pop-01.mp3' },
-  'rock-01':   { title: 'Run the Night — Rock',    before: 'assets/rock-01-before.mp3',   after: 'assets/rock-01.mp3' },
-  'jazz-01':   { title: 'Blue Note Trio — Jazz',   before: 'assets/jazz-01-before.mp3',   after: 'assets/jazz-01.mp3' },
-  'classic-01':{ title: '弦乐四重奏 — Classical',   before: 'assets/classic-01-before.mp3',after: 'assets/classic-01.mp3' },
-};
-
-const modal = document.getElementById('baModal');
-const baTitle = document.getElementById('baTitle');
-const baBefore = document.getElementById('baBefore');
-const baAfter = document.getElementById('baAfter');
-let currentAudio = null;
-
-function playAudio(url) {
-  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-  if (!url) return;
-  const a = new Audio(url);
-  a.volume = 0.85;
-  a.play().catch(() => { /* 用户未交互,自动播放会被浏览器拦截,这是正常的 */ });
-  currentAudio = a;
-  a.addEventListener('ended', () => { currentAudio = null; });
-}
-
-function openBA(key) {
-  const t = baTracks[key];
-  if (!t) return;
-  baTitle.textContent = t.title + ' · Before / After';
-  baBefore.onclick = () => playAudio(t.before);
-  baAfter.onclick  = () => playAudio(t.after);
-  modal.classList.add('is-open');
-}
-function closeBA() {
-  modal.classList.remove('is-open');
-  if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-}
-document.querySelectorAll('.ba-btn').forEach((b) => {
-  b.addEventListener('click', () => openBA(b.dataset.target));
-});
-
-/* ---- 作品音频：预览版 ↔ 完整版切换 ---- */
-document.querySelectorAll('.track__full').forEach((link) => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const audio = link.closest('.track__info').querySelector('audio');
-    if (!audio) return;
-    const isPreview = audio.src.includes('_preview');
-    const newSrc = isPreview ? link.dataset.full : link.dataset.preview;
-    audio.pause();
-    audio.src = newSrc;
-    audio.load();
-    link.textContent = isPreview ? '⏸ 返回预览版' : '▶ 播放完整版';
-  });
-});
-document.getElementById('baClose').addEventListener('click', closeBA);
-modal.addEventListener('click', (e) => { if (e.target === modal) closeBA(); });
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeBA(); });
-
-/* ---------- 6. 联系表单 → 弹窗双通道(不依赖第三方) ---------- */
-const form = document.getElementById('contactForm');
-const formStatus = document.getElementById('formStatus');
-const contactModal = document.getElementById('contactModal');
-const contactClose = document.getElementById('contactClose');
-
-form?.addEventListener('submit', (e) => {
-  e.preventDefault();
-  // 1. 弹窗显示联系方式(不依赖任何邮件服务)
-  if (contactModal) {
-    contactModal.setAttribute('aria-hidden', 'false');
-    contactModal.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
+  const sections = document.querySelectorAll('main section[id]');
+  if ('IntersectionObserver' in window && sections.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = '#' + entry.target.id;
+          allNavLinks.forEach((a) => {
+            const match = a.getAttribute('href') === id;
+            a.classList.toggle('is-active', match);
+            if (match) a.setAttribute('aria-current', 'location');
+            else a.removeAttribute('aria-current');
+          });
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    );
+    sections.forEach((sec) => observer.observe(sec));
   }
-  // 2. 同时尝试静默提交到 FormSubmit(作为邮件备份,失败也无所谓)
-  try {
-    const data = Object.fromEntries(new FormData(form).entries());
-    const fd = new FormData();
-    fd.append('_subject', 'c176 studio · 新项目询价');
-    fd.append('_template', 'table');
-    fd.append('_captcha', 'false');
-    fd.append('name', data.name || '');
-    fd.append('contact', data.contact || '');
-    fd.append('project_type', data.type || '');
-    fd.append('deadline', data.deadline || '');
-    fd.append('message', data.msg || '');
-    fetch('https://formsubmit.co/ajax/914228146@qq.com', {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: fd
-    }).catch(() => {});
-  } catch (_) {}
-  form.reset();
-});
 
-contactClose?.addEventListener('click', () => {
-  contactModal?.classList.remove('is-open');
-  contactModal?.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-});
-contactModal?.addEventListener('click', (e) => {
-  if (e.target === contactModal) {
+  /* ---------- 2. Works Category Segmented Filter ---------- */
+  const filterBtns = document.querySelectorAll('#works .segmented__btn');
+  const workCards = Array.from(document.querySelectorAll('.work-card'));
+  const worksEmpty = document.getElementById('worksEmpty');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.cat;
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.setAttribute('aria-pressed', String(active));
+        b.setAttribute('aria-selected', String(active));
+      });
+
+      let visibleCount = 0;
+      workCards.forEach((card) => {
+        const cats = (card.dataset.cat || '').split(' ');
+        const show = cat === 'all' || cats.includes(cat);
+        card.classList.toggle('is-hidden', !show);
+        if (show) visibleCount += 1;
+      });
+
+      if (worksEmpty) {
+        worksEmpty.hidden = visibleCount > 0;
+      }
+    });
+  });
+
+  /* ---------- 3. Unified Audio Player Engine ---------- */
+  const audio = new Audio();
+  audio.preload = 'none';
+
+  const dock = document.getElementById('playerDock');
+  const dockCover = document.getElementById('dockCover');
+  const dockTitle = document.getElementById('dockTitle');
+  const dockSub = document.getElementById('dockSub');
+  const dockPlayBtn = document.getElementById('dockPlayBtn');
+  const dockScrubber = document.getElementById('dockScrubber');
+  const dockCurrent = document.getElementById('dockCurrent');
+  const dockDuration = document.getElementById('dockDuration');
+  const dockModePreview = document.getElementById('dockModePreview');
+  const dockModeFull = document.getElementById('dockModeFull');
+  const dockClose = document.getElementById('dockClose');
+
+  let activeCard = null;
+  let activeMode = 'preview'; // 'preview' | 'full'
+  let isSeeking = false;
+
+  function formatTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${s < 10 ? '0' : ''}${s}`;
+  }
+
+  function updateCardLabels() {
+    workCards.forEach((card) => {
+      const isCurrent = card === activeCard;
+      card.classList.toggle('is-active', isCurrent);
+      card.classList.toggle('is-playing', isCurrent && !audio.paused);
+
+      const modeBtn = card.querySelector('[data-action="toggle-mode"]');
+      if (modeBtn) {
+        if (isCurrent && activeMode === 'full') {
+          modeBtn.textContent = '返回 30s 预览';
+        } else {
+          modeBtn.textContent = '切换完整版';
+        }
+      }
+
+      if (!isCurrent) {
+        const sc = card.querySelector('.scrubber');
+        const tm = card.querySelector('.inline-player__time');
+        if (sc) sc.value = 0;
+        if (tm) tm.textContent = '0:00 / 0:30';
+      }
+    });
+
+    if (dock) {
+      dock.classList.toggle('is-playing', !audio.paused);
+    }
+    if (dockModePreview && dockModeFull) {
+      dockModePreview.setAttribute('aria-pressed', String(activeMode === 'preview'));
+      dockModeFull.setAttribute('aria-pressed', String(activeMode === 'full'));
+    }
+    if (activeCard && dockSub) {
+      const modeText = activeMode === 'full' ? '完整版' : '30s 预览';
+      dockSub.textContent = `${modeText} · ${activeCard.dataset.artist || ''}`;
+    }
+  }
+
+  function showDock(card) {
+    if (!dock) return;
+    dockCover.src = card.dataset.cover || '';
+    dockCover.alt = card.dataset.title || '';
+    dockTitle.textContent = card.dataset.title || '';
+    dock.hidden = false;
+    document.body.classList.add('has-player');
+  }
+
+  function loadAndPlay(card, mode, autoPlay = true) {
+    const src = mode === 'full' ? card.dataset.full : card.dataset.preview;
+    if (!src) return;
+
+    const changedTrack = activeCard !== card;
+    const changedMode = activeMode !== mode;
+
+    activeCard = card;
+    activeMode = mode;
+    showDock(card);
+
+    if (changedTrack || changedMode || !audio.src) {
+      audio.src = src;
+      audio.load();
+      if (dockScrubber) dockScrubber.value = 0;
+      if (dockCurrent) dockCurrent.textContent = '0:00';
+      if (dockDuration) dockDuration.textContent = mode === 'preview' ? '0:30' : '--:--';
+    }
+
+    if (autoPlay) {
+      audio.play().catch(() => {});
+    }
+    updateCardLabels();
+  }
+
+  function togglePlayForCard(card) {
+    if (activeCard === card && audio.src) {
+      if (audio.paused) {
+        audio.play().catch(() => {});
+      } else {
+        audio.pause();
+      }
+      updateCardLabels();
+    } else {
+      loadAndPlay(card, 'preview', true);
+    }
+  }
+
+  workCards.forEach((card) => {
+    card.querySelectorAll('[data-action="play"]').forEach((btn) => {
+      btn.addEventListener('click', () => togglePlayForCard(card));
+    });
+
+    const modeBtn = card.querySelector('[data-action="toggle-mode"]');
+    modeBtn?.addEventListener('click', () => {
+      const nextMode = activeCard === card && activeMode === 'full' ? 'preview' : 'full';
+      loadAndPlay(card, nextMode, true);
+    });
+
+    const cardScrubber = card.querySelector('.scrubber');
+    cardScrubber?.addEventListener('input', () => {
+      if (activeCard !== card) {
+        loadAndPlay(card, 'preview', false);
+        return;
+      }
+      isSeeking = true;
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        audio.currentTime = (parseFloat(cardScrubber.value) / 100) * audio.duration;
+      }
+    });
+    cardScrubber?.addEventListener('change', () => {
+      isSeeking = false;
+    });
+  });
+
+  dockPlayBtn?.addEventListener('click', () => {
+    if (!activeCard) return;
+    if (audio.paused) audio.play().catch(() => {});
+    else audio.pause();
+    updateCardLabels();
+  });
+
+  dockModePreview?.addEventListener('click', () => {
+    if (activeCard && activeMode !== 'preview') loadAndPlay(activeCard, 'preview', true);
+  });
+
+  dockModeFull?.addEventListener('click', () => {
+    if (activeCard && activeMode !== 'full') loadAndPlay(activeCard, 'full', true);
+  });
+
+  dockScrubber?.addEventListener('input', () => {
+    isSeeking = true;
+    if (Number.isFinite(audio.duration) && audio.duration > 0) {
+      audio.currentTime = (parseFloat(dockScrubber.value) / 100) * audio.duration;
+    }
+  });
+  dockScrubber?.addEventListener('change', () => {
+    isSeeking = false;
+  });
+
+  dockClose?.addEventListener('click', () => {
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    activeCard = null;
+    if (dock) dock.hidden = true;
+    document.body.classList.remove('has-player');
+    updateCardLabels();
+  });
+
+  function syncTimeUI() {
+    if (!activeCard || isSeeking) return;
+    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (activeMode === 'preview' ? 30 : 0);
+    const cur = audio.currentTime || 0;
+    const pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+
+    if (dockScrubber) dockScrubber.value = pct;
+    if (dockCurrent) dockCurrent.textContent = formatTime(cur);
+    if (dockDuration) dockDuration.textContent = dur > 0 ? formatTime(dur) : '--:--';
+
+    const cardScrubber = activeCard.querySelector('.scrubber');
+    const cardTime = activeCard.querySelector('.inline-player__time');
+    if (cardScrubber) cardScrubber.value = pct;
+    if (cardTime) cardTime.textContent = `${formatTime(cur)} / ${dur > 0 ? formatTime(dur) : '--:--'}`;
+  }
+
+  audio.addEventListener('timeupdate', syncTimeUI);
+  audio.addEventListener('loadedmetadata', syncTimeUI);
+  audio.addEventListener('play', updateCardLabels);
+  audio.addEventListener('pause', updateCardLabels);
+  audio.addEventListener('ended', () => {
+    updateCardLabels();
+  });
+
+  /* ---------- 4. Contact Form & Modal Sheet ---------- */
+  const form = document.getElementById('contactForm');
+  const contactModal = document.getElementById('contactModal');
+  const contactClose = document.getElementById('contactClose');
+
+  function openContactModal() {
+    if (!contactModal) return;
+    contactModal.classList.add('is-open');
+    contactModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    contactClose?.focus();
+  }
+
+  function closeContactModal() {
+    if (!contactModal) return;
     contactModal.classList.remove('is-open');
     contactModal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
-});
 
-// 复制邮箱
-document.querySelectorAll('.copyable').forEach((el) => {
-  el.addEventListener('click', async (e) => {
+  form?.addEventListener('submit', (e) => {
     e.preventDefault();
-    const text = el.dataset.copy || el.textContent.trim();
+    openContactModal();
+
     try {
-      await navigator.clipboard.writeText(text);
-      const hint = el.nextElementSibling;
-      if (hint && hint.classList.contains('copy-hint')) {
-        const orig = hint.textContent;
-        hint.textContent = '✓ 已复制';
-        hint.style.color = 'var(--neon-cyan)';
-        setTimeout(() => { hint.textContent = orig; hint.style.color = ''; }, 2000);
-      }
-    } catch (_) {
-      window.location.href = 'mailto:' + text;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const fd = new FormData();
+      fd.append('_subject', 'c176 · 新项目合作咨询');
+      fd.append('_template', 'table');
+      fd.append('_captcha', 'false');
+      fd.append('name', data.name || '');
+      fd.append('contact', data.contact || '');
+      fd.append('project_type', data.type || '');
+      fd.append('deadline', data.deadline || '');
+      fd.append('message', data.msg || '');
+      fetch('https://formsubmit.co/ajax/914228146@qq.com', {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: fd,
+      }).catch(() => {});
+    } catch (_) {}
+
+    form.reset();
+  });
+
+  contactClose?.addEventListener('click', closeContactModal);
+  contactModal?.addEventListener('click', (e) => {
+    if (e.target === contactModal) closeContactModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeContactModal();
+      closeMobileMenu();
     }
   });
-});
 
-/* ---------- 7. 作品卡悬停:声波条纹 CSS 动效 ---------- */
-document.querySelectorAll('.track').forEach((track) => {
-  track.addEventListener('mouseenter', () => {
-    track.style.setProperty('--hover', '1');
+  /* ---------- 5. Copy Email to Clipboard ---------- */
+  document.querySelectorAll('.copyable').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy || btn.textContent.trim();
+      const hint = btn.querySelector('.copy-hint');
+      try {
+        await navigator.clipboard.writeText(text);
+        if (hint) {
+          const prev = hint.textContent;
+          hint.textContent = '已复制';
+          setTimeout(() => {
+            hint.textContent = prev;
+          }, 2000);
+        }
+      } catch (_) {
+        window.location.href = 'mailto:' + text;
+      }
+    });
   });
-});
+})();
