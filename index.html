@@ -2,658 +2,872 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="c176 studio — 录音艺术科班音频工作室 / 流行·摇滚·爵士·古典·电子·独立·民谣·嘻哈·影视 / Pro Tools · Reaper · Ableton · Cubase · Nuendo · Wwise" />
-  <meta name="keywords" content="音频工作室,Audio Studio,录音艺术,Pro Tools,Wwise,c176 studio,混音作品集" />
-  <title>c176 studio — Audio Studio | 混音作品集</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="c176 — 个人混音、母带、录音与声音设计作品集，涵盖流行、摇滚、爵士、古典、电子及影视游戏音频制作，含自研插件 EQ560。" />
+  <meta name="keywords" content="c176,混音,母带,录音,声音设计,录音艺术,Pro Tools,REAPER,Wwise,EQ560,音频作品集" />
+  <title>c176 — 混音、母带与录音</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20260802" />
+  <link rel="stylesheet" href="styles.css?v=20261229" />
 </head>
 <body>
-  <!-- ============ 顶部导航 ============ -->
-  <header class="nav">
-    <div class="nav__logo">
-      <span class="logo-mark">
-        <img src="assets/logo.png" alt="c176 studio" width="36" height="36" />
-      </span>
-      <span class="logo-text">c176 studio</span>
+  <a class="skip-link" href="#main">跳至正文内容</a>
+
+  <!-- ============ 顶部导航（Liquid Glass 功能层） ============ -->
+  <header class="topbar glass" id="topbar">
+    <div class="topbar__inner">
+      <a href="#home" class="brand" aria-label="c176 首页" translate="no">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="10" x2="4" y2="14" />
+            <line x1="8" y1="6" x2="8" y2="18" />
+            <line x1="12" y1="3" x2="12" y2="21" />
+            <line x1="16" y1="7" x2="16" y2="17" />
+            <line x1="20" y1="10" x2="20" y2="14" />
+          </svg>
+        </span>
+        <span class="brand__name">c176</span>
+      </a>
+
+      <nav class="nav" aria-label="主导航">
+        <a href="#about" class="nav__link">关于</a>
+        <a href="#works" class="nav__link">混音作品</a>
+        <a href="#recording" class="nav__link">录音</a>
+        <a href="#services" class="nav__link">服务与报价</a>
+        <a href="#projects" class="nav__link">插件</a>
+        <a href="#contact" class="nav__link">联系</a>
+      </nav>
+
+      <div class="topbar__actions">
+        <a href="#contact" class="btn btn--prominent btn--sm topbar__cta">合作咨询</a>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="4" y1="8" x2="20" y2="8" />
+            <line x1="4" y1="16" x2="20" y2="16" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
     </div>
-    <nav class="nav__links" aria-label="主导航">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#works">Works</a>
-      <a href="#recording">Recording</a>
-      <a href="#services">Services</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a href="#contact" class="nav__cta">Hire Me</a>
-    <button class="nav__burger" id="navBurger" aria-label="打开菜单">
-      <span></span><span></span><span></span>
-    </button>
+
+    <!-- 移动端展开菜单（Liquid Glass） -->
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <nav class="mobile-menu__nav" aria-label="移动端导航">
+        <a href="#about" class="mobile-menu__link">关于</a>
+        <a href="#works" class="mobile-menu__link">混音作品</a>
+        <a href="#recording" class="mobile-menu__link">录音</a>
+        <a href="#services" class="mobile-menu__link">服务与报价</a>
+        <a href="#projects" class="mobile-menu__link">插件</a>
+        <a href="#contact" class="mobile-menu__link">联系</a>
+      </nav>
+    </div>
   </header>
 
-  <!-- ============ HERO 主页 ============ -->
-  <section id="home" class="hero">
-    <canvas id="spectrum" class="hero__spectrum" aria-hidden="true"></canvas>
-    <div class="hero__inner">
-      <p class="hero__eyebrow">
-        <span class="dot"></span> AVAILABLE FOR FREELANCE · 2026
-      </p>
-      <h1 class="hero__title">
-        <span class="title-line">c176 studio</span>
-        <span class="title-line title-line--accent">专业音频工作室 · 声音的塑造者</span>
-      </h1>
-      <p class="hero__sub">
-        录音艺术科班出身 / 流行 · 摇滚 · 爵士 · 古典 · 电子 · 独立 · 民谣 · 嘻哈 · 影视 / 游戏 BGM
-        <br />
-        以及您需要的所有风格 ✨
-        <br />
-        Pro Tools · Reaper · Ableton · Cubase · Nuendo · Wwise
-      </p>
-      <div class="hero__cta">
-        <a href="#works" class="btn btn--primary">▶ 收听作品</a>
-        <a href="#contact" class="btn btn--ghost">开始合作 →</a>
-      </div>
+  <main id="main">
+    <!-- ============ HERO 首屏 ============ -->
+    <section id="home" class="hero">
+      <div class="container hero__inner">
+        <div class="status-pill">
+          <span class="status-pill__dot" aria-hidden="true"></span>
+          <span>开放远程合作 · 2026</span>
+        </div>
 
-      <div class="hero__meta">
-        <div class="meta-item">
-          <span class="meta-num" data-count="60">0</span><span class="meta-plus">+</span>
-          <span class="meta-label">混音作品</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-num" data-count="10">0</span><span class="meta-plus">+</span>
-          <span class="meta-label">音乐风格</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-num" data-count="10">0</span><span class="meta-plus">+</span>
-          <span class="meta-label">专业 DAW / 中间件</span>
-        </div>
-        <div class="meta-item">
-          <span class="meta-num" data-count="24">0</span><span class="meta-suffix">h</span>
-          <span class="meta-label">最快交付</span>
-        </div>
-      </div>
-    </div>
-    <div class="hero__scroll">SCROLL</div>
-  </section>
+        <h1 class="hero__title">
+          <span class="hero__kicker" translate="no">c176</span>
+          混音、母带与声音制作。
+        </h1>
 
-  <!-- ============ ABOUT 关于 ============ -->
-  <section id="about" class="about">
-    <div class="section-head">
-      <span class="section-num">01</span>
-      <h2 class="section-title">About</h2>
-      <span class="section-sub">关于我</span>
-    </div>
-
-    <div class="about__grid">
-      <div class="about__text">
-        <p class="about__lead">
-          <span class="hl">独立音频工作室</span>,坐标自由。客户里有独立音乐人、影视剧组、游戏工作室与商业品牌。
-          工种:<span class="hl">混音、母带、声音设计</span>。
+        <p class="hero__lead">
+          录音艺术专业背景，独立承接流行、摇滚、爵士、古典、电子及影视与游戏音频制作。<br class="br-desktop" />听得见细节，不抢作品的戏。
         </p>
-        <p>
-          <strong>音乐流</strong> —— 流行、摇滚、爵士、古典、电子的混音与母带。作品区里这几种风格的歌我们都做过,审美偏向"听得见细节,不抢作品的戏"。
-        </p>
-        <p>
-          <strong>影视流</strong> —— 配乐、对白编辑、ADR、环绕声与空间音频设计。熟悉 5.1 / 7.1 / 7.1.4 Atmos 的工程标准,按平台和场景选格式。
-        </p>
-        <p>
-          <strong>游戏流</strong> —— Wwise / FMOD 中间件集成,Unity / UE 管线对接,事件表与平台输出规格都按项目标准做。
-        </p>
-        <p class="about__quote">
-          <span class="quote-mark">&ldquo;</span>
-          工具是手段,审美才是目的。<br/>
-          立体声到 7.1.4,按项目选格式;从分轨入场,到成品交付,流程闭环。
-        </p>
-      </div>
 
-      <aside class="about__panel">
-        <h3 class="panel-title">Stack · 工具链</h3>
-        <ul class="tag-list">
-          <li class="tag tag--accent">Pro Tools</li>
-          <li class="tag tag--accent">Reaper</li>
-          <li class="tag tag--accent">Cubase</li>
-          <li class="tag tag--accent">Nuendo</li>
-          <li class="tag tag--accent">Ableton Live</li>
-          <li class="tag">Wwise</li>
-          <li class="tag">Logic Pro</li>
-          <li class="tag">UAD</li>
-          <li class="tag">Waves</li>
-          <li class="tag">FabFilter</li>
-          <li class="tag">iZotope RX</li>
-          <li class="tag">Melodyne</li>
-          <li class="tag">Sonarworks</li>
-          <li class="tag">Genelec</li>
-        </ul>
-
-        <h3 class="panel-title">Scope · 服务范围</h3>
-        <ul class="tag-list">
-          <li class="tag tag--accent">流行 / Pop</li>
-          <li class="tag tag--accent">摇滚 / Rock</li>
-          <li class="tag tag--accent">爵士 / Jazz</li>
-          <li class="tag tag--accent">古典 / Classical</li>
-          <li class="tag">影视配乐</li>
-          <li class="tag">游戏音频</li>
-          <li class="tag">空间音频</li>
-          <li class="tag">现场分轨实况</li>
-        </ul>
-
-        <h3 class="panel-title">Reach · 交付能力</h3>
-        <ul class="reach-list">
-          <li><span class="reach-dot"></span><strong>立体声 / Stereo</strong><em>流行 · 摇滚 · 爵士</em></li>
-          <li><span class="reach-dot"></span><strong>5.1 / 7.1</strong><em>影视环绕</em></li>
-          <li><span class="reach-dot"></span><strong>7.1.4 Atmos</strong><em>沉浸式全景声</em></li>
-          <li><span class="reach-dot"></span><strong>Wwise / FMOD</strong><em>游戏音频中间件</em></li>
-        </ul>
-      </aside>
-    </div>
-  </section>
-
-  <!-- ============ WORKS 作品集 ============ -->
-  <section id="works" class="works">
-    <div class="section-head">
-      <span class="section-num">02</span>
-      <h2 class="section-title">Works</h2>
-      <span class="section-sub">代表作品 · 试听 & Before/After</span>
-    </div>
-
-    <!-- 版权免责声明 -->
-    <div class="works__disclaimer">
-      <p>⚠️ 免责声明：本页面部分作品仅为个人练习/展示版本，本人不享有该等作品的任何形式著作权。
-      所有作品仅用于展示混音技能水平，不直接产生任何商业收益。如有任何作品需要下架，请通过下方联系方式告知，我将立即处理。</p>
-    </div>
-
-    <!-- 分类切换 -->
-    <div class="works__tabs" role="tablist">
-      <button class="tab is-active" data-cat="all" role="tab">All · 全部</button>
-      <button class="tab" data-cat="pop" role="tab">流行 Pop</button>
-      <button class="tab" data-cat="rock" role="tab">摇滚 Rock</button>
-      <button class="tab" data-cat="jazz" role="tab">爵士 Jazz</button>
-      <button class="tab" data-cat="classic" role="tab">古典 Classical</button>
-      <button class="tab" data-cat="electronic" role="tab">电子 Electronic</button>
-      <button class="tab" data-cat="all" role="tab">以及您需要的所有风格 ✨</button>
-    </div>
-
-    <div class="works__grid" id="worksGrid">
-      <!-- 真实作品：孤独生活指南 -->
-      <article class="track" data-cat="pop">
-        <div class="track__cover track__cover--img" style="background-image:url('assets/pop-guide-cover.png')">
-          <div class="cover-shape"></div>
-          <span class="track__num">01</span>
-        </div>
-        <div class="track__info">
-          <h3 class="track__title">孤独生活指南</h3>
-          <p class="track__meta">流行 / 华语流行 · Vocal Production</p>
-          <div class="track__tags">
-            <span>Lead Vox</span><span>Reverb Tail</span><span>Buss Comp</span>
-          </div>
-          <audio controls controlsList="nodownload" preload="none" src="assets/pop-guide_preview.mp3"></audio>
-          <a href="#" class="track__full" data-preview="assets/pop-guide_preview.mp3" data-full="assets/pop-guide.mp3">▶ 播放完整版</a>
-        </div>
-      </article>
-
-      <!-- 真实作品：下等马 -->
-      <article class="track" data-cat="pop">
-        <div class="track__cover track__cover--img" style="background-image:url('assets/xiadengma-cover.png')">
-          <div class="cover-shape"></div>
-          <span class="track__num">02</span>
-        </div>
-        <div class="track__info">
-          <h3 class="track__title">下等马</h3>
-          <p class="track__meta">流行 / 华语流行 · Mixing &amp; Mastering</p>
-          <div class="track__tags">
-            <span>Vocal Tune</span><span>Drum Bus</span><span>Sidechain</span>
-          </div>
-          <audio controls controlsList="nodownload" preload="none" src="assets/xiadengma_preview.mp3"></audio>
-          <a href="#" class="track__full" data-preview="assets/xiadengma_preview.mp3" data-full="assets/xiadengma.mp3">▶ 播放完整版</a>
-        </div>
-      </article>
-
-      <!-- 真实作品：Koishii -->
-      <article class="track" data-cat="electronic pop">
-        <div class="track__cover track__cover--img" style="background-image:url('assets/koishii-cover.png')">
-          <div class="cover-shape"></div>
-          <span class="track__num">03</span>
-        </div>
-        <div class="track__info">
-          <h3 class="track__title">Koishii</h3>
-          <p class="track__meta">电子 / Pop · Mixing &amp; Mastering</p>
-          <div class="track__tags">
-            <span>Stereo Width</span><span>Sidechain</span><span>Limiter</span>
-          </div>
-          <audio controls controlsList="nodownload" preload="none" src="assets/koishii_preview.mp3"></audio>
-          <a href="#" class="track__full" data-preview="assets/koishii_preview.mp3" data-full="assets/koishii.mp3">▶ 播放完整版</a>
-        </div>
-      </article>
-
-      <!-- 真实作品：爱又是什么乐色 -->
-      <article class="track" data-cat="rock">
-        <div class="track__cover track__cover--img" style="background-image:url('assets/lese-cover.jpg')">
-          <div class="cover-shape"></div>
-          <span class="track__num">04</span>
-          <span class="track__badge">已发行</span>
-        </div>
-        <div class="track__info">
-          <h3 class="track__title">爱又是什么乐色</h3>
-          <p class="track__meta">摇滚 / 五湖乐队 · Mastering</p>
-          <div class="track__tags">
-            <span>Mastering</span><span>Loudness</span><span>流媒体 LUFS</span>
-          </div>
-          <audio controls controlsList="nodownload" preload="none" src="assets/lese_preview.mp3"></audio>
-          <a href="#" class="track__full" data-preview="assets/lese_preview.mp3" data-full="assets/lese.mp3">▶ 播放完整版</a>
-          <a href="https://music.163.com/song?id=2726999443" target="_blank" rel="noopener" class="track__video-link">▶ 网易云音乐 →</a>
-        </div>
-      </article>
-
-    </div>
-
-    <p class="works__hint">
-      💡 更多作品持续更新中，如需试听 Before/After 对比版本请联系。
-    </p>
-  </section>
-
-  <!-- ============ RECORDING 录音作品 ============ -->
-  <section id="recording" class="recording">
-    <div class="section-head">
-      <span class="section-num">03</span>
-      <h2 class="section-title">Recording</h2>
-      <span class="section-sub">录音</span>
-    </div>
-
-    <div class="recording__grid">
-      <article class="recording__card">
-        <a href="https://www.bilibili.com/video/BV114Gw61E75/" target="_blank" rel="noopener" class="recording__cover">
-          <img src="assets/xiangbainian-cover.jpg" alt="向百年 封面" loading="lazy" />
-          <div class="recording__overlay">
-            <div class="recording__play">
-              <svg viewBox="0 0 24 24" width="48" height="48" fill="rgba(255,255,255,0.95)"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-            <span class="recording__badge">▶ B站 55.6万播放</span>
-          </div>
-        </a>
-        <div class="recording__body">
-          <h3 class="recording__title">庆祝中国人民解放军建军99周年微视频《向百年》</h3>
-          <div class="recording__role">
-            <span class="role-badge">解说旁白录音</span>
-            <span class="recording__source">央视新闻 · 2026.08.01 · 3分28秒</span>
-          </div>
-          <p class="recording__desc">
-            为庆祝中国人民解放军建军99周年，央视新闻出品微视频《向百年》。本人负责全片解说旁白录音工作，以声音传递对人民军队的致敬与祝福。
-          </p>
-          <div class="recording__tags">
-            <span>Voiceover</span><span>Narration</span><span>纪录片</span><span>央视新闻</span>
-          </div>
-          <a href="https://www.bilibili.com/video/BV114Gw61E75/" target="_blank" rel="noopener" class="recording__link">
-            ▶ 在 B 站观看完整视频 →
+        <div class="hero__actions">
+          <a href="#works" class="btn btn--prominent">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
+            <span>试听作品</span>
           </a>
+          <a href="#contact" class="btn btn--tinted">开始合作</a>
         </div>
-      </article>
 
-      <article class="recording__card">
-        <a href="https://weixin.qq.com/sph/A5tiyNcl67" target="_blank" rel="noopener" class="recording__cover">
-          <img src="assets/yunxingleifen-cover.jpg" alt="云兴雷奋一百年纪录片封面" />
-          <div class="recording__overlay">
-            <div class="recording__play">
-              <svg viewBox="0 0 24 24" width="48" height="48" fill="rgba(255,255,255,0.95)"><path d="M8 5v14l11-7z"/></svg>
-            </div>
-            <span class="recording__badge">微信视频号</span>
+        <dl class="hero__specs" aria-label="核心工作规格">
+          <div class="spec-item">
+            <dt>交付制式</dt>
+            <dd>立体声 · 5.1 / 7.1 · 7.1.4 Atmos</dd>
           </div>
-        </a>
-        <div class="recording__body">
-          <h3 class="recording__title">大型历史人文纪录片《云兴雷奋一百年——从陶澍到黄兴》</h3>
-          <div class="recording__role">
-            <span class="role-badge">解说旁白录音</span>
-            <span class="recording__source">金鹰纪实 · 2026.08.03 开播 · 湖南卫视 / 芒果TV</span>
+          <div class="spec-item">
+            <dt>核心工作站</dt>
+            <dd>Pro Tools · REAPER · Ableton · Nuendo · Wwise</dd>
           </div>
-          <p class="recording__desc">
-            大型历史人文纪录片，绘就湖湘先贤志士们挽救民族危亡、赓续文明火种的浩荡长卷。本人负责全片解说旁白录音工作。8月3日起，每周一至周四19:30，湖南卫视、芒果TV、金鹰纪实卫视高燃开播。
+          <div class="spec-item">
+            <dt>协作方式</dt>
+            <dd>远程面向全球 · 最快 24 小时加急</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT 关于 ============ -->
+    <section id="about" class="section section--tinted">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" translate="no">About</p>
+          <h2 class="section-title">关于我</h2>
+          <p class="section-lead">
+            独立音频工作者，远程承接项目。合作对象涵盖独立音乐人、影视剧组、游戏开发团队与商业品牌，主要负责混音、母带与声音设计。
           </p>
-          <div class="recording__tags">
-            <span>Voiceover</span><span>Narration</span><span>历史纪录片</span><span>金鹰纪实</span>
+        </div>
+
+        <div class="bento-3">
+          <article class="surface-card">
+            <div class="surface-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18V5l12-2v13"/>
+                <circle cx="6" cy="18" r="3"/>
+                <circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <h3 class="surface-card__title">音乐制作</h3>
+            <p class="surface-card__desc">
+              流行、摇滚、爵士、古典与电子乐的混音及母带处理。审美偏向清晰克制，保留乐器与人声的自然细节，服务于作品本身的表达。
+            </p>
+          </article>
+
+          <article class="surface-card">
+            <div class="surface-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="3"/>
+                <line x1="7" y1="4" x2="7" y2="20"/>
+                <line x1="17" y1="4" x2="17" y2="20"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+              </svg>
+            </div>
+            <h3 class="surface-card__title">影视声音</h3>
+            <p class="surface-card__desc">
+              配乐混音、对白编辑、ADR 对接、环绕声与空间音频制作。熟悉 5.1、7.1 及 7.1.4 Atmos 工程规范，按成片平台与场景匹配输出格式。
+            </p>
+          </article>
+
+          <article class="surface-card">
+            <div class="surface-card__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="6" width="18" height="12" rx="4"/>
+                <line x1="7" y1="12" x2="11" y2="12"/>
+                <line x1="9" y1="10" x2="9" y2="14"/>
+                <circle cx="15.5" cy="10.5" r="0.8" fill="currentColor"/>
+                <circle cx="17.5" cy="13" r="0.8" fill="currentColor"/>
+              </svg>
+            </div>
+            <h3 class="surface-card__title">游戏音频</h3>
+            <p class="surface-card__desc">
+              Wwise 与 FMOD 中间件集成，Unity / Unreal 管线对接，事件表设计与多平台输出规格均按项目工程标准交付。
+            </p>
+          </article>
+        </div>
+
+        <blockquote class="editorial-quote">
+          <p>工具是手段，审美才是目的。立体声到 7.1.4，按项目选格式；从分轨入场到成品交付，流程闭环。</p>
+        </blockquote>
+
+        <div class="grouped-list about-specs">
+          <div class="grouped-row">
+            <span class="grouped-row__label">数字音频工作站与插件</span>
+            <div class="chip-group">
+              <span class="chip chip--strong">Pro Tools</span>
+              <span class="chip chip--strong">REAPER</span>
+              <span class="chip chip--strong">Cubase</span>
+              <span class="chip chip--strong">Nuendo</span>
+              <span class="chip chip--strong">Ableton Live</span>
+              <span class="chip">Wwise</span>
+              <span class="chip">Logic Pro</span>
+              <span class="chip">UAD</span>
+              <span class="chip">Waves</span>
+              <span class="chip">FabFilter</span>
+              <span class="chip">iZotope RX</span>
+              <span class="chip">Melodyne</span>
+              <span class="chip">Sonarworks</span>
+              <span class="chip">Genelec</span>
+            </div>
           </div>
-          <a href="https://weixin.qq.com/sph/A5tiyNcl67" target="_blank" rel="noopener" class="recording__link">
-            ▶ 在微信视频号观看 →
-          </a>
+          <div class="grouped-row">
+            <span class="grouped-row__label">擅长曲风与领域</span>
+            <div class="chip-group">
+              <span class="chip chip--strong">流行 Pop</span>
+              <span class="chip chip--strong">摇滚 Rock</span>
+              <span class="chip chip--strong">爵士 Jazz</span>
+              <span class="chip chip--strong">古典 Classical</span>
+              <span class="chip">电子 Electronic</span>
+              <span class="chip">独立 / 民谣 / 嘻哈</span>
+              <span class="chip">影视配乐</span>
+              <span class="chip">游戏音频</span>
+              <span class="chip">空间音频</span>
+              <span class="chip">现场分轨实况</span>
+            </div>
+          </div>
+          <div class="grouped-row">
+            <span class="grouped-row__label">交付格式</span>
+            <div class="chip-group">
+              <span class="chip">Stereo 立体声</span>
+              <span class="chip">5.1 / 7.1 影视环绕</span>
+              <span class="chip">7.1.4 Dolby Atmos</span>
+              <span class="chip">Wwise / FMOD 工程</span>
+            </div>
+          </div>
         </div>
-      </article>
-    </div>
+      </div>
+    </section>
 
-    <p class="works__hint">
-      💡 更多录音作品持续更新中。
-    </p>
-  </section>
-
-  <!-- ============ SERVICES 服务 & 报价 ============ -->
-  <section id="services" class="services">
-    <div class="section-head">
-      <span class="section-num">04</span>
-      <h2 class="section-title">Services</h2>
-      <span class="section-sub">服务 · 交付 · 报价</span>
-    </div>
-
-    <div class="services__grid">
-      <article class="srv">
-        <div class="srv__head">
-          <h3>Stem 混音</h3>
-          <span class="srv__price">¥ 800<span> / 首起</span></span>
+    <!-- ============ WORKS 混音与母带作品 ============ -->
+    <section id="works" class="section">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <p class="section-eyebrow" translate="no">Selected Works</p>
+            <h2 class="section-title">混音与母带作品</h2>
+            <p class="section-lead">默认加载 30 秒高潮预览片段以保证秒开，可随时无缝切换至完整版试听。</p>
+          </div>
         </div>
-        <p class="srv__desc">基于分轨的立体声混音,适合已录音完毕的歌曲/作品。</p>
-        <ul class="srv__list">
-          <li>✅ 分轨整理与增益管理</li>
-          <li>✅ 完整混音(平衡 / EQ / 动态 / 空间)</li>
-          <li>✅ 2 轮免费修改</li>
-          <li>✅ 交付:WAV 24bit/48k + MP3 320k</li>
-          <li>⏱ 交付周期:3–5 个工作日</li>
-        </ul>
-      </article>
 
-      <article class="srv srv--feature">
-        <div class="srv__badge">HOT</div>
-        <div class="srv__head">
-          <h3>混音 + 母带 / Mixing + Mastering</h3>
-          <span class="srv__price">¥ 1,000<span> / 首起</span></span>
+        <div class="filter-bar">
+          <div class="segmented" role="tablist" aria-label="按音乐风格筛选作品">
+            <button class="segmented__btn" type="button" data-cat="all" role="tab" aria-selected="true" aria-pressed="true">全部</button>
+            <button class="segmented__btn" type="button" data-cat="pop" role="tab" aria-selected="false" aria-pressed="false">流行</button>
+            <button class="segmented__btn" type="button" data-cat="rock" role="tab" aria-selected="false" aria-pressed="false">摇滚</button>
+            <button class="segmented__btn" type="button" data-cat="jazz" role="tab" aria-selected="false" aria-pressed="false">爵士</button>
+            <button class="segmented__btn" type="button" data-cat="classic" role="tab" aria-selected="false" aria-pressed="false">古典</button>
+            <button class="segmented__btn" type="button" data-cat="electronic" role="tab" aria-selected="false" aria-pressed="false">电子</button>
+          </div>
+          <span class="filter-bar__note">以及您需要的各类风格</span>
         </div>
-        <p class="srv__desc">混音 + 母带一条龙,统一声学审美,适合发行级交付。</p>
-        <ul class="srv__list">
-          <li>✅ 包含 Stem 混音全部内容</li>
-          <li>✅ 全曲母带处理(响度 / 色彩)</li>
-          <li>✅ 适配流媒体平台 LUFS</li>
-          <li>✅ 2 轮免费修改</li>
-          <li>⏱ 交付周期:5–7 个工作日</li>
-        </ul>
-      </article>
 
-      <article class="srv">
-        <div class="srv__head">
-          <h3>母带制作 / Mastering</h3>
-          <span class="srv__price">¥ 300<span> / 首起</span></span>
+        <div class="works-grid" id="worksGrid">
+          <!-- 作品 01：孤独生活指南 -->
+          <article class="work-card" data-cat="pop" data-id="pop-guide" data-title="孤独生活指南" data-artist="流行 / 华语流行 · Vocal Production" data-cover="assets/pop-guide-cover.png" data-preview="assets/pop-guide_preview.mp3" data-full="assets/pop-guide.mp3">
+            <div class="work-card__media">
+              <img src="assets/pop-guide-cover.png" alt="《孤独生活指南》封面" loading="lazy" />
+              <div class="work-card__scrim" aria-hidden="true"></div>
+              <button class="play-fab glass--clear" type="button" data-action="play" aria-label="播放《孤独生活指南》">
+                <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+              </button>
+              <span class="media-pill media-pill--playing" aria-hidden="true">正在播放</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__top">
+                <h3 class="work-card__title">孤独生活指南</h3>
+                <span class="work-card__role">Vocal Production</span>
+              </div>
+              <p class="work-card__meta">流行 · 华语流行</p>
+              <div class="work-card__tags">
+                <span>Lead Vox</span>
+                <span>Reverb Tail</span>
+                <span>Buss Comp</span>
+              </div>
+              <div class="inline-player">
+                <div class="inline-player__bar">
+                  <button class="inline-player__play" type="button" data-action="play" aria-label="播放或暂停《孤独生活指南》">
+                    <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+                  </button>
+                  <div class="inline-player__progress">
+                    <input class="scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="《孤独生活指南》播放进度" />
+                  </div>
+                  <span class="inline-player__time">0:00 / 0:30</span>
+                </div>
+                <div class="inline-player__foot">
+                  <button class="mode-toggle" type="button" data-action="toggle-mode">切换完整版</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 作品 02：下等马 -->
+          <article class="work-card" data-cat="pop" data-id="xiadengma" data-title="下等马" data-artist="流行 / 华语流行 · Mixing &amp; Mastering" data-cover="assets/xiadengma-cover.png" data-preview="assets/xiadengma_preview.mp3" data-full="assets/xiadengma.mp3">
+            <div class="work-card__media">
+              <img src="assets/xiadengma-cover.png" alt="《下等马》封面" loading="lazy" />
+              <div class="work-card__scrim" aria-hidden="true"></div>
+              <button class="play-fab glass--clear" type="button" data-action="play" aria-label="播放《下等马》">
+                <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+              </button>
+              <span class="media-pill media-pill--playing" aria-hidden="true">正在播放</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__top">
+                <h3 class="work-card__title">下等马</h3>
+                <span class="work-card__role">Mixing &amp; Mastering</span>
+              </div>
+              <p class="work-card__meta">流行 · 华语流行</p>
+              <div class="work-card__tags">
+                <span>Vocal Tune</span>
+                <span>Drum Bus</span>
+                <span>Sidechain</span>
+              </div>
+              <div class="inline-player">
+                <div class="inline-player__bar">
+                  <button class="inline-player__play" type="button" data-action="play" aria-label="播放或暂停《下等马》">
+                    <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+                  </button>
+                  <div class="inline-player__progress">
+                    <input class="scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="《下等马》播放进度" />
+                  </div>
+                  <span class="inline-player__time">0:00 / 0:30</span>
+                </div>
+                <div class="inline-player__foot">
+                  <button class="mode-toggle" type="button" data-action="toggle-mode">切换完整版</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 作品 03：Koishii -->
+          <article class="work-card" data-cat="electronic pop" data-id="koishii" data-title="Koishii" data-artist="电子 / Pop · Mixing &amp; Mastering" data-cover="assets/koishii-cover.png" data-preview="assets/koishii_preview.mp3" data-full="assets/koishii.mp3">
+            <div class="work-card__media">
+              <img src="assets/koishii-cover.png" alt="《Koishii》封面" loading="lazy" />
+              <div class="work-card__scrim" aria-hidden="true"></div>
+              <button class="play-fab glass--clear" type="button" data-action="play" aria-label="播放《Koishii》">
+                <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+              </button>
+              <span class="media-pill media-pill--playing" aria-hidden="true">正在播放</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__top">
+                <h3 class="work-card__title">Koishii</h3>
+                <span class="work-card__role">Mixing &amp; Mastering</span>
+              </div>
+              <p class="work-card__meta">电子 · Pop</p>
+              <div class="work-card__tags">
+                <span>Stereo Width</span>
+                <span>Sidechain</span>
+                <span>Limiter</span>
+              </div>
+              <div class="inline-player">
+                <div class="inline-player__bar">
+                  <button class="inline-player__play" type="button" data-action="play" aria-label="播放或暂停《Koishii》">
+                    <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+                  </button>
+                  <div class="inline-player__progress">
+                    <input class="scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="《Koishii》播放进度" />
+                  </div>
+                  <span class="inline-player__time">0:00 / 0:30</span>
+                </div>
+                <div class="inline-player__foot">
+                  <button class="mode-toggle" type="button" data-action="toggle-mode">切换完整版</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 作品 04：爱又是什么乐色 -->
+          <article class="work-card" data-cat="rock" data-id="lese" data-title="爱又是什么乐色" data-artist="摇滚 / 五湖乐队 · Mastering" data-cover="assets/lese-cover.jpg" data-preview="assets/lese_preview.mp3" data-full="assets/lese.mp3">
+            <div class="work-card__media">
+              <img src="assets/lese-cover.jpg" alt="《爱又是什么乐色》封面" loading="lazy" />
+              <div class="work-card__scrim" aria-hidden="true"></div>
+              <span class="media-pill media-pill--released">已发行</span>
+              <button class="play-fab glass--clear" type="button" data-action="play" aria-label="播放《爱又是什么乐色》">
+                <svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+                <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+              </button>
+              <span class="media-pill media-pill--playing" aria-hidden="true">正在播放</span>
+            </div>
+            <div class="work-card__body">
+              <div class="work-card__top">
+                <h3 class="work-card__title">爱又是什么乐色</h3>
+                <span class="work-card__role">Mastering</span>
+              </div>
+              <p class="work-card__meta">摇滚 · 五湖乐队</p>
+              <div class="work-card__tags">
+                <span>Mastering</span>
+                <span>Loudness</span>
+                <span>流媒体 LUFS</span>
+              </div>
+              <div class="inline-player">
+                <div class="inline-player__bar">
+                  <button class="inline-player__play" type="button" data-action="play" aria-label="播放或暂停《爱又是什么乐色》">
+                    <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
+                    <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+                  </button>
+                  <div class="inline-player__progress">
+                    <input class="scrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="《爱又是什么乐色》播放进度" />
+                  </div>
+                  <span class="inline-player__time">0:00 / 0:30</span>
+                </div>
+                <div class="inline-player__foot">
+                  <button class="mode-toggle" type="button" data-action="toggle-mode">切换完整版</button>
+                  <a href="https://music.163.com/song?id=2726999443" target="_blank" rel="noopener" class="ext-link">
+                    <span>网易云音乐</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
-        <p class="srv__desc">针对已完成混音的作品进行母带处理，统一响度与音色走向，达到发行标准。</p>
-        <ul class="srv__list">
-          <li>✅ 响度标准化（适配流媒体平台 LUFS）</li>
-          <li>✅ 音色走向统一（专辑/EP 曲目间平衡）</li>
-          <li>✅ 立体声增强与相位检查</li>
-          <li>✅ 最终格式交付（WAV 24bit/48k + MP3 320k）</li>
-          <li>⏱ 交付周期：2–3 个工作日</li>
-        </ul>
-      </article>
 
-      <article class="srv">
-        <div class="srv__head">
-          <h3>贴唱混音</h3>
-          <span class="srv__price">¥ 300<span> / 首起</span></span>
-        </div>
-        <p class="srv__desc">专为翻唱/贴唱歌手打造，人声与伴奏的融合处理，快速出品。</p>
-        <ul class="srv__list">
-          <li>✅ 人声精修（呼吸/齿音/爆音）</li>
-          <li>✅ 人声混音（EQ / 压缩 / 空间）</li>
-          <li>✅ 与伴奏融合处理（相位/侧链）</li>
-          <li>✅ 1 轮免费修改</li>
-          <li>⏱ 交付周期：2–3 个工作日</li>
-        </ul>
-      </article>
+        <p class="empty-state" id="worksEmpty" hidden>该风格暂无公开线上试听曲目，欢迎通过下方联系方式索取更多对应风格样例。</p>
 
-      <article class="srv">
-        <div class="srv__head">
-          <h3>修音编辑 / Vocal Tuning</h3>
-          <span class="srv__price">¥ 150<span> / 首起</span></span>
-        </div>
-        <p class="srv__desc">专业音准修正与节奏微调，保持自然听感，支持 Auto-Tune / Melodyne。</p>
-        <ul class="srv__list">
-          <li>✅ 音准修正（自然 / 电子风格可选）</li>
-          <li>✅ 节奏微调与对齐</li>
-          <li>✅ 呼吸声、齿音精细处理</li>
-          <li>✅ 干声修整（发送修音后干声）</li>
-          <li>⏱ 交付周期：1–2 个工作日</li>
-        </ul>
-      </article>
-
-      <article class="srv">
-        <div class="srv__head">
-          <h3>现场分轨实况混音</h3>
-          <span class="srv__price">面议</span>
-        </div>
-        <p class="srv__desc">Live 多轨分轨(多通道)后期混音,适合演出实况节目/直播录制。</p>
-        <ul class="srv__list">
-          <li>✅ 多轨整理、对齐、降噪(RX)</li>
-          <li>✅ 房间声场还原 / FOH 听感模拟</li>
-          <li>✅ 多格式交付(立体声 / 5.1)</li>
-          <li>⏱ 交付周期:视规模而定</li>
-        </ul>
-      </article>
-
-      <article class="srv">
-        <div class="srv__head">
-          <h3>游戏 / 影视音频</h3>
-          <span class="srv__price">项目制</span>
-        </div>
-        <p class="srv__desc">基于 Wwise 中间件的音频整合 + 沉浸式(Atmos / Ambisonic)混音。</p>
-        <ul class="srv__list">
-          <li>✅ Wwise 工程整合与优化</li>
-          <li>✅ 对白 / 音效 / 环境声设计</li>
-          <li>✅ 空间音频(Atmos / Ambisonic)混音</li>
-          <li>⏱ 按里程碑交付</li>
-        </ul>
-      </article>
-
-      <article class="srv">
-        <div class="srv__head">
-          <h3>影视 / 配乐混音</h3>
-          <span class="srv__price">项目制</span>
-        </div>
-        <p class="srv__desc">影视剧、广告、短剧的配乐混音与对白处理，支持立体声及沉浸式格式。</p>
-        <ul class="srv__list">
-          <li>✅ 配乐混音（立体声 / 5.1 / Atmos）</li>
-          <li>✅ 对白编辑、降噪与 ADR 对接</li>
-          <li>✅ 音效设计与空间处理</li>
-          <li>✅ 最终混音交付（按平台规格）</li>
-          <li>⏱ 交付周期：按项目进度排期</li>
-        </ul>
-      </article>
-
-      <article class="srv">
-        <div class="srv__head">
-          <h3>声卡调试 / 音频系统搭建</h3>
-          <span class="srv__price">¥ 200<span> / 次起</span></span>
-        </div>
-        <p class="srv__desc">个人工作室 / 家庭录音棚的声卡调试、DAW 音频设置优化与系统搭建。</p>
-        <ul class="srv__list">
-          <li>✅ 声卡驱动调试与延迟优化</li>
-          <li>✅ DAW 音频设置（Buffer / 采样率 / 路由）</li>
-          <li>✅ 爆音 / 杂音 / 断音故障排查</li>
-          <li>✅ 个人工作室监听校准与声学建议</li>
-          <li>⏱ 远程 1–2 小时 / 上门面议</li>
-        </ul>
-      </article>
-    </div>
-
-    <p class="services__note">
-      📌 报价为参考起步价,实际报价根据曲目时长、轨道数、修改轮次确定。
-      急单(<strong>24h</strong>)可加急 30%,学生项目 8 折。
-    </p>
-  </section>
-
-  <!-- ============ PROJECTS 项目 / 插件发行 ============ [deployed: 2026-06-16-20:02] -->
-  <section id="projects" class="projects">
-    <div class="section-head">
-      <span class="section-num">05</span>
-      <h2 class="section-title">Projects</h2>
-      <span class="section-sub">项目 · 插件 · 发行</span>
-    </div>
-
-    <div class="proj__grid">
-      <!-- EQ560 -->
-      <article class="proj">
-        <div class="proj__cover proj__cover--img" style="background-image:url('assets/plugins/EQ560/eq560-screenshot.png')">
-          <span class="proj__badge">VST3 / AAX</span>
-          <span class="proj__ver">v1.0</span>
-        </div>
-        <div class="proj__info">
-          <h3 class="proj__title">EQ560 — 7-Band EQ</h3>
-          <p class="proj__meta">c176 studio · Vintage Rack-style UI</p>
-          <p class="proj__desc">
-            7段均衡器，灵感源自经典模拟调音台。内置 HP/LP 滤波器、Hi/Lo Shelving、
-            3× Peak EQ（带 Q 值控制）、双 Pultec EQP-1A 风格段落。
-            支持 Digital / Passive / Active 三种模式，实时 EQ 曲线显示。
+        <div class="footnote-box">
+          <p>
+            <strong>版权声明：</strong>本页部分作品仅为个人练习与展示版本，本人不享有原作品的任何形式著作权，亦不产生直接商业收益。如涉及下架需求，请通过页尾联系方式告知，我将立即处理。如需试听混音前后（Before / After）对比版本，欢迎联系获取。
           </p>
-          <div class="proj__tags">
-            <span>VST3</span><span>AAX</span><span>Windows</span><span>macOS</span>
-          </div>
-          <div class="proj__dls">
-            <a href="assets/plugins/EQ560/EQ560_Win_VST3_AAX.zip" class="btn btn--primary" download>⬇ Windows</a>
-            <a href="assets/plugins/EQ560/EQ560_macOS_ARM.zip" class="btn btn--ghost" download>⬇ macOS ARM</a>
-            <a href="assets/plugins/EQ560/EQ560_macOS_Intel.zip" class="btn btn--ghost" download>⬇ macOS Intel</a>
-          </div>
-          <details class="proj__install">
-            <summary>安装说明</summary>
-            <div class="proj__install-inner">
-              <p><strong>Windows：</strong>解压 ZIP → 右键 <code>Install.bat</code> → 以管理员运行 → 重启 DAW</p>
-              <p><strong>macOS (M1/M2/M3)：</strong> <code>chmod +x install.sh && sudo ./install.sh</code></p>
-              <p><strong>macOS (Intel)：</strong> <code>chmod +x install.sh && sudo ./install.sh</code></p>
-            </div>
-          </details>
         </div>
-      </article>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <!-- ============ CONTACT 联系 ============ -->
-  <section id="contact" class="contact">
-    <div class="section-head">
-      <span class="section-num">06</span>
-      <h2 class="section-title">Contact</h2>
-      <span class="section-sub">开始合作</span>
-    </div>
-
-    <div class="contact__grid">
-      <form class="contact__form" id="contactForm">
-        <h3>项目询价 · 留下你的需求</h3>
-        <label>
-          <span>姓名 / 艺名</span>
-          <input type="text" name="name" required placeholder="你的名字" />
-        </label>
-        <label>
-          <span>联系方式 (微信 / 邮箱 / 手机)</span>
-          <input type="text" name="contact" required placeholder="微信号 / 邮箱 / 手机号" />
-        </label>
-        <label>
-          <span>项目类型</span>
-          <select name="type" required>
-            <option value="">— 请选择 —</option>
-            <option>Stem 混音</option>
-            <option>Mixing + Mastering</option>
-            <option>现场分轨实况混音</option>
-            <option>游戏 / 影视音频</option>
-            <option>其他 / 咨询</option>
-          </select>
-        </label>
-        <label>
-          <span>曲目数 / 截止日期</span>
-          <input type="text" name="deadline" placeholder="例:3 首 / 2026-07-15 前" />
-        </label>
-        <label>
-          <span>项目说明</span>
-          <textarea name="msg" rows="4" placeholder="简单描述风格、参考作品、特殊需求..."></textarea>
-        </label>
-        <button type="submit" class="btn btn--primary btn--full">发送询价 →</button>
-        <p class="form-status" id="formStatus"></p>
-      </form>
-
-      <aside class="contact__side">
-        <div class="qr-card">
-          <h3>微信 · 一键加好友</h3>
-          <div class="qr">
-            <!-- 把下面 src 换成你的微信二维码图片地址 -->
-            <img src="assets/wechat-qr.jpg" alt="WeChat QR" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-            <div class="qr__placeholder" style="display:none;">
-              <span>把微信二维码</span>
-              <span>放到</span>
-              <code>assets/wechat-qr.png</code>
-            </div>
-          </div>
-          <p class="qr-tip">扫码备注<strong>「混音」</strong>,我会尽快回复</p>
+    <!-- ============ RECORDING 录音 ============ -->
+    <section id="recording" class="section section--tinted">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" translate="no">Recording</p>
+          <h2 class="section-title">录音</h2>
         </div>
 
-        <ul class="contact__list">
-          <li><span>Email</span><a href="mailto:914228146@qq.com">914228146@qq.com</a></li>
-          <li><span>Location</span><span>中国 · 远程可全球</span></li>
-          <li><span>Response</span><span>通常 12 小时内</span></li>
-        </ul>
-      </aside>
-    </div>
-  </section>
+        <div class="recording-grid">
+          <article class="rec-card">
+            <a href="https://www.bilibili.com/video/BV114Gw61E75/" target="_blank" rel="noopener" class="rec-card__media">
+              <img src="assets/xiangbainian-cover.jpg" alt="微视频《向百年》封面" loading="lazy" />
+              <div class="work-card__scrim" aria-hidden="true"></div>
+              <span class="media-pill media-pill--source">B 站 · 55.6 万播放</span>
+              <span class="play-fab play-fab--static glass--clear" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+              </span>
+            </a>
+            <div class="rec-card__body">
+              <div class="rec-card__meta-row">
+                <span class="role-pill">解说旁白录音</span>
+                <span class="rec-card__source">央视新闻 · 2026.08.01 · 3分28秒</span>
+              </div>
+              <h3 class="rec-card__title">庆祝中国人民解放军建军 99 周年微视频《向百年》</h3>
+              <p class="rec-card__desc">
+                央视新闻出品建军 99 周年微视频。本人负责全片解说旁白录音工作。
+              </p>
+              <div class="rec-card__foot">
+                <div class="work-card__tags">
+                  <span>Voiceover</span>
+                  <span>Narration</span>
+                  <span>纪录片</span>
+                  <span>央视新闻</span>
+                </div>
+                <a href="https://www.bilibili.com/video/BV114Gw61E75/" target="_blank" rel="noopener" class="ext-link">
+                  <span>在 B 站观看</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
 
-  <!-- ============ FOOTER ============ -->
-    <footer class="foot">
-    <div class="foot__inner">
-      <p>© 2026 <strong>c176 studio</strong> · Audio Studio</p>
-      <p class="foot__sub">Crafted in <span>Pro Tools</span> · Designed in <span>VS Code</span></p>
+          <article class="rec-card">
+            <a href="https://weixin.qq.com/sph/A5tiyNcl67" target="_blank" rel="noopener" class="rec-card__media">
+              <img src="assets/yunxingleifen-cover.jpg" alt="纪录片《云兴雷奋一百年》封面" loading="lazy" />
+              <div class="work-card__scrim" aria-hidden="true"></div>
+              <span class="media-pill media-pill--source">微信视频号</span>
+              <span class="play-fab play-fab--static glass--clear" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+              </span>
+            </a>
+            <div class="rec-card__body">
+              <div class="rec-card__meta-row">
+                <span class="role-pill">解说旁白录音</span>
+                <span class="rec-card__source">金鹰纪实 · 2026.08.03 开播 · 湖南卫视 / 芒果 TV</span>
+              </div>
+              <h3 class="rec-card__title">大型历史人文纪录片《云兴雷奋一百年——从陶澍到黄兴》</h3>
+              <p class="rec-card__desc">
+                湖南卫视、芒果 TV、金鹰纪实卫视联合播出大型历史人文纪录片。本人负责全片解说旁白录音工作。
+              </p>
+              <div class="rec-card__foot">
+                <div class="work-card__tags">
+                  <span>Voiceover</span>
+                  <span>Narration</span>
+                  <span>历史纪录片</span>
+                  <span>金鹰纪实</span>
+                </div>
+                <a href="https://weixin.qq.com/sph/A5tiyNcl67" target="_blank" rel="noopener" class="ext-link">
+                  <span>在微信视频号观看</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES 服务与报价（全部 9 项极简分组列表） ============ -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" translate="no">Services &amp; Rates</p>
+          <h2 class="section-title">服务与报价</h2>
+          <p class="section-lead">按实际需求清晰计价，从单轨修音到完整混音母带与影视游戏音频均可承接。</p>
+        </div>
+
+        <!-- 分组 1：音乐制作 -->
+        <p class="list-group-title">音乐制作</p>
+        <div class="grouped-list rate-list">
+          <div class="rate-row rate-row--featured">
+            <div class="rate-row__main">
+              <div class="rate-row__head">
+                <h3 class="rate-row__title">混音 + 母带 · Mixing + Mastering</h3>
+                <span class="badge-subtle">推荐</span>
+              </div>
+              <p class="rate-row__desc">混音与母带一体化完成，统一声学审美，适合发行级交付。</p>
+              <p class="rate-row__meta">含 Stem 混音全部内容 · 全曲母带与流媒体 LUFS 适配 · 2 轮免费修改 · 周期 5–7 个工作日</p>
+            </div>
+            <div class="rate-row__price">
+              <span class="price-num">¥1,000</span>
+              <span class="price-unit">/ 首起</span>
+            </div>
+          </div>
+
+          <div class="rate-row">
+            <div class="rate-row__main">
+              <div class="rate-row__head">
+                <h3 class="rate-row__title">Stem 混音</h3>
+              </div>
+              <p class="rate-row__desc">基于多轨分轨的立体声混音，适合已完成录制的歌曲与器乐作品。</p>
+              <p class="rate-row__meta">分轨整理与增益管理 · 平衡 / EQ / 动态 / 空间 · 2 轮免费修改 · WAV 24bit/48k + MP3 320k · 周期 3–5 个工作日</p>
+            </div>
+            <div class="rate-row__price">
+              <span class="price-num">¥800</span>
+              <span class="price-unit">/ 首起</span>
+            </div>
+          </div>
+
+          <div class="rate-row">
+            <div class="rate-row__main">
+              <div class="rate-row__head">
+                <h3 class="rate-row__title">母带制作 · Mastering</h3>
+              </div>
+              <p class="rate-row__desc">针对已完成混音的作品进行母带处理，统一响度与音色走向，达到发行标准。</p>
+              <p class="rate-row__meta">流媒体 LUFS 响度标准化 · 专辑 / EP 曲目间音色平衡 · 立体声与相位核查 · WAV + MP3 交付 · 周期 2–3 个工作日</p>
+            </div>
+            <div class="rate-row__price">
+              <span class="price-num">¥300</span>
+              <span class="price-unit">/ 首起</span>
+            </div>
+          </div>
+
+          <div class="rate-row">
+            <div class="rate-row__main">
+              <div class="rate-row__head">
+                <h3 class="rate-row__title">贴唱混音</h3>
+              </div>
+              <p class="rate-row__desc">面向翻唱与贴唱人声，让人声与既有伴奏自然融合、快速出品。</p>
+              <p class="rate-row__meta">呼吸 / 齿音 / 爆音精修 · 人声 EQ / 压缩 / 空间 · 与伴奏相位与侧链融合 · 1 轮免费修改 · 周期 2–3 个工作日</p>
+            </div>
+            <div class="rate-row__price">
+              <span class="price-num">¥300</span>
+              <span class="price-unit">/ 首起</span>
+            </div>
+          </div>
+
+          <div class="rate-row">
+            <div class="rate-row__main">
+              <div class="rate-row__head">
+                <h3 class="rate-row__title">修音编辑 · Vocal Tuning</h3>
+              </div>
+              <p class="rate-row__desc">音准修正与节奏微调，保持自然听感，支持 Auto-Tune 与 Melodyne。</p>
+              <p class="rate-row__meta">自然或风格化音准修正 · 节奏对齐 · 呼吸与齿音精细处理 · 交付修整后干声 · 周期 1–2 个工作日</p>
+            </div>
+            <div class="rate-row__price">
+              <span class="price-num">¥150</span>
+              <span class="price-unit">/ 首起</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分组 2：实况、影视与游戏 -->
+        <p class="list-group-title">实况、影视与游戏音频</p>
+        <div class="grouped-list rate-list">
+          <div class="rate-row">
+            <div class="rate-row__main">
+              <div class="rate-row__head">
+                <h3 class="rate-row__title">现场分轨实况混音</h3>
+              </div>
+              <p class="rate-row__desc">演出实况与直播录制的多通道分轨后期缩混。</p>
+              <p class="rate-row__meta">多轨整理 / 对齐 / RX 降噪 · 房间声场还原与 FOH 听感模拟 · 立体声 / 5.1 交付 · 周期视规模而定</p>
+            </div>
+            <div class="rate-row__price">
+              <span class="price-num price-num--text">面议</span>
+            </div>
+          </div>
+
+          <div class="rate-row">
+            <div class="rate-row__main">
+              <div class="rate-row__head">
+                <h3 class="rate-row__title">游戏 / 影视音频</h3>
+              </div>
+              <p class="rate-row__desc">基于 Wwise 中间件的音频整合与沉浸式空间音频混音。</p>
+              <p class="rate-row__meta">Wwise 工程整合与优化 · 对白 / 音效 / 环境声设计 · Atmos / Ambisonic 混音 · 按里程碑交付</p>
+            </div>
+            <div class="rate-row__price">
+              <span class="price-num price-num--text">项目制</span>
+            </div>
+          </div>
+
+          <div class="rate-row">
+            <div class="rate-row__main">
+              <div class="rate-row__head">
+                <h3 class="rate-row__title">影视 / 配乐混音</h3>
+              </div>
+              <p class="rate-row__desc">影视剧、广告与短剧的配乐混音及对白后期处理，支持立体声及沉浸式格式。</p>
+              <p class="rate-row__meta">立体声 / 5.1 / Atmos 配乐混音 · 对白编辑 / 降噪 / ADR 对接 · 音效与空间处理 · 按平台规格与项目排期交付</p>
+            </div>
+            <div class="rate-row__price">
+              <span class="price-num price-num--text">项目制</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分组 3：系统与技术支持 -->
+        <p class="list-group-title">系统与技术支持</p>
+        <div class="grouped-list rate-list">
+          <div class="rate-row">
+            <div class="rate-row__main">
+              <div class="rate-row__head">
+                <h3 class="rate-row__title">声卡调试 / 音频系统搭建</h3>
+              </div>
+              <p class="rate-row__desc">个人创作环境的声卡调试、DAW 音频设置优化与硬件路由搭建。</p>
+              <p class="rate-row__meta">声卡驱动与延迟优化 · DAW Buffer / 采样率 / 路由配置 · 爆音杂音断音排查 · 监听校准建议 · 远程 1–2 小时 / 上门面议</p>
+            </div>
+            <div class="rate-row__price">
+              <span class="price-num">¥200</span>
+              <span class="price-unit">/ 次起</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="rate-footnote">
+          以上为参考起步价，最终报价依据曲目时长、轨道数与修改轮次确定。24 小时加急服务加收 30%，学生项目享 8 折优惠。
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS 自研插件 ============ -->
+    <section id="projects" class="section section--tinted">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" translate="no">Audio Software</p>
+          <h2 class="section-title">自研插件</h2>
+          <p class="section-lead">基于 JUCE 独立开发的实用音频处理工具，免费开放下载使用。</p>
+        </div>
+
+        <article class="plugin-showcase">
+          <div class="plugin-showcase__visual">
+            <img src="assets/plugins/EQ560/eq560-screenshot.png" alt="EQ560 7段均衡器插件界面截图" loading="lazy" />
+          </div>
+
+          <div class="plugin-showcase__body">
+            <div class="plugin-showcase__meta">
+              <span class="badge-subtle">VST3 / AAX</span>
+              <span class="plugin-showcase__ver">v1.0</span>
+            </div>
+            <h3 class="plugin-showcase__title">EQ560 — 7-Band EQ</h3>
+            <p class="plugin-showcase__desc">
+              七段参量与无源风格混合均衡器，灵感源自经典模拟调音台。内置高通 / 低通滤波器、高低频搁架、三段带 Q 值控制的峰值均衡，以及双 Pultec EQP-1A 风格段落。提供 Digital、Passive、Active 三种电路模式与实时频率响应曲线。
+            </p>
+
+            <div class="work-card__tags">
+              <span>VST3</span>
+              <span>AAX</span>
+              <span>Windows</span>
+              <span>macOS</span>
+            </div>
+
+            <div class="plugin-showcase__dls">
+              <a href="assets/plugins/EQ560/EQ560_Win_VST3_AAX.zip" class="btn btn--prominent" download>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+                <span>下载 Windows</span>
+              </a>
+              <a href="assets/plugins/EQ560/EQ560_macOS_ARM.zip" class="btn btn--tinted" download>macOS Apple Silicon</a>
+              <a href="assets/plugins/EQ560/EQ560_macOS_Intel.zip" class="btn btn--tinted" download>macOS Intel</a>
+            </div>
+
+            <details class="disclosure">
+              <summary class="disclosure__summary">
+                <span>查看安装说明</span>
+                <svg class="disclosure__chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </summary>
+              <div class="disclosure__content">
+                <p><strong>Windows：</strong>解压 ZIP 后，右键 <code>Install.bat</code> 选择“以管理员身份运行”，完成后重启 DAW 即可扫描加载。</p>
+                <p><strong>macOS（Apple Silicon / Intel）：</strong>解压后在终端运行 <code>chmod +x install.sh &amp;&amp; sudo ./install.sh</code>，完成后重启 DAW。</p>
+              </div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT 联系与合作 ============ -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-eyebrow" translate="no">Contact</p>
+          <h2 class="section-title">开始合作</h2>
+          <p class="section-lead">留下你的项目需求，或直接扫码与发邮件联系，通常 12 小时内回复。</p>
+        </div>
+
+        <div class="contact-grid">
+          <form class="contact-form surface-card" id="contactForm">
+            <h3 class="contact-form__title">项目需求</h3>
+
+            <div class="form-row-2">
+              <label class="field-group">
+                <span class="field-label">姓名 / 艺名</span>
+                <input class="field" type="text" name="name" required placeholder="你的称呼" autocomplete="name" />
+              </label>
+
+              <label class="field-group">
+                <span class="field-label">联系方式</span>
+                <input class="field" type="text" name="contact" required placeholder="微信号 / 邮箱 / 手机" />
+              </label>
+            </div>
+
+            <div class="form-row-2">
+              <label class="field-group">
+                <span class="field-label">项目类型</span>
+                <select class="field field--select" name="type" required>
+                  <option value="">请选择项目类型</option>
+                  <option>混音 + 母带 (Mixing + Mastering)</option>
+                  <option>Stem 混音</option>
+                  <option>母带制作 (Mastering)</option>
+                  <option>贴唱混音</option>
+                  <option>修音编辑 (Vocal Tuning)</option>
+                  <option>现场分轨实况混音</option>
+                  <option>游戏 / 影视音频</option>
+                  <option>声卡调试 / 系统搭建</option>
+                  <option>其他咨询</option>
+                </select>
+              </label>
+
+              <label class="field-group">
+                <span class="field-label">曲目数 / 期望日期</span>
+                <input class="field" type="text" name="deadline" placeholder="例：2 首 · 下周五前" />
+              </label>
+            </div>
+
+            <label class="field-group">
+              <span class="field-label">项目说明</span>
+              <textarea class="field field--area" name="msg" rows="4" placeholder="简单描述曲风、参考曲目、轨道情况或特殊要求"></textarea>
+            </label>
+
+            <button type="submit" class="btn btn--prominent btn--block">发送合作需求</button>
+          </form>
+
+          <aside class="contact-side">
+            <div class="qr-box surface-card">
+              <div class="qr-box__img">
+                <img src="assets/wechat-qr.jpg" alt="c176 微信二维码" loading="lazy" />
+              </div>
+              <div class="qr-box__text">
+                <h3>微信直接联系</h3>
+                <p>扫码添加好友，备注<strong>「混音」</strong></p>
+              </div>
+            </div>
+
+            <div class="grouped-list contact-info">
+              <div class="info-row">
+                <span class="info-row__key">邮箱</span>
+                <div class="info-row__val">
+                  <button type="button" class="copy-btn copyable" data-copy="914228146@qq.com">
+                    <span>914228146@qq.com</span>
+                    <span class="copy-hint">复制</span>
+                  </button>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="info-row__key">协作范围</span>
+                <span class="info-row__val">中国 · 支持全球远程</span>
+              </div>
+              <div class="info-row">
+                <span class="info-row__key">响应时间</span>
+                <span class="info-row__val">通常 12 小时内</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ 页脚 ============ -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__copy">© 2026 c176 · 混音、母带与录音</p>
+      <p class="footer__sub">914228146@qq.com · 远程面向全球</p>
     </div>
   </footer>
 
-  <!-- 询价成功 → 双通道联系模态框 -->
-  <div class="modal" id="contactModal" aria-hidden="true">
-    <div class="modal__box modal__box--contact">
-      <button class="modal__close" id="contactClose" aria-label="关闭">×</button>
-      <h3>✅ 询价已记录!</h3>
-      <p class="modal__sub">感谢你的信任。请通过以下任一方式联系我,我会尽快回复。</p>
-
-      <div class="contact-channels">
-        <div class="contact-channel">
-          <div class="contact-channel__qr">
-            <img src="assets/wechat-qr.jpg" alt="WeChat QR" />
-          </div>
-          <div class="contact-channel__info">
-            <h4>微信 · 加好友</h4>
-            <p>扫码添加,备注<strong>「混音」</strong></p>
-          </div>
-        </div>
-
-        <div class="contact-channel">
-          <div class="contact-channel__icon">✉</div>
-          <div class="contact-channel__info">
-            <h4>邮件</h4>
-            <p>
-              <a href="mailto:914228146@qq.com" id="contactEmail" class="copyable" data-copy="914228146@qq.com">
-                914228146@qq.com
-              </a>
-              <span class="copy-hint">点击复制</span>
-            </p>
-          </div>
+  <!-- ============ 底部浮动播放条（Liquid Glass 功能层） ============ -->
+  <div class="player-dock glass" id="playerDock" role="region" aria-label="音频播放器" hidden>
+    <div class="player-dock__inner">
+      <div class="player-dock__info">
+        <img class="player-dock__cover" id="dockCover" src="assets/pop-guide-cover.png" alt="" />
+        <div class="player-dock__text">
+          <div class="player-dock__title" id="dockTitle">孤独生活指南</div>
+          <div class="player-dock__sub" id="dockSub">30s 预览 · 流行</div>
         </div>
       </div>
 
-      <p class="contact-foot">通常 12 小时内回复 · 远程可全球</p>
-    </div>
-  </div>
+      <div class="player-dock__controls">
+        <button class="icon-btn player-dock__play" id="dockPlayBtn" type="button" aria-label="播放或暂停">
+          <svg class="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5L8 5.5z"/></svg>
+          <svg class="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
+        </button>
 
-  <!-- Before/After 模态框 -->
-  <div class="modal" id="baModal" aria-hidden="true">
-    <div class="modal__box">
-      <button class="modal__close" id="baClose" aria-label="关闭">×</button>
-      <h3 id="baTitle">Before / After 对比</h3>
-      <p class="modal__sub">点击左右切换,体验混音前后的差异</p>
-      <div class="ba">
-        <div class="ba__pane" id="baBefore">
-          <span class="ba__label">BEFORE · 混音前</span>
-          <p class="ba__hint">原始分轨 Mix</p>
-        </div>
-        <div class="ba__pane ba__pane--after" id="baAfter">
-          <span class="ba__label">AFTER · 混音后</span>
-          <p class="ba__hint">c176 studio 混音版</p>
+        <div class="player-dock__scrub-wrap">
+          <span class="player-dock__time" id="dockCurrent">0:00</span>
+          <input class="scrubber" id="dockScrubber" type="range" min="0" max="100" value="0" step="0.1" aria-label="当前曲目播放进度" />
+          <span class="player-dock__time" id="dockDuration">0:30</span>
         </div>
       </div>
-      <p class="modal__foot">
-        💡 上传对比音频:把 <code>*-before.mp3</code> 和 <code>*-after.mp3</code> 放进 <code>assets/</code>,
-        即可在 <code>script.js</code> 的 <code>baTracks</code> 对象中绑定。
-      </p>
+
+      <div class="player-dock__right">
+        <div class="segmented segmented--compact" role="group" aria-label="切换预览或完整版">
+          <button class="segmented__btn" id="dockModePreview" type="button" aria-pressed="true">预览</button>
+          <button class="segmented__btn" id="dockModeFull" type="button" aria-pressed="false">完整版</button>
+        </div>
+        <button class="icon-btn" id="dockClose" type="button" aria-label="关闭播放器">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <!-- ============ 询价成功弹窗（Sheet） ============ -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal__sheet">
+      <div class="modal__head">
+        <div class="modal__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <button class="icon-btn modal__close" id="contactClose" type="button" aria-label="关闭弹窗">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+      <h3 class="modal__title" id="modalTitle">需求已收到</h3>
+      <p class="modal__sub">也可以通过微信或邮箱直接联系我，通常会更快沟通细节。</p>
+
+      <div class="modal__channels">
+        <div class="modal__qr">
+          <img src="assets/wechat-qr.jpg" alt="微信二维码" />
+        </div>
+        <div class="modal__info">
+          <p class="modal__channel-title">微信扫码添加，备注「混音」</p>
+          <button type="button" class="copy-btn copyable" data-copy="914228146@qq.com">
+            <span>914228146@qq.com</span>
+            <span class="copy-hint">复制邮箱</span>
+          </button>
+          <p class="modal__foot">通常 12 小时内回复 · 支持全球远程</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261229"></script>
 </body>
 </html>
