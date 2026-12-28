@@ -1,8 +1,10 @@
 /* ==========================================================================
  * 秦康民 · c176 — Personal Resume & Audio Portfolio
- * Design System: Apple HIG-inspired Two-Layer Architecture (Light & Dark)
+ * Design System: Apple HIG Two-Layer Architecture + Apple.com Motion Craft
  * - Content Layer: Opaque semantic surfaces (--bg, --bg-grouped, --bg-cell)
  * - Functional Layer: Liquid Glass ONLY on topbar, mobile menu, player dock, media fabs
+ * - Motion: Living acoustic sine-wave Hero canvas, scroll-linked depth & reveals,
+ *           gliding nav indicator, subtle anodized specular sheen, live audio EQ bars
  * - Contrast: All text pairs verified >= 4.5:1 in both light and dark modes
  * ========================================================================== */
 
@@ -19,12 +21,12 @@
   --label: #1d1d1f;
   --label-2: #515154;
   --placeholder: #5c5c60;
-  --separator: rgba(60, 60, 67, 0.16);
+  --separator: rgba(60, 60, 67, 0.15);
   --separator-strong: rgba(60, 60, 67, 0.28);
 
   /* Fills & Controls (Light) */
   --fill: rgba(118, 118, 128, 0.16);
-  --fill-2: rgba(118, 118, 128, 0.12);
+  --fill-2: rgba(118, 118, 128, 0.11);
   --fill-buf: rgba(118, 118, 128, 0.34);
   --segment-track: rgba(118, 118, 128, 0.12);
   --segment-selected: #ffffff;
@@ -35,11 +37,23 @@
   --accent-text: #005bc1;      /* text on light & fill-2: >= 5.15:1 */
   --status-green: #248a3d;
 
-  /* Functional Layer: Liquid Glass (Light) */
+  /* Keynote Metallic Display Gradient (Light — every stop >= 7.8:1 on #fff) */
+  --hero-grad-start: #1d1d1f;
+  --hero-grad-mid: #1a2d4c;
+  --hero-grad-end: #004da6;
+
+  /* Hero Acoustic Aura & Anodized Specular Sheen (Light) */
+  --aura-1: rgba(0, 113, 227, 0.085);
+  --aura-2: rgba(94, 92, 230, 0.055);
+  --sheen-color: rgba(0, 113, 227, 0.06);
+  --card-hover-shadow: 0 18px 40px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.03);
+
+  /* Functional Layer: Liquid Glass (Light — Apple 2025 spec: 24px blur, 1.5x sat) */
   --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-scrolled: rgba(255, 255, 255, 0.78);
   --glass-border: rgba(0, 0, 0, 0.08);
-  --glass-highlight: rgba(255, 255, 255, 0.85);
-  --glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --glass-highlight: rgba(255, 255, 255, 0.9);
+  --glass-shadow: 0 10px 32px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
 
   /* Clear Liquid Glass over Media (with 35% dark dimming) */
   --media-glass-bg: rgba(28, 28, 30, 0.48);
@@ -59,23 +73,24 @@
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Motion */
+  /* Apple Spring & Deceleration Curves */
   --ease: cubic-bezier(0.32, 0.72, 0, 1);
-  --dur: 0.32s;
-  --dur-fast: 0.16s;
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 0.34s;
+  --dur-fast: 0.18s;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: #000000;
-    --bg-grouped: #0d0d0f;
+    --bg-grouped: #0c0c0e;
     --bg-cell: #1c1c1e;
     --bg-elevated: #1c1c1e;
 
     --label: #f5f5f7;
     --label-2: #a1a1a6;
     --placeholder: #a1a1a6;
-    --separator: rgba(235, 235, 245, 0.14);
+    --separator: rgba(235, 235, 245, 0.13);
     --separator-strong: rgba(235, 235, 245, 0.24);
 
     --fill: rgba(120, 120, 128, 0.34);
@@ -89,10 +104,22 @@
     --accent-text: #4da3ff;    /* text on cell & fill-2: >= 4.86:1 */
     --status-green: #30d158;
 
-    --glass-bg: rgba(28, 28, 30, 0.74);
+    /* Keynote Metallic Display Gradient (Dark — every stop >= 11:1 on #000) */
+    --hero-grad-start: #ffffff;
+    --hero-grad-mid: #dceaff;
+    --hero-grad-end: #8fc5ff;
+
+    /* Hero Acoustic Aura & Anodized Specular Sheen (Dark) */
+    --aura-1: rgba(10, 132, 255, 0.16);
+    --aura-2: rgba(94, 92, 230, 0.12);
+    --sheen-color: rgba(255, 255, 255, 0.065);
+    --card-hover-shadow: 0 22px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+
+    --glass-bg: rgba(28, 28, 30, 0.72);
+    --glass-bg-scrolled: rgba(28, 28, 30, 0.8);
     --glass-border: rgba(255, 255, 255, 0.14);
-    --glass-highlight: rgba(255, 255, 255, 0.1);
-    --glass-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+    --glass-highlight: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 14px 38px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
   }
 }
 
@@ -117,10 +144,11 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  overflow-x: clip;
 }
 
 body.has-player {
-  padding-bottom: 108px;
+  padding-bottom: 110px;
 }
 
 img {
@@ -175,24 +203,49 @@ button, input, select, textarea {
 /* ---------- Functional Layer: Liquid Glass ---------- */
 .glass {
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  border-bottom: 0.5px solid var(--glass-border);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border-bottom: 0.5px solid transparent;
 }
 
 .glass--clear {
   background: var(--media-glass-bg);
-  -webkit-backdrop-filter: blur(12px) saturate(150%);
-  backdrop-filter: blur(12px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
   border: 0.5px solid var(--media-glass-border);
   color: #ffffff;
 }
 
-/* ---------- Top Navigation ---------- */
+/* ---------- Top Navigation (Scroll Morph + Gliding Pill + Edge Fade) ---------- */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 100;
+  background: transparent;
+  transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+.topbar.is-scrolled {
+  background: var(--glass-bg-scrolled);
+  border-bottom-color: var(--glass-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 16px;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(180deg, var(--glass-bg-scrolled) 0%, transparent 100%);
+  transition: opacity var(--dur) var(--ease);
+}
+
+.topbar.is-scrolled::after {
+  opacity: 0.55;
 }
 
 .topbar__inner {
@@ -204,6 +257,27 @@ button, input, select, textarea {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
+}
+
+.topbar__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.topbar__progress-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  opacity: 0.65;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 .brand {
@@ -236,12 +310,34 @@ button, input, select, textarea {
 }
 
 .nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 2px;
 }
 
+/* Apple-style Gliding Active Navigation Pill */
+.nav__indicator {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  height: 34px;
+  border-radius: var(--radius-pill);
+  background: var(--fill-2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -50%, 0);
+  transition: transform 0.36s var(--ease), width 0.36s var(--ease), opacity 0.2s ease;
+  will-change: transform, width;
+}
+
+.nav__indicator.is-visible {
+  opacity: 1;
+}
+
 .nav__link {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -251,13 +347,12 @@ button, input, select, textarea {
   font-weight: 500;
   color: var(--label-2);
   white-space: nowrap;
-  transition: color var(--dur-fast) ease, background var(--dur-fast) ease;
+  transition: color var(--dur-fast) ease;
 }
 
 .nav__link:hover,
 .nav__link.is-active {
   color: var(--label);
-  background: var(--fill-2);
 }
 
 .topbar__actions {
@@ -283,6 +378,7 @@ button, input, select, textarea {
 .mobile-menu {
   border-top: 0.5px solid var(--separator);
   padding: 8px var(--gutter) 16px;
+  background: var(--glass-bg-scrolled);
 }
 
 .mobile-menu__nav {
@@ -333,11 +429,11 @@ button, input, select, textarea {
   line-height: 1;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform var(--dur-fast) ease, opacity var(--dur-fast) ease, background var(--dur-fast) ease;
+  transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) ease, background var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.965);
 }
 
 .btn--sm {
@@ -349,9 +445,11 @@ button, input, select, textarea {
 .btn--prominent {
   background: var(--accent-fill);
   color: #ffffff;
+  box-shadow: 0 1px 2px rgba(0, 102, 204, 0.22);
 }
 .btn--prominent:hover {
-  opacity: 0.92;
+  opacity: 0.93;
+  box-shadow: 0 6px 18px rgba(0, 102, 204, 0.26);
 }
 
 .btn--tinted {
@@ -378,7 +476,7 @@ button, input, select, textarea {
   background: transparent;
   color: var(--label);
   cursor: pointer;
-  transition: background var(--dur-fast) ease, transform var(--dur-fast) ease;
+  transition: background var(--dur-fast) ease, transform var(--dur-fast) var(--ease);
 }
 
 .icon-btn:hover {
@@ -386,7 +484,41 @@ button, input, select, textarea {
 }
 
 .icon-btn:active {
-  transform: scale(0.94);
+  transform: scale(0.92);
+}
+
+/* ---------- Live Audio Equalizer Bars (Apple Music Style) ---------- */
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+  margin-right: 4px;
+}
+
+.eq-bars i {
+  display: block;
+  width: 2.2px;
+  height: 100%;
+  border-radius: 99px;
+  background: currentColor;
+  transform-origin: bottom center;
+  transform: scaleY(0.28);
+  transition: transform 0.08s linear;
+}
+
+.eq-bars--dock {
+  color: var(--accent-text);
+  height: 12px;
+  margin-right: 0;
+  margin-left: 6px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity var(--dur-fast) ease;
+}
+
+.player-dock.is-playing .eq-bars--dock {
+  opacity: 1;
 }
 
 /* ---------- Loading Spinner ---------- */
@@ -437,17 +569,87 @@ button, input, select, textarea {
   border-top-color: #ffffff;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Scroll Reveal & Keynote Entrance ---------- */
+.js-motion .hero-enter {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  animation: heroRise 0.82s var(--ease-reveal) var(--delay, 0ms) forwards;
+}
+
+@keyframes heroRise {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.js-motion .reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0) scale(0.985);
+  transition: opacity 0.72s var(--ease-reveal), transform 0.72s var(--ease-reveal);
+  transition-delay: calc(var(--stagger, 0) * 75ms);
+  will-change: opacity, transform;
+}
+
+.js-motion .reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* ---------- Hero Stage (Living Acoustic Wave + Ambient Aura) ---------- */
 .hero {
-  padding: clamp(64px, 10vw, 118px) 0 clamp(52px, 7.5vw, 88px);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(72px, 11vw, 132px) 0 clamp(56px, 8vw, 94px);
   background: var(--bg);
 }
 
+.hero__stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero__aura {
+  position: absolute;
+  left: 50%;
+  top: -18%;
+  width: min(1240px, 130vw);
+  height: 540px;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse 56% 52% at 48% 42%, var(--aura-1) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 48% at 62% 52%, var(--aura-2) 0%, transparent 72%);
+  filter: blur(28px);
+}
+
+.hero__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero__fade-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 110px;
+  background: linear-gradient(180deg, transparent 0%, var(--bg) 100%);
+}
+
 .hero__inner {
+  position: relative;
+  z-index: 1;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
+  will-change: transform, opacity;
 }
 
 .status-pill {
@@ -465,6 +667,7 @@ button, input, select, textarea {
 }
 
 .status-pill__dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -472,13 +675,34 @@ button, input, select, textarea {
   flex-shrink: 0;
 }
 
+.status-pill__dot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1.5px solid var(--status-green);
+  opacity: 0.45;
+  animation: pulseDot 2.6s var(--ease) infinite;
+}
+
+@keyframes pulseDot {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.55;
+  }
+  70%, 100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
 .hero__title {
   margin: 0;
-  max-width: 780px;
-  font-size: clamp(1.95rem, 5.4vw, 3.85rem);
+  max-width: 800px;
+  font-size: clamp(2rem, 5.6vw, 4.1rem);
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  line-height: 1.14;
+  letter-spacing: -0.032em;
   text-wrap: balance;
   color: var(--label);
 }
@@ -489,11 +713,19 @@ button, input, select, textarea {
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--accent-text);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.hero__headline-gradient {
+  display: inline-block;
+  background: linear-gradient(120deg, var(--hero-grad-start) 15%, var(--hero-grad-mid) 58%, var(--hero-grad-end) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .hero__lead {
-  margin: 20px auto 0;
+  margin: 22px auto 0;
   max-width: 700px;
   font-size: clamp(1rem, 1.8vw, 1.15rem);
   line-height: 1.68;
@@ -506,7 +738,7 @@ button, input, select, textarea {
 }
 
 .hero__actions {
-  margin-top: 30px;
+  margin-top: 32px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -514,7 +746,7 @@ button, input, select, textarea {
 }
 
 .hero__specs {
-  margin: clamp(44px, 6.5vw, 72px) 0 0;
+  margin: clamp(46px, 6.5vw, 74px) 0 0;
   padding-top: 26px;
   width: 100%;
   border-top: 0.5px solid var(--separator);
@@ -541,7 +773,7 @@ button, input, select, textarea {
 
 /* ---------- Sections ---------- */
 .section {
-  padding: clamp(64px, 8.5vw, 104px) 0;
+  padding: clamp(64px, 8.5vw, 108px) 0;
   background: var(--bg);
   scroll-margin-top: 56px;
 }
@@ -551,7 +783,7 @@ button, input, select, textarea {
 }
 
 .section-head {
-  margin-bottom: clamp(28px, 4vw, 42px);
+  margin-bottom: clamp(28px, 4vw, 44px);
   max-width: 700px;
 }
 
@@ -566,10 +798,10 @@ button, input, select, textarea {
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-size: clamp(1.75rem, 3.6vw, 2.55rem);
   font-weight: 700;
   line-height: 1.18;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.028em;
   color: var(--label);
 }
 
@@ -580,12 +812,47 @@ button, input, select, textarea {
   color: var(--label-2);
 }
 
-/* ---------- Content Surfaces (Solid, No Glass) ---------- */
+/* ---------- Content Surfaces (Solid Opaque + Anodized Specular Hover) ---------- */
 .surface-card {
+  position: relative;
   background: var(--bg-cell);
   border-radius: var(--radius-lg);
   border: 0.5px solid var(--separator);
   padding: 24px;
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--dur) var(--ease), border-color var(--dur-fast) ease, box-shadow var(--dur) var(--ease);
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--sheen-color), transparent 65%);
+  transition: opacity 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card:hover {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: var(--card-hover-shadow);
+    border-color: var(--separator-strong);
+  }
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+}
+
+.metric-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--label);
 }
 
 /* ---------- Resume Bento Grid ---------- */
@@ -776,6 +1043,11 @@ button, input, select, textarea {
   align-items: center;
   justify-content: center;
   margin-bottom: 16px;
+  transition: transform var(--dur) var(--ease);
+}
+
+.surface-card:hover .surface-card__icon {
+  transform: scale(1.06);
 }
 
 .surface-card__title {
@@ -841,6 +1113,7 @@ button, input, select, textarea {
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--label-2);
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
 }
 
 .chip--strong {
@@ -882,7 +1155,7 @@ button, input, select, textarea {
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, transform var(--dur-fast) ease;
 }
 
 .segmented__btn::before {
@@ -927,7 +1200,6 @@ button, input, select, textarea {
   padding: 12px;
   display: flex;
   flex-direction: column;
-  transition: border-color var(--dur-fast) ease, box-shadow var(--dur) var(--ease);
 }
 
 .work-card.is-hidden {
@@ -951,18 +1223,18 @@ button, input, select, textarea {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.5s var(--ease);
+  transition: transform 0.65s var(--ease);
 }
 
 .work-card:hover .work-card__media img,
 .rec-card:hover .rec-card__media img {
-  transform: scale(1.03);
+  transform: scale(1.045);
 }
 
 .work-card__scrim {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.35) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.36) 100%);
   pointer-events: none;
 }
 
@@ -971,19 +1243,20 @@ button, input, select, textarea {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: transform var(--dur-fast) ease, background var(--dur-fast) ease;
+  transition: transform var(--dur-fast) var(--ease), background var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 
 .play-fab:hover {
-  transform: translate(-50%, -50%) scale(1.06);
+  transform: translate(-50%, -50%) scale(1.08);
   background: rgba(28, 28, 30, 0.68);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
 .play-fab .icon-pause,
@@ -1007,6 +1280,8 @@ button, input, select, textarea {
 .media-pill {
   position: absolute;
   top: 12px;
+  display: inline-flex;
+  align-items: center;
   padding: 4px 10px;
   border-radius: var(--radius-pill);
   font-size: 0.75rem;
@@ -1111,7 +1386,11 @@ button, input, select, textarea {
   justify-content: center;
   cursor: pointer;
   position: relative;
-  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-fast) ease;
+}
+
+.inline-player__play:active {
+  transform: scale(0.92);
 }
 
 .inline-player__play::before {
@@ -1211,7 +1490,7 @@ button, input, select, textarea {
 }
 
 .scrubber:hover::-webkit-slider-thumb {
-  transform: scale(1.15);
+  transform: scale(1.18);
 }
 
 .scrubber::-moz-range-thumb {
@@ -1407,6 +1686,11 @@ button, input, select, textarea {
   justify-content: space-between;
   gap: 20px;
   padding: 20px 24px;
+  transition: background var(--dur-fast) ease;
+}
+
+.rate-row:hover {
+  background: var(--fill-2);
 }
 
 .rate-row + .rate-row::before {
@@ -1497,7 +1781,7 @@ button, input, select, textarea {
   color: var(--label-2);
 }
 
-/* ---------- Projects (EQ560 Showcase) ---------- */
+/* ---------- Projects (EQ560 Showcase + Interactive 3D Hardware Tilt) ---------- */
 .plugin-showcase {
   background: var(--bg-cell);
   border-radius: var(--radius-lg);
@@ -1514,10 +1798,26 @@ button, input, select, textarea {
   overflow: hidden;
   border: 0.5px solid var(--separator);
   background: var(--bg-grouped);
-  padding: 20px;
+  padding: 22px;
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 960px;
+}
+
+.plugin-showcase__frame {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+  will-change: transform;
+}
+
+.plugin-showcase__visual:hover .plugin-showcase__frame {
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.28);
 }
 
 .plugin-showcase__visual picture {
@@ -1527,8 +1827,20 @@ button, input, select, textarea {
 .plugin-showcase__visual img {
   width: 100%;
   height: auto;
-  border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  display: block;
+}
+
+.plugin-showcase__glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, 0.22), transparent 62%);
+  transition: opacity 0.3s ease;
+}
+
+.plugin-showcase__visual:hover .plugin-showcase__glint {
+  opacity: 1;
 }
 
 .plugin-showcase__body {
@@ -1825,17 +2137,17 @@ button, input, select, textarea {
   border: 0.5px solid var(--glass-border);
   box-shadow: inset 0 1px 0 var(--glass-highlight), var(--glass-shadow);
   padding: 10px 14px;
-  animation: dockIn var(--dur) var(--ease);
+  animation: dockIn 0.38s var(--ease);
 }
 
 @keyframes dockIn {
   from {
     opacity: 0;
-    transform: translate(-50%, 16px);
+    transform: translate(-50%, 18px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translate(-50%, 0);
+    transform: translate(-50%, 0) scale(1);
   }
 }
 
@@ -1853,15 +2165,28 @@ button, input, select, textarea {
   min-width: 0;
 }
 
-.player-dock__cover {
+.player-dock__cover-wrap {
   width: 44px;
   height: 44px;
   border-radius: 10px;
-  object-fit: cover;
+  overflow: hidden;
   flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+
+.player-dock__cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .player-dock__text {
+  min-width: 0;
+}
+
+.player-dock__title-row {
+  display: flex;
+  align-items: center;
   min-width: 0;
 }
 
@@ -1962,6 +2287,18 @@ button, input, select, textarea {
   border: 0.5px solid var(--separator);
   padding: 24px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
+  animation: sheetIn 0.32s var(--ease);
+}
+
+@keyframes sheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .modal__head {
@@ -2141,22 +2478,32 @@ button, input, select, textarea {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .js-motion .hero-enter,
+  .js-motion .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
   .glass,
   .glass--clear,
   .player-dock,
-  .modal {
+  .modal,
+  .topbar.is-scrolled {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
   .glass,
-  .player-dock {
+  .player-dock,
+  .topbar.is-scrolled {
     background: var(--bg-elevated);
   }
   .glass--clear {
     background: rgba(28, 28, 30, 0.88);
+  }
+  .topbar::after {
+    display: none;
   }
 }
 
