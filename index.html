@@ -7,12 +7,17 @@
   <meta name="keywords" content="秦康民,c176,录音师,混音师,母带,声音设计,录音艺术,求职作品集,Pro Tools,REAPER,Wwise,JUCE,EQ560" />
   <title>秦康民 · c176 — 录音、混音与声音设计</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
-  <link rel="stylesheet" href="styles.css?v=20261229v2" />
+  <script>
+    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('js-motion');
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=20261229v3" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文内容</a>
 
-  <!-- ============ 顶部导航（Liquid Glass 功能层） ============ -->
+  <!-- ============ 顶部导航（Liquid Glass 功能层 + 滚动边沿虚化） ============ -->
   <header class="topbar glass" id="topbar">
     <div class="topbar__inner">
       <a href="#home" class="brand" aria-label="秦康民 · c176 首页">
@@ -30,7 +35,8 @@
         <span class="brand__real">秦康民</span>
       </a>
 
-      <nav class="nav" aria-label="主导航">
+      <nav class="nav" id="desktopNav" aria-label="主导航">
+        <span class="nav__indicator" id="navIndicator" aria-hidden="true"></span>
         <a href="#resume" class="nav__link">履历</a>
         <a href="#works" class="nav__link">混音作品</a>
         <a href="#recording" class="nav__link">录音</a>
@@ -55,6 +61,11 @@
       </div>
     </div>
 
+    <!-- 极细滚动进度丝线 -->
+    <div class="topbar__progress" aria-hidden="true">
+      <span class="topbar__progress-bar" id="scrollProgress"></span>
+    </div>
+
     <!-- 移动端展开菜单（Liquid Glass） -->
     <div class="mobile-menu" id="mobileMenu" hidden>
       <nav class="mobile-menu__nav" aria-label="移动端导航">
@@ -70,24 +81,30 @@
   </header>
 
   <main id="main">
-    <!-- ============ HERO 首屏 ============ -->
+    <!-- ============ HERO 声波舞台首屏 ============ -->
     <section id="home" class="hero">
-      <div class="container hero__inner">
-        <div class="status-pill">
+      <div class="hero__stage" aria-hidden="true">
+        <div class="hero__aura"></div>
+        <canvas class="hero__canvas" id="heroCanvas"></canvas>
+        <div class="hero__fade-bottom"></div>
+      </div>
+
+      <div class="container hero__inner" id="heroParallax">
+        <div class="status-pill hero-enter" style="--delay: 0ms">
           <span class="status-pill__dot" aria-hidden="true"></span>
           <span>求职：录音 / 混音 / 声音设计 · 同步开放项目合作</span>
         </div>
 
-        <h1 class="hero__title">
+        <h1 class="hero__title hero-enter" style="--delay: 80ms">
           <span class="hero__kicker">秦康民 · <span translate="no">c176</span></span>
-          录音、混音与声音设计。
+          <span class="hero__headline-gradient">录音、混音与声音设计。</span>
         </h1>
 
-        <p class="hero__lead">
+        <p class="hero__lead hero-enter" style="--delay: 160ms">
           天津传媒学院录音艺术专业本科在读（2027 届），曾任北京周腔扬调实习录音师，参与央视新闻与湖南卫视纪录片旁白录制；<br class="br-desktop" />同步独立承接混音、母带与影视游戏音频项目。
         </p>
 
-        <div class="hero__actions">
+        <div class="hero__actions hero-enter" style="--delay: 240ms">
           <a href="#works" class="btn btn--prominent">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
             <span>试听作品</span>
@@ -98,7 +115,7 @@
           </a>
         </div>
 
-        <dl class="hero__specs" aria-label="核心背景与工作规格">
+        <dl class="hero__specs hero-enter" style="--delay: 320ms" aria-label="核心背景与工作规格">
           <div class="spec-item">
             <dt>求职意向</dt>
             <dd>录音师 · 混音师 · 声音设计</dd>
@@ -122,7 +139,7 @@
     <!-- ============ RESUME & CAPABILITIES 履历与能力 ============ -->
     <section id="resume" class="section section--tinted">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="section-eyebrow" translate="no">Resume &amp; Capabilities</p>
           <h2 class="section-title">履历与能力</h2>
           <p class="section-lead">
@@ -130,10 +147,10 @@
           </p>
         </div>
 
-        <!-- 履历双栏卡片（实体表面，严格遵循苹果两层材质） -->
+        <!-- 履历双栏卡片（实体表面 + 轻盈微光追踪） -->
         <div class="resume-grid">
           <!-- 左栏：实习经历 + 项目实践 -->
-          <article class="surface-card resume-card">
+          <article class="surface-card spotlight-card resume-card reveal" style="--stagger: 0">
             <h3 class="resume-card__heading">实习与项目经历</h3>
 
             <div class="timeline-item">
@@ -149,7 +166,7 @@
               </div>
               <ul class="timeline-list">
                 <li>担任棚内录音师，负责纪录片解说与商业配音的录制及音频后期处理。</li>
-                <li><strong>央视新闻《向百年》</strong>（建军 99 周年微视频）：负责全片解说旁白录音，B 站播放量 55.6 万。</li>
+                <li><strong>央视新闻《向百年》</strong>（建军 99 周年微视频）：负责全片解说旁白录音，B 站播放量 <span class="metric-num" data-count-to="55.6" data-decimals="1" data-suffix=" 万">55.6 万</span>。</li>
                 <li><strong>《云兴雷奋一百年——从陶澍到黄兴》</strong>：负责全片解说旁白录音，于湖南卫视、芒果 TV、金鹰纪实卫视播出。</li>
               </ul>
             </div>
@@ -191,7 +208,7 @@
 
           <!-- 右栏：教育背景 + 荣誉认证 + 校园经历 -->
           <div class="resume-side">
-            <article class="surface-card resume-card">
+            <article class="surface-card spotlight-card resume-card reveal" style="--stagger: 1">
               <h3 class="resume-card__heading">教育背景</h3>
               <div class="timeline-item">
                 <div class="timeline-item__head">
@@ -209,12 +226,12 @@
               </div>
             </article>
 
-            <article class="surface-card resume-card">
+            <article class="surface-card spotlight-card resume-card reveal" style="--stagger: 2">
               <h3 class="resume-card__heading">荣誉与认证</h3>
               <ul class="honor-list">
                 <li>
-                  <div class="honor-list__title">2025 声音设计与作品创新技能大赛 · “哈曼杯”混音赛道 全国 50 强</div>
-                  <div class="honor-list__sub">中国录音师协会主办，全国 1529 名选手参赛的国家级专业赛事</div>
+                  <div class="honor-list__title">2025 声音设计与作品创新技能大赛 · “哈曼杯”混音赛道 全国 <span class="metric-num" data-count-to="50" data-decimals="0" data-suffix=" 强">50 强</span></div>
+                  <div class="honor-list__sub">中国录音师协会主办，全国 <span class="metric-num" data-count-to="1529" data-decimals="0">1529</span> 名选手参赛的国家级专业赛事</div>
                 </li>
                 <li>
                   <div class="honor-list__title">Dante Certification Level 1</div>
@@ -223,7 +240,7 @@
               </ul>
             </article>
 
-            <article class="surface-card resume-card">
+            <article class="surface-card spotlight-card resume-card reveal" style="--stagger: 3">
               <h3 class="resume-card__heading">校园经历</h3>
               <div class="timeline-item">
                 <div class="timeline-item__head">
@@ -243,7 +260,7 @@
         </div>
 
         <!-- 简历下载条 -->
-        <div class="resume-banner">
+        <div class="resume-banner spotlight-card reveal">
           <div class="resume-banner__text">
             <strong>一页 A4 完整简历（公网脱敏版）</strong>
             <span>已隐藏个人手机号，方便 HR 与制作团队归档转发；完整联系方式可通过邮箱或微信获取。</span>
@@ -256,7 +273,7 @@
 
         <!-- 三大业务方向（严格保留音乐 / 影视 / 游戏三列结构，不提 EQ560） -->
         <div class="bento-3 resume-domains">
-          <article class="surface-card">
+          <article class="surface-card spotlight-card reveal" style="--stagger: 0">
             <div class="surface-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 18V5l12-2v13"/>
@@ -270,7 +287,7 @@
             </p>
           </article>
 
-          <article class="surface-card">
+          <article class="surface-card spotlight-card reveal" style="--stagger: 1">
             <div class="surface-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="4" width="20" height="16" rx="3"/>
@@ -285,7 +302,7 @@
             </p>
           </article>
 
-          <article class="surface-card">
+          <article class="surface-card spotlight-card reveal" style="--stagger: 2">
             <div class="surface-card__icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="6" width="18" height="12" rx="4"/>
@@ -303,7 +320,7 @@
         </div>
 
         <!-- 技能矩阵（对齐简历五大模块） -->
-        <div class="grouped-list about-specs">
+        <div class="grouped-list about-specs reveal">
           <div class="grouped-row">
             <span class="grouped-row__label">数字音频工作站</span>
             <div class="chip-group">
@@ -341,7 +358,7 @@
             <span class="grouped-row__label">音频工程与网络</span>
             <div class="chip-group">
               <span class="chip chip--strong">Dante Level 1</span>
-              <span class="chip">流媒体 LUFS 响度规范</span>
+              <span class="chip">流媒体 LUFS 规范</span>
               <span class="chip">Sonarworks</span>
               <span class="chip">Genelec 监听校准</span>
             </div>
@@ -362,7 +379,7 @@
     <!-- ============ WORKS 混音与母带作品 ============ -->
     <section id="works" class="section">
       <div class="container">
-        <div class="section-head section-head--row">
+        <div class="section-head section-head--row reveal">
           <div>
             <p class="section-eyebrow" translate="no">Selected Works</p>
             <h2 class="section-title">混音与母带作品</h2>
@@ -370,7 +387,7 @@
           </div>
         </div>
 
-        <div class="filter-bar">
+        <div class="filter-bar reveal">
           <div class="segmented" role="tablist" aria-label="按音乐风格筛选作品">
             <button class="segmented__btn" type="button" data-cat="all" role="tab" aria-selected="true" aria-pressed="true">全部</button>
             <button class="segmented__btn" type="button" data-cat="pop" role="tab" aria-selected="false" aria-pressed="false">流行</button>
@@ -384,7 +401,7 @@
 
         <div class="works-grid" id="worksGrid">
           <!-- 作品 01：孤独生活指南 -->
-          <article class="work-card" data-cat="pop" data-id="pop-guide" data-title="孤独生活指南" data-artist="流行 / 华语流行 · Vocal Production" data-cover="assets/pop-guide-cover.webp" data-preview="assets/pop-guide_preview.mp3" data-full="assets/pop-guide.mp3" data-preview-dur="30.04" data-full-dur="218.14">
+          <article class="work-card spotlight-card reveal" style="--stagger: 0" data-cat="pop" data-id="pop-guide" data-title="孤独生活指南" data-artist="流行 / 华语流行 · Vocal Production" data-cover="assets/pop-guide-cover.webp" data-preview="assets/pop-guide_preview.mp3" data-full="assets/pop-guide.mp3" data-preview-dur="30.04" data-full-dur="218.14">
             <div class="work-card__media">
               <picture>
                 <source srcset="assets/pop-guide-cover.webp" type="image/webp" />
@@ -396,7 +413,10 @@
                 <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
                 <span class="spinner" aria-hidden="true"></span>
               </button>
-              <span class="media-pill media-pill--playing" aria-hidden="true">正在播放</span>
+              <span class="media-pill media-pill--playing" aria-hidden="true">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>正在播放</span>
+              </span>
             </div>
             <div class="work-card__body">
               <div class="work-card__top">
@@ -433,7 +453,7 @@
           </article>
 
           <!-- 作品 02：下等马 -->
-          <article class="work-card" data-cat="pop" data-id="xiadengma" data-title="下等马" data-artist="流行 / 华语流行 · Mixing &amp; Mastering" data-cover="assets/xiadengma-cover.webp" data-preview="assets/xiadengma_preview.mp3" data-full="assets/xiadengma.mp3" data-preview-dur="30.04" data-full-dur="189.07">
+          <article class="work-card spotlight-card reveal" style="--stagger: 1" data-cat="pop" data-id="xiadengma" data-title="下等马" data-artist="流行 / 华语流行 · Mixing &amp; Mastering" data-cover="assets/xiadengma-cover.webp" data-preview="assets/xiadengma_preview.mp3" data-full="assets/xiadengma.mp3" data-preview-dur="30.04" data-full-dur="189.07">
             <div class="work-card__media">
               <picture>
                 <source srcset="assets/xiadengma-cover.webp" type="image/webp" />
@@ -445,7 +465,10 @@
                 <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
                 <span class="spinner" aria-hidden="true"></span>
               </button>
-              <span class="media-pill media-pill--playing" aria-hidden="true">正在播放</span>
+              <span class="media-pill media-pill--playing" aria-hidden="true">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>正在播放</span>
+              </span>
             </div>
             <div class="work-card__body">
               <div class="work-card__top">
@@ -482,7 +505,7 @@
           </article>
 
           <!-- 作品 03：Koishii -->
-          <article class="work-card" data-cat="electronic pop" data-id="koishii" data-title="Koishii" data-artist="电子 / Pop · Mixing &amp; Mastering" data-cover="assets/koishii-cover.webp" data-preview="assets/koishii_preview.mp3" data-full="assets/koishii.mp3" data-preview-dur="30.04" data-full-dur="129.58">
+          <article class="work-card spotlight-card reveal" style="--stagger: 2" data-cat="electronic pop" data-id="koishii" data-title="Koishii" data-artist="电子 / Pop · Mixing &amp; Mastering" data-cover="assets/koishii-cover.webp" data-preview="assets/koishii_preview.mp3" data-full="assets/koishii.mp3" data-preview-dur="30.04" data-full-dur="129.58">
             <div class="work-card__media">
               <picture>
                 <source srcset="assets/koishii-cover.webp" type="image/webp" />
@@ -494,7 +517,10 @@
                 <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
                 <span class="spinner" aria-hidden="true"></span>
               </button>
-              <span class="media-pill media-pill--playing" aria-hidden="true">正在播放</span>
+              <span class="media-pill media-pill--playing" aria-hidden="true">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>正在播放</span>
+              </span>
             </div>
             <div class="work-card__body">
               <div class="work-card__top">
@@ -531,7 +557,7 @@
           </article>
 
           <!-- 作品 04：爱又是什么乐色 -->
-          <article class="work-card" data-cat="rock" data-id="lese" data-title="爱又是什么乐色" data-artist="摇滚 / 五湖乐队 · Mastering" data-cover="assets/lese-cover.webp" data-preview="assets/lese_preview.mp3" data-full="assets/lese.mp3" data-preview-dur="30.02" data-full-dur="223.03">
+          <article class="work-card spotlight-card reveal" style="--stagger: 3" data-cat="rock" data-id="lese" data-title="爱又是什么乐色" data-artist="摇滚 / 五湖乐队 · Mastering" data-cover="assets/lese-cover.webp" data-preview="assets/lese_preview.mp3" data-full="assets/lese.mp3" data-preview-dur="30.02" data-full-dur="223.03">
             <div class="work-card__media">
               <picture>
                 <source srcset="assets/lese-cover.webp" type="image/webp" />
@@ -544,7 +570,10 @@
                 <svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
                 <span class="spinner" aria-hidden="true"></span>
               </button>
-              <span class="media-pill media-pill--playing" aria-hidden="true">正在播放</span>
+              <span class="media-pill media-pill--playing" aria-hidden="true">
+                <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+                <span>正在播放</span>
+              </span>
             </div>
             <div class="work-card__body">
               <div class="work-card__top">
@@ -587,7 +616,7 @@
 
         <p class="empty-state" id="worksEmpty" hidden>该风格暂无公开线上试听曲目，欢迎通过下方联系方式索取更多对应风格样例。</p>
 
-        <div class="footnote-box">
+        <div class="footnote-box reveal">
           <p>
             <strong>版权声明：</strong>本页部分作品仅为个人练习与展示版本，本人不享有原作品的任何形式著作权，亦不产生直接商业收益。如涉及下架需求，请通过页尾联系方式告知，我将立即处理。如需试听混音前后（Before / After）对比版本，欢迎联系获取。
           </p>
@@ -598,13 +627,13 @@
     <!-- ============ RECORDING 录音 ============ -->
     <section id="recording" class="section section--tinted">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="section-eyebrow" translate="no">Recording</p>
           <h2 class="section-title">录音</h2>
         </div>
 
         <div class="recording-grid">
-          <article class="rec-card">
+          <article class="rec-card spotlight-card reveal" style="--stagger: 0">
             <a href="https://www.bilibili.com/video/BV114Gw61E75/" target="_blank" rel="noopener" class="rec-card__media">
               <picture>
                 <source srcset="assets/xiangbainian-cover.webp" type="image/webp" />
@@ -640,7 +669,7 @@
             </div>
           </article>
 
-          <article class="rec-card">
+          <article class="rec-card spotlight-card reveal" style="--stagger: 1">
             <a href="https://weixin.qq.com/sph/A5tiyNcl67" target="_blank" rel="noopener" class="rec-card__media">
               <picture>
                 <source srcset="assets/yunxingleifen-cover.webp" type="image/webp" />
@@ -682,15 +711,15 @@
     <!-- ============ SERVICES 服务与报价（全部 9 项极简分组列表） ============ -->
     <section id="services" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="section-eyebrow" translate="no">Services &amp; Rates</p>
           <h2 class="section-title">服务与报价</h2>
           <p class="section-lead">除全职 / 实习岗位机会外，同步开放个人接单合作。按实际需求清晰计价，从单轨修音到完整混音母带与影视游戏音频均可承接。</p>
         </div>
 
         <!-- 分组 1：音乐制作 -->
-        <p class="list-group-title">音乐制作</p>
-        <div class="grouped-list rate-list">
+        <p class="list-group-title reveal">音乐制作</p>
+        <div class="grouped-list rate-list reveal">
           <div class="rate-row rate-row--featured">
             <div class="rate-row__main">
               <div class="rate-row__head">
@@ -764,8 +793,8 @@
         </div>
 
         <!-- 分组 2：实况、影视与游戏 -->
-        <p class="list-group-title">实况、影视与游戏音频</p>
-        <div class="grouped-list rate-list">
+        <p class="list-group-title reveal">实况、影视与游戏音频</p>
+        <div class="grouped-list rate-list reveal">
           <div class="rate-row">
             <div class="rate-row__main">
               <div class="rate-row__head">
@@ -807,8 +836,8 @@
         </div>
 
         <!-- 分组 3：系统与技术支持 -->
-        <p class="list-group-title">系统与技术支持</p>
-        <div class="grouped-list rate-list">
+        <p class="list-group-title reveal">系统与技术支持</p>
+        <div class="grouped-list rate-list reveal">
           <div class="rate-row">
             <div class="rate-row__main">
               <div class="rate-row__head">
@@ -824,27 +853,30 @@
           </div>
         </div>
 
-        <p class="rate-footnote">
+        <p class="rate-footnote reveal">
           以上为参考起步价，最终报价依据曲目时长、轨道数与修改轮次确定。24 小时加急服务加收 30%，学生项目享 8 折优惠。
         </p>
       </div>
     </section>
 
-    <!-- ============ PROJECTS 自研插件 ============ -->
+    <!-- ============ PROJECTS 自研插件（带苹果级微倾硬件展示台） ============ -->
     <section id="projects" class="section section--tinted">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="section-eyebrow" translate="no">Audio Software</p>
           <h2 class="section-title">自研插件</h2>
           <p class="section-lead">基于 C++ / JUCE 独立开发的实用音频处理工具，免费开放下载使用。</p>
         </div>
 
-        <article class="plugin-showcase">
-          <div class="plugin-showcase__visual">
-            <picture>
-              <source srcset="assets/plugins/EQ560/eq560-screenshot.webp" type="image/webp" />
-              <img src="assets/plugins/EQ560/eq560-screenshot.png" alt="EQ560 7段均衡器插件界面截图" loading="lazy" decoding="async" />
-            </picture>
+        <article class="plugin-showcase spotlight-card reveal">
+          <div class="plugin-showcase__visual" id="pluginTilt">
+            <div class="plugin-showcase__frame">
+              <picture>
+                <source srcset="assets/plugins/EQ560/eq560-screenshot.webp" type="image/webp" />
+                <img src="assets/plugins/EQ560/eq560-screenshot.png" alt="EQ560 7段均衡器插件界面截图" loading="lazy" decoding="async" />
+              </picture>
+              <span class="plugin-showcase__glint" aria-hidden="true"></span>
+            </div>
           </div>
 
           <div class="plugin-showcase__body">
@@ -891,14 +923,14 @@
     <!-- ============ CONTACT 面试邀约与项目合作 ============ -->
     <section id="contact" class="section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <p class="section-eyebrow" translate="no">Contact</p>
           <h2 class="section-title">面试邀约与项目合作</h2>
           <p class="section-lead">欢迎全职 / 实习岗位沟通或商业音频项目咨询，扫码加微信或发邮件联系，通常 12 小时内回复。</p>
         </div>
 
         <div class="contact-grid">
-          <form class="contact-form surface-card" id="contactForm">
+          <form class="contact-form surface-card spotlight-card reveal" style="--stagger: 0" id="contactForm">
             <div class="contact-form__head">
               <h3 class="contact-form__title" id="formHeading">发送联系需求</h3>
               <div class="segmented segmented--compact" role="group" aria-label="选择联系意图">
@@ -953,8 +985,8 @@
             <button type="submit" class="btn btn--prominent btn--block" id="formSubmitBtn">发送面试 / 合作信息</button>
           </form>
 
-          <aside class="contact-side">
-            <div class="qr-box surface-card">
+          <aside class="contact-side reveal" style="--stagger: 1">
+            <div class="qr-box surface-card spotlight-card">
               <div class="qr-box__img">
                 <picture>
                   <source srcset="assets/wechat-qr.webp" type="image/webp" />
@@ -1009,13 +1041,18 @@
     </div>
   </footer>
 
-  <!-- ============ 底部浮动播放条（Liquid Glass 功能层） ============ -->
+  <!-- ============ 底部浮动播放条（Liquid Glass 功能层 + 实时律动） ============ -->
   <div class="player-dock glass" id="playerDock" role="region" aria-label="音频播放器" hidden>
     <div class="player-dock__inner">
       <div class="player-dock__info">
-        <img class="player-dock__cover" id="dockCover" src="assets/pop-guide-cover.webp" alt="" />
+        <div class="player-dock__cover-wrap">
+          <img class="player-dock__cover" id="dockCover" src="assets/pop-guide-cover.webp" alt="" />
+        </div>
         <div class="player-dock__text">
-          <div class="player-dock__title" id="dockTitle">孤独生活指南</div>
+          <div class="player-dock__title-row">
+            <span class="player-dock__title" id="dockTitle">孤独生活指南</span>
+            <span class="eq-bars eq-bars--dock" id="dockEqBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
           <div class="player-dock__sub" id="dockSub">30s 预览 · 流行</div>
         </div>
       </div>
@@ -1095,6 +1132,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261229v2"></script>
+  <script src="script.js?v=20261229v3"></script>
 </body>
 </html>
