@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="description" content="秦康民 · c176 — 天津传媒学院录音艺术本科，录音、混音、母带与声音设计个人履历及作品集，开放求职面试与项目合作，含自研插件 EQ560。" />
-  <meta name="keywords" content="秦康民,c176,录音师,混音师,母带,声音设计,录音艺术,求职作品集,Pro Tools,REAPER,Wwise,JUCE,EQ560" />
-  <title>秦康民 · c176 — 录音、混音与声音设计</title>
+  <meta name="description" content="秦康民 · c176 — 声音设计、音乐混音母带与录音制作个人网站，收录代表作品与自研音频插件 EQ560，开放项目合作。" />
+  <meta name="keywords" content="秦康民,c176,声音设计,混音,母带,录音,录音艺术,Pro Tools,REAPER,Wwise,Dolby Atmos,JUCE,EQ560" />
+  <title>秦康民 · c176 — 声音设计、混音与录音制作</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <script>
     if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       document.documentElement.classList.add('js-motion');
     }
   </script>
-  <link rel="stylesheet" href="styles.css?v=20261229v3" />
+  <link rel="stylesheet" href="styles.css?v=20261230v4" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文内容</a>
@@ -37,7 +37,7 @@
 
       <nav class="nav" id="desktopNav" aria-label="主导航">
         <span class="nav__indicator" id="navIndicator" aria-hidden="true"></span>
-        <a href="#resume" class="nav__link">履历</a>
+        <a href="#about" class="nav__link">关于</a>
         <a href="#works" class="nav__link">混音作品</a>
         <a href="#recording" class="nav__link">录音</a>
         <a href="#services" class="nav__link">服务报价</a>
@@ -46,8 +46,7 @@
       </nav>
 
       <div class="topbar__actions">
-        <a href="assets/qin-kangmin-resume.pdf" download="秦康民-音频制作简历.pdf" class="btn btn--tinted btn--sm topbar__resume">下载简历</a>
-        <a href="#contact" class="btn btn--prominent btn--sm topbar__cta">联系合作</a>
+        <a href="#contact" class="btn btn--prominent btn--sm topbar__cta">项目合作</a>
         <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobileMenu">
           <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
             <line x1="4" y1="8" x2="20" y2="8" />
@@ -69,13 +68,12 @@
     <!-- 移动端展开菜单（Liquid Glass） -->
     <div class="mobile-menu" id="mobileMenu" hidden>
       <nav class="mobile-menu__nav" aria-label="移动端导航">
-        <a href="#resume" class="mobile-menu__link">履历与能力</a>
+        <a href="#about" class="mobile-menu__link">关于与经历</a>
         <a href="#works" class="mobile-menu__link">混音作品</a>
         <a href="#recording" class="mobile-menu__link">录音</a>
         <a href="#services" class="mobile-menu__link">服务与报价</a>
         <a href="#projects" class="mobile-menu__link">自研插件</a>
-        <a href="#contact" class="mobile-menu__link">面试与合作</a>
-        <a href="assets/qin-kangmin-resume.pdf" download="秦康民-音频制作简历.pdf" class="mobile-menu__link mobile-menu__link--accent">下载脱敏版简历 PDF</a>
+        <a href="#contact" class="mobile-menu__link">项目合作</a>
       </nav>
     </div>
   </header>
@@ -92,16 +90,16 @@
       <div class="container hero__inner" id="heroParallax">
         <div class="status-pill hero-enter" style="--delay: 0ms">
           <span class="status-pill__dot" aria-hidden="true"></span>
-          <span>求职：录音 / 混音 / 声音设计 · 同步开放项目合作</span>
+          <span>声音设计 · 混音与母带 · 录音制作</span>
         </div>
 
         <h1 class="hero__title hero-enter" style="--delay: 80ms">
           <span class="hero__kicker">秦康民 · <span translate="no">c176</span></span>
-          <span class="hero__headline-gradient">录音、混音与声音设计。</span>
+          <span class="hero__headline-gradient">声音设计、混音与录音。</span>
         </h1>
 
         <p class="hero__lead hero-enter" style="--delay: 160ms">
-          天津传媒学院录音艺术专业本科在读（2027 届），曾任北京周腔扬调实习录音师，参与央视新闻与湖南卫视纪录片旁白录制；<br class="br-desktop" />同步独立承接混音、母带与影视游戏音频项目。
+          专注于影视与游戏声音设计、音乐混音母带及棚内录音制作。<br class="br-desktop" />参与央视新闻、湖南卫视纪录片及商业广告声音制作，获五湖乐队专辑《WuHu》正式署名，独立开发音频插件 EQ560。
         </p>
 
         <div class="hero__actions hero-enter" style="--delay: 240ms">
@@ -109,82 +107,97 @@
             <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
             <span>试听作品</span>
           </a>
-          <a href="assets/qin-kangmin-resume.pdf" download="秦康民-音频制作简历.pdf" class="btn btn--tinted">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
-            <span>下载简历 PDF</span>
+          <a href="#contact" class="btn btn--tinted">
+            <span>项目合作</span>
           </a>
         </div>
 
-        <dl class="hero__specs hero-enter" style="--delay: 320ms" aria-label="核心背景与工作规格">
+        <dl class="hero__specs hero-enter" style="--delay: 320ms" aria-label="核心方向与代表背景">
           <div class="spec-item">
-            <dt>求职意向</dt>
-            <dd>录音师 · 混音师 · 声音设计</dd>
+            <dt>核心方向</dt>
+            <dd>声音设计 · 混音母带 · 录音制作</dd>
           </div>
           <div class="spec-item">
-            <dt>播出与发行</dt>
-            <dd>央视新闻 / 湖南卫视旁白 · 网易云母带</dd>
+            <dt>代表项目</dt>
+            <dd>央视新闻 / 湖南卫视纪录片 · 《WuHu》专辑署名</dd>
           </div>
           <div class="spec-item">
-            <dt>赛事与认证</dt>
-            <dd>“哈曼杯”全国 50 强 · Dante Level 1</dd>
+            <dt>专业奖项</dt>
+            <dd>全国混音大赛 50 强 · SMP 耳机混音大赛第 7 名</dd>
           </div>
           <div class="spec-item">
-            <dt>制式与工程</dt>
-            <dd>Stereo / 5.1 / 7.1.4 Atmos · Wwise · JUCE</dd>
+            <dt>认证与技术</dt>
+            <dd>Wwise 101 · Dante Level 2 · 7.1.4 Atmos · JUCE</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <!-- ============ RESUME & CAPABILITIES 履历与能力 ============ -->
-    <section id="resume" class="section section--tinted">
+    <!-- ============ ABOUT & EXPERIENCE 关于与经历 ============ -->
+    <section id="about" class="section section--tinted">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-eyebrow" translate="no">Resume &amp; Capabilities</p>
-          <h2 class="section-title">履历与能力</h2>
+          <p class="section-eyebrow" translate="no">About &amp; Experience</p>
+          <h2 class="section-title">关于与经历</h2>
           <p class="section-lead">
-            面向音频制作全职与实习岗位，同时开放独立接单合作。兼具播出级棚内录音实战、多风格混音母带交付与 C++ / JUCE 音频插件自研背景。
+            天津传媒学院录音艺术专业（2027 届），围绕声音设计、音乐混音母带与棚内录音持续创作，兼具播出级媒体项目交付、乐队全长专辑署名制作与 C++ / JUCE 音频插件自研经历。
           </p>
         </div>
 
-        <!-- 履历双栏卡片（实体表面 + 轻盈微光追踪） -->
+        <!-- 经历双栏卡片（实体表面 + 轻盈微光追踪） -->
         <div class="resume-grid">
-          <!-- 左栏：实习经历 + 项目实践 -->
+          <!-- 左栏：实践与项目经历 -->
           <article class="surface-card spotlight-card resume-card reveal" style="--stagger: 0">
-            <h3 class="resume-card__heading">实习与项目经历</h3>
+            <h3 class="resume-card__heading">实践与项目经历</h3>
 
             <div class="timeline-item">
               <div class="timeline-item__head">
                 <div>
                   <h4 class="timeline-item__title">周腔扬调（北京）文化传媒有限公司</h4>
-                  <p class="timeline-item__sub">专业配音机构，服务中央广播电视总台、人民日报等媒体</p>
+                  <p class="timeline-item__sub">专业配音与音频制作机构，服务中央广播电视总台、人民日报等媒体</p>
                 </div>
                 <div class="timeline-item__right">
                   <span class="badge-subtle">实习录音师</span>
-                  <span class="timeline-item__time">2026.07 – 2026.08</span>
+                  <span class="timeline-item__time">2026.06 – 2026.08</span>
                 </div>
               </div>
               <ul class="timeline-list">
-                <li>担任棚内录音师，负责纪录片解说与商业配音的录制及音频后期处理。</li>
+                <li>承担商业配音、纪录片解说、部队专题视频及华润置业等品牌广告的棚内人声录制、精细音频编辑与声音后期混音。</li>
                 <li><strong>央视新闻《向百年》</strong>（建军 99 周年微视频）：负责全片解说旁白录音，B 站播放量 <span class="metric-num" data-count-to="55.6" data-decimals="1" data-suffix=" 万">55.6 万</span>。</li>
-                <li><strong>《云兴雷奋一百年——从陶澍到黄兴》</strong>：负责全片解说旁白录音，于湖南卫视、芒果 TV、金鹰纪实卫视播出。</li>
+                <li><strong>《云兴雷奋一百年——从陶澍到黄兴》</strong>（大型历史人文纪录片）：负责全片解说旁白录音，于湖南卫视、芒果 TV、金鹰纪实卫视播出。</li>
               </ul>
             </div>
 
             <div class="timeline-item">
               <div class="timeline-item__head">
                 <div>
-                  <h4 class="timeline-item__title">c176 个人音频制作</h4>
-                  <p class="timeline-item__sub">独立承接混音、母带与声音设计项目</p>
+                  <h4 class="timeline-item__title">五湖乐队专辑《WuHu》</h4>
+                  <p class="timeline-item__sub">6 首流行摇滚（Pop-Rock）全长专辑 · 获专辑正式署名</p>
                 </div>
                 <div class="timeline-item__right">
-                  <span class="badge-subtle">独立承接</span>
-                  <span class="timeline-item__time">在校期间</span>
+                  <span class="badge-subtle">录音 / 混音 / 母带</span>
+                  <span class="timeline-item__time">2025.07</span>
                 </div>
               </div>
               <ul class="timeline-list">
-                <li>覆盖流行、摇滚、电子等多风格，独立跑通需求沟通、制作与成品交付全流程。</li>
-                <li>代表作：五湖乐队《爱又是什么乐色》母带制作，作品已上线网易云音乐。</li>
+                <li>参与乐队 6 首流行摇滚风格专辑制作，负责其中部分曲目的棚内录音、分轨混音与母带处理，把控声场定位、乐器动态张力与流媒体响度标准。</li>
+                <li>代表曲目《爱又是什么乐色》（母带制作）已正式上线网易云音乐。</li>
+              </ul>
+            </div>
+
+            <div class="timeline-item">
+              <div class="timeline-item__head">
+                <div>
+                  <h4 class="timeline-item__title">天津传媒学院录音棚</h4>
+                  <p class="timeline-item__sub">校内专业录音棚日常录制实践</p>
+                </div>
+                <div class="timeline-item__right">
+                  <span class="badge-subtle">实习录音师</span>
+                  <span class="timeline-item__time">2024 – 至今</span>
+                </div>
+              </div>
+              <ul class="timeline-list">
+                <li>持续两年以上参与校内专业录音棚日常音乐及人声项目录制，独立完成话筒选型摆位、前置增益架构控制与多轨同期/分轨录制执行。</li>
               </ul>
             </div>
 
@@ -192,50 +205,57 @@
               <div class="timeline-item__head">
                 <div>
                   <h4 class="timeline-item__title">EQ560 七段均衡器插件（VST3 / AAX）</h4>
-                  <p class="timeline-item__sub">基于 C++ / JUCE / CMake 独立研发并跨平台发布</p>
+                  <p class="timeline-item__sub">基于 C++ / JUCE / CMake 独立研发并跨平台免费发布</p>
                 </div>
                 <div class="timeline-item__right">
-                  <span class="badge-subtle">主导开发</span>
-                  <span class="timeline-item__time">在校期间</span>
+                  <span class="badge-subtle">独立开发</span>
+                  <span class="timeline-item__time">C++ / JUCE</span>
                 </div>
               </div>
               <ul class="timeline-list">
-                <li>模拟风格 7 段参量/无源混合均衡器，支持 Digital / Passive / Active 三模式与实时频响曲线。</li>
-                <li>已对外发布 Windows 及 macOS（含 Apple Silicon）安装包。</li>
+                <li>设计开发模拟风格 7 段参量/无源混合均衡器，支持 Digital / Passive / Active 三种电路模式与实时频响曲线，发布 Windows 及 macOS（含 Apple Silicon）双平台安装包。</li>
               </ul>
             </div>
           </article>
 
-          <!-- 右栏：教育背景 + 荣誉认证 + 校园经历 -->
+          <!-- 右栏：教育背景 + 奖项与专业认证 + 校园经历 -->
           <div class="resume-side">
             <article class="surface-card spotlight-card resume-card reveal" style="--stagger: 1">
               <h3 class="resume-card__heading">教育背景</h3>
               <div class="timeline-item">
                 <div class="timeline-item__head">
                   <div>
-                    <h4 class="timeline-item__title">天津传媒学院 · 录音艺术</h4>
-                    <p class="timeline-item__sub">全日制本科</p>
+                    <h4 class="timeline-item__title">天津传媒学院 · 录音艺术（音乐方向）</h4>
+                    <p class="timeline-item__sub">本科</p>
                   </div>
                   <div class="timeline-item__right">
                     <span class="timeline-item__time">2023.09 – 2027.06</span>
                   </div>
                 </div>
                 <p class="resume-card__note">
-                  主修课程：录音声学、数字视音频技术、影视录音制作技术、影视声音设计原理、影视录音设备基础。
+                  核心课程：影视声音设计与后期、游戏交互音频、音乐录音、混音与母带、音乐制作。
                 </p>
               </div>
             </article>
 
             <article class="surface-card spotlight-card resume-card reveal" style="--stagger: 2">
-              <h3 class="resume-card__heading">荣誉与认证</h3>
+              <h3 class="resume-card__heading">奖项与专业认证</h3>
               <ul class="honor-list">
                 <li>
-                  <div class="honor-list__title">2025 声音设计与作品创新技能大赛 · “哈曼杯”混音赛道 全国 <span class="metric-num" data-count-to="50" data-decimals="0" data-suffix=" 强">50 强</span></div>
-                  <div class="honor-list__sub">中国录音师协会主办，全国 <span class="metric-num" data-count-to="1529" data-decimals="0">1529</span> 名选手参赛的国家级专业赛事</div>
+                  <div class="honor-list__title">中国录音师协会“声音设计与作品创新技能大赛”（原全国混音大赛） · 全国 <span class="metric-num" data-count-to="50" data-decimals="0" data-suffix=" 强">50 强</span></div>
+                  <div class="honor-list__sub">2024 · 立体声校园组 · 国家级专业音频赛事</div>
                 </li>
                 <li>
-                  <div class="honor-list__title">Dante Certification Level 1</div>
-                  <div class="honor-list__sub">Audinate 数字音频网络官方认证</div>
+                  <div class="honor-list__title">2024 SMP 耳机混音大赛（原“Nx 耳机混音大赛”） · 全国第 <span class="metric-num" data-count-to="7" data-decimals="0">7</span> 名</div>
+                  <div class="honor-list__sub">中国高等院校影视学会音乐与声音专业委员会主办</div>
+                </li>
+                <li>
+                  <div class="honor-list__title">Dante Level 2（二级）官方认证</div>
+                  <div class="honor-list__sub">Audinate 数字音频网络二级官方认证</div>
+                </li>
+                <li>
+                  <div class="honor-list__title">Wwise 101 官方核心课程认证</div>
+                  <div class="honor-list__sub">Audiokinetic 游戏交互音频架构与事件整合认证</div>
                 </li>
               </ul>
             </article>
@@ -245,30 +265,19 @@
               <div class="timeline-item">
                 <div class="timeline-item__head">
                   <div>
-                    <h4 class="timeline-item__title">乒乓球社 · 社长 / 副教练</h4>
+                    <h4 class="timeline-item__title">天津传媒学院乒乓球社 / 校乒乓球队</h4>
+                    <p class="timeline-item__sub">社长 · 校队副教练</p>
                   </div>
                   <div class="timeline-item__right">
                     <span class="timeline-item__time">2024 – 2026</span>
                   </div>
                 </div>
                 <p class="resume-card__note">
-                  负责社团日常运营与训练组织，以副教练身份带队参加天津市大学生运动会。
+                  统筹社团日常运营并策划落地多场校园赛事与公开大课；以副教练身份带队参加 2025 年天津市大学生运动会乒乓球项目。
                 </p>
               </div>
             </article>
           </div>
-        </div>
-
-        <!-- 简历下载条 -->
-        <div class="resume-banner spotlight-card reveal">
-          <div class="resume-banner__text">
-            <strong>一页 A4 完整简历（公网脱敏版）</strong>
-            <span>已隐藏个人手机号，方便 HR 与制作团队归档转发；完整联系方式可通过邮箱或微信获取。</span>
-          </div>
-          <a href="assets/qin-kangmin-resume.pdf" download="秦康民-音频制作简历.pdf" class="btn btn--tinted">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
-            <span>下载简历 PDF</span>
-          </a>
         </div>
 
         <!-- 三大业务方向（严格保留音乐 / 影视 / 游戏三列结构，不提 EQ560） -->
@@ -283,7 +292,7 @@
             </div>
             <h3 class="surface-card__title">音乐制作</h3>
             <p class="surface-card__desc">
-              流行、摇滚、爵士、古典与电子乐的混音及母带处理。审美偏向清晰克制，保留乐器与人声的自然细节，服务于作品本身的表达。
+              流行、摇滚、爵士、古典与电子乐的分轨混音及母带处理。审美偏向清晰克制，保留乐器与人声的自然动态与细节，服务于作品本身的表达。
             </p>
           </article>
 
@@ -298,7 +307,7 @@
             </div>
             <h3 class="surface-card__title">影视声音</h3>
             <p class="surface-card__desc">
-              纪录片解说与商业配音棚内录制、配乐混音、对白编辑、ADR 对接及环绕声制作。熟悉 5.1、7.1 及 7.1.4 Atmos 工程规范。
+              影视与商业短片声音设计、纪录片解说与广告配音录制、对白编辑、环境音效铺陈及配乐混音，熟悉立体声、5.1、7.1 及 7.1.4 Atmos 制作规范。
             </p>
           </article>
 
@@ -314,62 +323,54 @@
             </div>
             <h3 class="surface-card__title">游戏音频</h3>
             <p class="surface-card__desc">
-              Wwise 与 FMOD 中间件集成，Unity / Unreal 管线对接，事件表设计与多平台输出规格均按项目工程标准交付。
+              交互声音设计与音频资产制作，熟悉 Wwise（101 官方认证）与 FMOD 中间件事件架构、动态参数控制及 Unity / Unreal 引擎管线对接。
             </p>
           </article>
         </div>
 
-        <!-- 技能矩阵（对齐简历五大模块） -->
+        <!-- 技能矩阵（以声音设计为先） -->
         <div class="grouped-list about-specs reveal">
+          <div class="grouped-row">
+            <span class="grouped-row__label">声音设计与交互</span>
+            <div class="chip-group">
+              <span class="chip chip--strong">Wwise 101 认证</span>
+              <span class="chip chip--strong">FMOD</span>
+              <span class="chip chip--strong">7.1.4 Dolby Atmos</span>
+              <span class="chip">Unity / Unreal 管线对接</span>
+              <span class="chip">Stereo / 5.1 / 7.1</span>
+              <span class="chip">音效设计与合成</span>
+            </div>
+          </div>
           <div class="grouped-row">
             <span class="grouped-row__label">数字音频工作站</span>
             <div class="chip-group">
               <span class="chip chip--strong">Pro Tools</span>
               <span class="chip chip--strong">REAPER</span>
-              <span class="chip chip--strong">Cubase</span>
-              <span class="chip chip--strong">Nuendo</span>
               <span class="chip chip--strong">Ableton Live</span>
+              <span class="chip chip--strong">Cubase</span>
+              <span class="chip">Nuendo</span>
               <span class="chip">Logic Pro</span>
             </div>
           </div>
           <div class="grouped-row">
-            <span class="grouped-row__label">影视与游戏音频</span>
+            <span class="grouped-row__label">音频处理与精修</span>
             <div class="chip-group">
-              <span class="chip chip--strong">Wwise</span>
-              <span class="chip chip--strong">FMOD</span>
-              <span class="chip">Unity / Unreal 对接</span>
-              <span class="chip">Stereo 立体声</span>
-              <span class="chip">5.1 / 7.1 环绕</span>
-              <span class="chip">7.1.4 Dolby Atmos</span>
-            </div>
-          </div>
-          <div class="grouped-row">
-            <span class="grouped-row__label">修音与音频处理</span>
-            <div class="chip-group">
+              <span class="chip chip--strong">iZotope RX</span>
               <span class="chip chip--strong">Melodyne</span>
               <span class="chip chip--strong">Auto-Tune</span>
-              <span class="chip chip--strong">iZotope RX</span>
+              <span class="chip">FabFilter</span>
               <span class="chip">UAD</span>
               <span class="chip">Waves</span>
-              <span class="chip">FabFilter</span>
             </div>
           </div>
           <div class="grouped-row">
-            <span class="grouped-row__label">音频工程与网络</span>
+            <span class="grouped-row__label">插件研发与技术标准</span>
             <div class="chip-group">
-              <span class="chip chip--strong">Dante Level 1</span>
-              <span class="chip">流媒体 LUFS 规范</span>
-              <span class="chip">Sonarworks</span>
-              <span class="chip">Genelec 监听校准</span>
-            </div>
-          </div>
-          <div class="grouped-row">
-            <span class="grouped-row__label">插件与工具开发</span>
-            <div class="chip-group">
-              <span class="chip chip--strong">C++</span>
-              <span class="chip chip--strong">JUCE</span>
+              <span class="chip chip--strong">C++ / JUCE</span>
+              <span class="chip chip--strong">VST3 / AAX 跨平台</span>
+              <span class="chip chip--strong">Dante Level 2（二级）</span>
               <span class="chip">CMake</span>
-              <span class="chip">VST3 / AAX 跨平台发布</span>
+              <span class="chip">流媒体 LUFS 规范</span>
             </div>
           </div>
         </div>
@@ -714,7 +715,7 @@
         <div class="section-head reveal">
           <p class="section-eyebrow" translate="no">Services &amp; Rates</p>
           <h2 class="section-title">服务与报价</h2>
-          <p class="section-lead">除全职 / 实习岗位机会外，同步开放个人接单合作。按实际需求清晰计价，从单轨修音到完整混音母带与影视游戏音频均可承接。</p>
+          <p class="section-lead">按实际需求清晰计价，从单轨修音、分轨混音母带到影视与游戏声音设计均可独立承接。</p>
         </div>
 
         <!-- 分组 1：音乐制作 -->
@@ -920,31 +921,25 @@
       </div>
     </section>
 
-    <!-- ============ CONTACT 面试邀约与项目合作 ============ -->
+    <!-- ============ CONTACT 项目咨询与合作 ============ -->
     <section id="contact" class="section">
       <div class="container">
         <div class="section-head reveal">
           <p class="section-eyebrow" translate="no">Contact</p>
-          <h2 class="section-title">面试邀约与项目合作</h2>
-          <p class="section-lead">欢迎全职 / 实习岗位沟通或商业音频项目咨询，扫码加微信或发邮件联系，通常 12 小时内回复。</p>
+          <h2 class="section-title">项目咨询与合作</h2>
+          <p class="section-lead">欢迎声音设计、混音母带与录音后期合作咨询，扫码添加微信或发送邮件联系，通常 12 小时内回复。</p>
         </div>
 
         <div class="contact-grid">
           <form class="contact-form surface-card spotlight-card reveal" style="--stagger: 0" id="contactForm">
             <div class="contact-form__head">
-              <h3 class="contact-form__title" id="formHeading">发送联系需求</h3>
-              <div class="segmented segmented--compact" role="group" aria-label="选择联系意图">
-                <button class="segmented__btn" type="button" data-inquiry="hire" aria-pressed="true">求职面试</button>
-                <button class="segmented__btn" type="button" data-inquiry="project" aria-pressed="false">项目接单</button>
-              </div>
+              <h3 class="contact-form__title" id="formHeading">发送合作需求</h3>
             </div>
-
-            <input type="hidden" name="intent" id="inquiryIntent" value="求职面试" />
 
             <div class="form-row-2">
               <label class="field-group">
-                <span class="field-label" id="labelName">联系人 / 称呼</span>
-                <input class="field" type="text" name="name" id="inputName" required placeholder="你的姓名或称呼" autocomplete="name" />
+                <span class="field-label" id="labelName">称呼</span>
+                <input class="field" type="text" name="name" id="inputName" required placeholder="你的姓名或团队称呼" autocomplete="name" />
               </label>
 
               <label class="field-group">
@@ -955,34 +950,33 @@
 
             <div class="form-row-2">
               <label class="field-group">
-                <span class="field-label" id="labelType">岗位 / 合作类型</span>
+                <span class="field-label" id="labelType">合作类型</span>
                 <select class="field field--select" name="type" id="inputType" required>
-                  <option value="全职 / 实习岗位沟通（录音 / 混音 / 声音设计）" selected>全职 / 实习岗位沟通（录音 / 混音 / 声音设计）</option>
-                  <option value="音频制作团队长期外包合作">音频制作团队长期外包合作</option>
-                  <option value="混音 + 母带 (Mixing + Mastering)">混音 + 母带 (Mixing + Mastering)</option>
+                  <option value="游戏 / 影视声音设计">游戏 / 影视声音设计</option>
+                  <option value="混音 + 母带 (Mixing + Mastering)" selected>混音 + 母带 (Mixing + Mastering)</option>
                   <option value="Stem 混音">Stem 混音</option>
                   <option value="母带制作 (Mastering)">母带制作 (Mastering)</option>
                   <option value="贴唱混音">贴唱混音</option>
                   <option value="修音编辑 (Vocal Tuning)">修音编辑 (Vocal Tuning)</option>
+                  <option value="影视 / 配乐混音">影视 / 配乐混音</option>
                   <option value="现场分轨实况混音">现场分轨实况混音</option>
-                  <option value="游戏 / 影视音频">游戏 / 影视音频</option>
-                  <option value="声卡调试 / 系统搭建">声卡调试 / 系统搭建</option>
-                  <option value="其他咨询">其他咨询</option>
+                  <option value="声卡调试 / 音频系统搭建">声卡调试 / 音频系统搭建</option>
+                  <option value="其他合作咨询">其他合作咨询</option>
                 </select>
               </label>
 
               <label class="field-group">
-                <span class="field-label" id="labelMeta">公司与城市 / 期望日期</span>
-                <input class="field" type="text" name="deadline" id="inputMeta" placeholder="例：北京 · 音频团队 / 下周" />
+                <span class="field-label" id="labelMeta">项目规模 / 期望周期</span>
+                <input class="field" type="text" name="deadline" id="inputMeta" placeholder="例：1 首单曲 · 2 周内" />
               </label>
             </div>
 
             <label class="field-group">
-              <span class="field-label" id="labelMsg">补充说明</span>
-              <textarea class="field field--area" name="msg" id="inputMsg" rows="4" placeholder="简单说明岗位职责、团队方向或项目需求与参考曲目"></textarea>
+              <span class="field-label" id="labelMsg">需求说明</span>
+              <textarea class="field field--area" name="msg" id="inputMsg" rows="4" placeholder="简单描述作品风格、参考方向、轨道规模或声音设计交付规格"></textarea>
             </label>
 
-            <button type="submit" class="btn btn--prominent btn--block" id="formSubmitBtn">发送面试 / 合作信息</button>
+            <button type="submit" class="btn btn--prominent btn--block" id="formSubmitBtn">发送合作咨询</button>
           </form>
 
           <aside class="contact-side reveal" style="--stagger: 1">
@@ -995,7 +989,7 @@
               </div>
               <div class="qr-box__text">
                 <h3>微信直接联系</h3>
-                <p>扫码添加好友，备注<strong>「求职」</strong>或<strong>「混音」</strong></p>
+                <p>扫码添加好友，备注<strong>「声音设计」</strong>或<strong>「混音」</strong></p>
               </div>
             </div>
 
@@ -1010,17 +1004,8 @@
                 </div>
               </div>
               <div class="info-row">
-                <span class="info-row__key">个人简历</span>
-                <div class="info-row__val">
-                  <a href="assets/qin-kangmin-resume.pdf" download="秦康民-音频制作简历.pdf" class="ext-link">
-                    <span>下载脱敏版 PDF</span>
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="info-row">
-                <span class="info-row__key">到岗与协作</span>
-                <span class="info-row__val">支持全职/实习到岗 · 远程接单</span>
+                <span class="info-row__key">协作方式</span>
+                <span class="info-row__val">线上远程交付 · 棚内录制可约</span>
               </div>
               <div class="info-row">
                 <span class="info-row__key">响应时间</span>
@@ -1036,8 +1021,8 @@
   <!-- ============ 页脚 ============ -->
   <footer class="footer">
     <div class="container footer__inner">
-      <p class="footer__copy">© 2026 秦康民 · c176 · 录音、混音与声音设计</p>
-      <p class="footer__sub">914228146@qq.com · 支持到岗及全球远程</p>
+      <p class="footer__copy">© 2026 秦康民 · c176 · 声音设计、混音与录音制作</p>
+      <p class="footer__sub">914228146@qq.com · 支持全球远程协作</p>
     </div>
   </footer>
 
@@ -1099,7 +1084,7 @@
     </div>
   </div>
 
-  <!-- ============ 询价/面试提交成功弹窗（Sheet） ============ -->
+  <!-- ============ 合作咨询提交成功弹窗（Sheet） ============ -->
   <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal__sheet">
       <div class="modal__head">
@@ -1111,7 +1096,7 @@
         </button>
       </div>
       <h3 class="modal__title" id="modalTitle">消息已收到</h3>
-      <p class="modal__sub">也可以通过微信或邮箱直接联系我，沟通岗位或项目细节会更快。</p>
+      <p class="modal__sub">也可以通过微信或邮箱直接联系我，沟通项目细节会更快。</p>
 
       <div class="modal__channels">
         <div class="modal__qr">
@@ -1121,17 +1106,17 @@
           </picture>
         </div>
         <div class="modal__info">
-          <p class="modal__channel-title">微信扫码添加，备注「求职」或「混音」</p>
+          <p class="modal__channel-title">微信扫码添加，备注「声音设计」或「混音」</p>
           <button type="button" class="copy-btn copyable" data-copy="914228146@qq.com">
             <span>914228146@qq.com</span>
             <span class="copy-hint">复制邮箱</span>
           </button>
-          <p class="modal__foot">通常 12 小时内回复 · 支持到岗及全球远程</p>
+          <p class="modal__foot">通常 12 小时内回复 · 支持全球远程协作</p>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="script.js?v=20261229v3"></script>
+  <script src="script.js?v=20261230v4"></script>
 </body>
 </html>
