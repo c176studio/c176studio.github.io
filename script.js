@@ -1,5 +1,5 @@
 /* ==========================================================================
- * 秦康民 · c176 — Personal Resume & Audio Portfolio Interactions
+ * 秦康民 · c176 — Personal Audio Portfolio Interactions
  * Apple-grade Motion & Audio Engine:
  * - Living multi-harmonic acoustic wave Hero canvas (reactive to pointer & real audio)
  * - Scroll-driven Hero depth parallax, Liquid Glass topbar morph, gliding nav pill
@@ -160,7 +160,7 @@
     revealEls.forEach((el) => el.classList.add('is-revealed'));
   }
 
-  // Metric Count-up (55.6 万, 50 强, 1529)
+  // Metric Count-up (55.6 万, 50 强, 7)
   const metricEls = document.querySelectorAll('.metric-num[data-count-to]');
   if (!prefersReducedMotion && 'IntersectionObserver' in window && metricEls.length) {
     const metricObserver = new IntersectionObserver(
@@ -981,50 +981,7 @@
     });
   }
 
-  /* ---------- 7. Dual-Purpose Contact Form Switcher & Submit ---------- */
-  const inquiryBtns = document.querySelectorAll('[data-inquiry]');
-  const inquiryIntent = document.getElementById('inquiryIntent');
-  const labelMeta = document.getElementById('labelMeta');
-  const inputMeta = document.getElementById('inputMeta');
-  const inputType = document.getElementById('inputType');
-  const inputMsg = document.getElementById('inputMsg');
-  const formSubmitBtn = document.getElementById('formSubmitBtn');
-
-  const inquiryPresets = {
-    hire: {
-      intent: '求职面试',
-      metaLabel: '公司与城市 / 期望面试时间',
-      metaPlaceholder: '例：北京 · 音频团队 / 下周',
-      defaultType: '全职 / 实习岗位沟通（录音 / 混音 / 声音设计）',
-      msgPlaceholder: '简单说明岗位职责、团队方向或面试安排，收到后我将尽快回复',
-      submitText: '发送面试沟通信息',
-    },
-    project: {
-      intent: '项目接单',
-      metaLabel: '曲目数 / 期望交付日期',
-      metaPlaceholder: '例：2 首 · 下周五前',
-      defaultType: '混音 + 母带 (Mixing + Mastering)',
-      msgPlaceholder: '简单描述曲风、参考曲目、轨道数量或特殊交付要求',
-      submitText: '发送项目合作需求',
-    },
-  };
-
-  inquiryBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.dataset.inquiry;
-      const cfg = inquiryPresets[mode];
-      if (!cfg) return;
-
-      inquiryBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      if (inquiryIntent) inquiryIntent.value = cfg.intent;
-      if (labelMeta) labelMeta.textContent = cfg.metaLabel;
-      if (inputMeta) inputMeta.placeholder = cfg.metaPlaceholder;
-      if (inputType) inputType.value = cfg.defaultType;
-      if (inputMsg) inputMsg.placeholder = cfg.msgPlaceholder;
-      if (formSubmitBtn) formSubmitBtn.textContent = cfg.submitText;
-    });
-  });
-
+  /* ---------- 7. Contact Form Submit ---------- */
   const form = document.getElementById('contactForm');
   const contactModal = document.getElementById('contactModal');
   const contactClose = document.getElementById('contactClose');
@@ -1050,15 +1007,14 @@
 
     try {
       const data = Object.fromEntries(new FormData(form).entries());
-      const intentTag = data.intent || '求职或合作';
+      const typeLabel = data.type || '网站留言';
       const fd = new FormData();
-      fd.append('_subject', `秦康民 · c176 | ${intentTag}`);
+      fd.append('_subject', `秦康民 · c176 | 项目合作咨询 (${typeLabel})`);
       fd.append('_template', 'table');
       fd.append('_captcha', 'false');
-      fd.append('intent', intentTag);
       fd.append('name', data.name || '');
       fd.append('contact', data.contact || '');
-      fd.append('type', data.type || '');
+      fd.append('type', typeLabel);
       fd.append('meta', data.deadline || '');
       fd.append('message', data.msg || '');
       fetch('https://formsubmit.co/ajax/914228146@qq.com', {
