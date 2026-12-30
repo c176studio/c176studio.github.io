@@ -1,5 +1,5 @@
 /* ==========================================================================
- * 秦康民 · c176 — Personal Resume & Audio Portfolio
+ * 秦康民 · c176 — Personal Audio Portfolio
  * Design System: Apple HIG Two-Layer Architecture + Apple.com Motion Craft
  * - Content Layer: Opaque semantic surfaces (--bg, --bg-grouped, --bg-cell)
  * - Functional Layer: Liquid Glass ONLY on topbar, mobile menu, player dock, media fabs
@@ -402,15 +402,6 @@ button, input, select, textarea {
 .mobile-menu__link.is-active {
   background: var(--fill-2);
   color: var(--accent-text);
-}
-
-.mobile-menu__link--accent {
-  margin-top: 4px;
-  color: var(--accent-text);
-  font-weight: 600;
-  border-top: 0.5px solid var(--separator);
-  border-radius: 0;
-  padding-top: 6px;
 }
 
 /* ---------- Buttons & Icon Controls ---------- */
@@ -994,35 +985,6 @@ button, input, select, textarea {
   color: var(--label-2);
 }
 
-.resume-banner {
-  margin: 20px 0 24px;
-  padding: 18px 24px;
-  background: var(--bg-cell);
-  border-radius: var(--radius-lg);
-  border: 0.5px solid var(--separator);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.resume-banner__text {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
-
-.resume-banner__text strong {
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--label);
-}
-
-.resume-banner__text span {
-  font-size: 0.85rem;
-  color: var(--label-2);
-}
-
 .bento-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1030,7 +992,7 @@ button, input, select, textarea {
 }
 
 .resume-domains {
-  margin-bottom: 20px;
+  margin: 20px 0;
 }
 
 .surface-card__icon {
@@ -2373,8 +2335,7 @@ button, input, select, textarea {
 /* ---------- Responsive (Layout-driven breakpoints) ---------- */
 @media (max-width: 960px) {
   .nav,
-  .topbar__cta,
-  .topbar__resume {
+  .topbar__cta {
     display: none;
   }
 
@@ -2391,11 +2352,6 @@ button, input, select, textarea {
   .plugin-showcase,
   .contact-grid {
     grid-template-columns: 1fr;
-  }
-
-  .resume-banner {
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .grouped-row {
