@@ -558,8 +558,8 @@ button, input, select, textarea {
 /* ---------- Scroll Reveal & Entrance ---------- */
 .js-motion .hero-enter {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
-  animation: heroRise 0.78s var(--ease-reveal) var(--delay, 0ms) forwards;
+  transform: translate3d(0, 12px, 0);
+  animation: heroRise 0.38s var(--ease-reveal) var(--delay, 0ms) forwards;
 }
 
 @keyframes heroRise {
@@ -571,9 +571,9 @@ button, input, select, textarea {
 
 .js-motion .reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0) scale(0.988);
-  transition: opacity 0.68s var(--ease-reveal), transform 0.68s var(--ease-reveal);
-  transition-delay: calc(var(--stagger, 0) * 65ms);
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.36s var(--ease-reveal), transform 0.36s var(--ease-reveal);
+  transition-delay: calc(var(--stagger, 0) * 40ms);
   will-change: opacity, transform;
 }
 
@@ -682,10 +682,10 @@ button, input, select, textarea {
 
 .hero__title {
   margin: 0;
-  font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+  font-size: clamp(2.0rem, 3.85vw, 3.05rem);
   font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -0.032em;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
   color: var(--label);
 }
 
@@ -956,6 +956,7 @@ button, input, select, textarea {
   font-size: 1rem;
   line-height: 1.65;
   color: var(--label-2);
+  text-wrap: pretty;
 }
 
 /* ---------- Content Surfaces (Opaque + Specular Hover) ---------- */
@@ -1250,12 +1251,19 @@ button, input, select, textarea {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px;
+  gap: 0;
 }
 
 .work-card__role {
   font-weight: 600;
   color: var(--accent-text);
+}
+
+.work-card__style::before {
+  content: "·";
+  margin: 0 6px;
+  color: var(--label-2);
+  font-weight: 400;
 }
 
 .work-card__tags {
@@ -1328,6 +1336,8 @@ button, input, select, textarea {
 .waveform-scrubber {
   position: relative;
   flex: 1;
+  min-width: 0;
+  overflow: hidden;
   height: 44px;
   display: flex;
   align-items: center;
@@ -1352,7 +1362,7 @@ button, input, select, textarea {
 .waveform-bars i {
   display: block;
   flex: 1;
-  min-width: 2px;
+  min-width: 0;
   height: calc(var(--amp, 0.35) * 100%);
   border-radius: 99px;
   background: var(--fill-buf);
@@ -1614,6 +1624,7 @@ button, input, select, textarea {
 
 .rec-card__title {
   margin: 0 0 8px;
+  min-height: calc(1.4em * 2);
   font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.4;
@@ -1625,6 +1636,7 @@ button, input, select, textarea {
   font-size: 0.92rem;
   line-height: 1.6;
   color: var(--label-2);
+  text-wrap: pretty;
 }
 
 .rec-card__foot {
@@ -1632,10 +1644,15 @@ button, input, select, textarea {
   padding-top: 12px;
   border-top: 0.5px solid var(--separator);
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px 12px;
+  gap: 10px;
+}
+
+.rec-card__foot .ext-link {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* ---------- 4. Projects (EQ560 Showcase + Live EQ Audition) ---------- */
@@ -1826,13 +1843,22 @@ button, input, select, textarea {
   font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--label-2);
+  text-wrap: pretty;
 }
 
 .plugin-showcase__dls {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin: 18px 0 16px;
+}
+
+.plugin-showcase__dls .btn {
+  width: 100%;
+  min-width: 0;
+  padding: 0 10px;
+  font-size: 0.85rem;
+  gap: 6px;
 }
 
 .disclosure {
@@ -1921,6 +1947,7 @@ button, input, select, textarea {
   font-size: 0.92rem;
   line-height: 1.65;
   color: var(--label-2);
+  text-wrap: pretty;
 }
 
 .credits-bento {
@@ -1952,6 +1979,7 @@ button, input, select, textarea {
   font-size: 0.9rem;
   line-height: 1.64;
   color: var(--label-2);
+  text-wrap: pretty;
 }
 
 .credit-tile__desc strong {
@@ -2100,6 +2128,7 @@ button, input, select, textarea {
   font-size: 0.9rem;
   line-height: 1.6;
   color: var(--label-2);
+  text-wrap: pretty;
 }
 
 .tier-card__list {
@@ -2236,7 +2265,7 @@ button, input, select, textarea {
 .price-unit {
   font-size: 0.8rem;
   color: var(--label-2);
-  margin-left: 2px;
+  margin-left: 4px;
 }
 
 .rate-footnote {
@@ -2435,6 +2464,15 @@ button, input, select, textarea {
   margin: 0;
 }
 
+.footer__legal {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 0.5px solid var(--separator);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--label-2);
+}
+
 /* ---------- Floating Liquid Glass Player Dock ---------- */
 .player-dock {
   position: fixed;
@@ -2463,7 +2501,7 @@ button, input, select, textarea {
 
 .player-dock__inner {
   display: grid;
-  grid-template-columns: minmax(165px, 1fr) minmax(240px, 1.5fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(240px, 1.45fr) auto;
   align-items: center;
   gap: 14px;
 }
@@ -2473,6 +2511,7 @@ button, input, select, textarea {
   align-items: center;
   gap: 12px;
   min-width: 0;
+  overflow: hidden;
 }
 
 .player-dock__cover-wrap {
@@ -2491,7 +2530,9 @@ button, input, select, textarea {
 }
 
 .player-dock__text {
+  flex: 1;
   min-width: 0;
+  overflow: hidden;
 }
 
 .player-dock__title-row {
@@ -2513,6 +2554,7 @@ button, input, select, textarea {
   align-items: center;
   gap: 6px;
   min-width: 0;
+  overflow: hidden;
 }
 
 .player-dock__sub {
@@ -2525,6 +2567,10 @@ button, input, select, textarea {
 
 .dock-eq-pill {
   flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   border: 0;
   padding: 2px 8px;
   border-radius: var(--radius-pill);
@@ -2646,6 +2692,22 @@ button, input, select, textarea {
   justify-content: center;
 }
 
+.modal__icon .icon-fallback {
+  display: none;
+}
+
+.modal.is-fallback .modal__icon {
+  color: var(--accent-text);
+}
+
+.modal.is-fallback .modal__icon .icon-ok {
+  display: none;
+}
+
+.modal.is-fallback .modal__icon .icon-fallback {
+  display: block;
+}
+
 .modal__title {
   margin: 0 0 6px;
   font-size: 1.375rem;
@@ -2722,7 +2784,8 @@ button, input, select, textarea {
   }
 
   .player-dock__inner {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
     row-gap: 10px;
   }
 
@@ -2733,6 +2796,10 @@ button, input, select, textarea {
 
   .player-dock__mute {
     display: none;
+  }
+
+  body.has-player {
+    padding-bottom: calc(164px + env(safe-area-inset-bottom));
   }
 }
 
@@ -2756,6 +2823,10 @@ button, input, select, textarea {
   .recording-grid,
   .form-row-2 {
     grid-template-columns: 1fr;
+  }
+
+  .rec-card__title {
+    min-height: 0;
   }
 
   .eq-presets {
@@ -2782,14 +2853,63 @@ button, input, select, textarea {
   }
 }
 
+@media (max-width: 560px) {
+  .player-dock {
+    width: calc(100vw - 16px);
+    padding: 10px 12px;
+  }
+
+  .player-dock__sub-row:has(.dock-eq-pill:not([hidden])) .player-dock__sub {
+    display: none;
+  }
+
+  .player-dock__right .segmented--compact .segmented__btn {
+    padding: 0 9px;
+    font-size: 0.78rem;
+  }
+}
+
 @media (max-width: 480px) {
+  .work-card {
+    padding: 15px;
+    gap: 14px;
+  }
+
   .work-card__art {
     width: 104px;
     height: 76px;
   }
 
-  .lufs-mini {
+  .work-card__meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .work-card__style::before {
+    content: none;
+  }
+
+  .inline-player__bar {
+    gap: 8px;
+  }
+
+  .waveform-bars {
+    gap: 1.5px;
+  }
+
+  .waveform-bars i:nth-child(2n) {
     display: none;
+  }
+
+  .plugin-showcase__dls {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .rec-card__foot {
+    flex-wrap: wrap;
   }
 }
 
