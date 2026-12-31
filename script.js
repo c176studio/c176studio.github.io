@@ -171,9 +171,16 @@
           revealObserver.unobserve(entry.target);
         });
       },
-      { rootMargin: '0px 0px -54px 0px', threshold: 0.06 }
+      { rootMargin: '0px 0px 48px 0px', threshold: 0.01 }
     );
-    revealEls.forEach((el) => revealObserver.observe(el));
+    const vh = window.innerHeight || 800;
+    revealEls.forEach((el) => {
+      if (el.getBoundingClientRect().top < vh + 48) {
+        el.classList.add('is-revealed');
+      } else {
+        revealObserver.observe(el);
+      }
+    });
   } else {
     revealEls.forEach((el) => el.classList.add('is-revealed'));
   }
@@ -296,6 +303,7 @@
   const EQ_PRESETS = {
     bypass: {
       label: '直通 Bypass',
+      shortLabel: 'Bypass',
       hint: '当前为原始混音直通，无额外滤波',
       hpf: 10,
       lowFreq: 65,
@@ -309,6 +317,7 @@
     },
     pultec: {
       label: 'Pultec 低频',
+      shortLabel: 'Pultec',
       hint: '模拟 65Hz 低频厚实提升 + 280Hz 浑浊微切',
       hpf: 25,
       lowFreq: 65,
@@ -322,6 +331,7 @@
     },
     vocal: {
       label: '8kHz 空气感',
+      shortLabel: '8kHz 空气',
       hint: '75Hz 低切 + 3.2kHz 存在感 + 8.5kHz 高频空气搁架',
       hpf: 75,
       lowFreq: 120,
@@ -335,6 +345,7 @@
     },
     master: {
       label: '总线清晰度',
+      shortLabel: '总线清晰',
       hint: '32Hz 洁净低切 + 340Hz 减淤 + 9.5kHz 细腻延展',
       hpf: 32,
       lowFreq: 75,
@@ -511,7 +522,7 @@
         dockEqBadge.hidden = true;
       } else {
         dockEqBadge.hidden = false;
-        dockEqBadge.textContent = `EQ560: ${p.label} ×`;
+        dockEqBadge.textContent = `EQ · ${p.shortLabel || p.label} ×`;
       }
     }
 
@@ -1302,10 +1313,13 @@
     });
   });
 
-  /* ---------- 8. Contact Form Submit ---------- */
+  /* ---------- 8. Contact Form Submit (Real Async Delivery + Honest Fallback) ---------- */
   const form = document.getElementById('contactForm');
+  const formSubmitBtn = document.getElementById('formSubmitBtn');
   const contactModal = document.getElementById('contactModal');
   const contactClose = document.getElementById('contactClose');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalSub = document.getElementById('modalSub');
 
   function openContactModal() {
     if (!contactModal) return;
@@ -1322,9 +1336,16 @@
     document.body.style.overflow = '';
   }
 
-  form?.addEventListener('submit', (e) => {
+  form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    openContactModal();
+    if (formSubmitBtn) {
+      formSubmitBtn.disabled = true;
+      formSubmitBtn.textContent = '正在发送…';
+    }
+
+    let delivered = false;
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 8500);
 
     try {
       const data = Object.fromEntries(new FormData(form).entries());
@@ -1338,14 +1359,39 @@
       fd.append('type', typeLabel);
       fd.append('meta', data.deadline || '');
       fd.append('message', data.msg || '');
-      fetch('https://formsubmit.co/ajax/914228146@qq.com', {
+
+      const res = await fetch('https://formsubmit.co/ajax/914228146@qq.com', {
         method: 'POST',
         headers: { Accept: 'application/json' },
         body: fd,
-      }).catch(() => {});
-    } catch (_) {}
+        signal: controller.signal,
+      });
+      const resJson = await res.json().catch(() => ({}));
+      delivered = Boolean(res.ok && (resJson.success === true || resJson.success === 'true'));
+    } catch (_) {
+      delivered = false;
+    } finally {
+      clearTimeout(timeoutId);
+      if (formSubmitBtn) {
+        formSubmitBtn.disabled = false;
+        formSubmitBtn.textContent = '发送合作咨询';
+      }
+    }
 
-    form.reset();
+    if (delivered) {
+      contactModal?.classList.remove('is-fallback');
+      if (modalTitle) modalTitle.textContent = '咨询已发送至邮箱';
+      if (modalSub) modalSub.textContent = '你也可以扫码添加微信，沟通项目细节与互传文件会更快。';
+      form.reset();
+    } else {
+      contactModal?.classList.add('is-fallback');
+      if (modalTitle) modalTitle.textContent = '请直接通过微信或邮箱联系';
+      if (modalSub) {
+        modalSub.textContent = '在线邮件通道当前未能直达（已为你保留填写内容），请直接扫码加微信或复制邮箱联系，确保第一时间收到。';
+      }
+    }
+
+    openContactModal();
   });
 
   contactClose?.addEventListener('click', closeContactModal);
