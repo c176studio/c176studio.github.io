@@ -7,7 +7,7 @@
   <meta name="keywords" content="c176 studio,秦康民,混音,母带,录音,声音设计,Pro Tools,REAPER,Wwise,Dolby Atmos,JUCE,EQ560" />
   <title>c176 studio · 秦康民 — 混音母带、录音制作与声音设计</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
-  <link rel="stylesheet" href="styles.css?v=20261231v7" />
+  <link rel="stylesheet" href="styles.css?v=20261231v8" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文内容</a>
@@ -15,7 +15,7 @@
   <!-- ============ 顶部导航（Liquid Glass 功能层 + 滑动胶囊指示器） ============ -->
   <header class="topbar glass" id="topbar">
     <div class="topbar__inner">
-      <a href="#home" class="brand" aria-label="c176 studio · 秦康民 首页">
+      <a href="#works" class="brand" aria-label="c176 studio · 秦康民 首页">
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="4" y1="10" x2="4" y2="14" />
@@ -72,166 +72,16 @@
   </header>
 
   <main id="main">
-    <!-- ============ 1. HERO 非对称声学首屏 + 即点即播试听台 ============ -->
-    <section id="home" class="hero">
-      <div class="hero__stage" aria-hidden="true">
-        <div class="hero__aura"></div>
-        <canvas class="hero__canvas" id="heroCanvas"></canvas>
-        <div class="hero__fade-bottom"></div>
-      </div>
-
-      <div class="container hero__grid" id="heroParallax">
-        <div class="hero__copy">
-          <div class="status-pill hero-enter" style="--delay: 0ms">
-            <span class="status-pill__dot" aria-hidden="true"></span>
-            <span>混音母带 · 录音制作 · 声音设计</span>
-          </div>
-
-          <h1 class="hero__title hero-enter" style="--delay: 40ms">
-            <span class="hero__headline-gradient">保留人声与器乐动态，<br class="br-desktop" />交付播出与发行级作品。</span>
-          </h1>
-
-          <p class="hero__lead hero-enter" style="--delay: 80ms">
-            我是秦康民，专注于音乐分轨混音与母带处理、纪录片棚内录音及交互声音设计。参与央视新闻《向百年》（B 站 55.6 万+ 播放）与湖南卫视纪录片声音录制，获五湖乐队发行专辑《WuHu》正式署名。
-          </p>
-
-          <div class="hero__actions hero-enter" style="--delay: 120ms">
-            <button type="button" class="btn btn--prominent" id="heroPlayBtn" data-action="hero-play">
-              <svg class="icon-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
-              <svg class="icon-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1"/><rect x="13.5" y="5.5" width="4" height="13" rx="1"/></svg>
-              <span id="heroPlayLabel">试听精选代表作</span>
-            </button>
-            <a href="#contact" class="btn btn--tinted">
-              <span>项目合作</span>
-            </a>
-          </div>
-
-          <dl class="hero__highlights hero-enter" style="--delay: 150ms" aria-label="核心署名与专业背书">
-            <div class="spec-item">
-              <dt>播出与商业</dt>
-              <dd>央视新闻《向百年》55.6 万+ 播放 · 湖南卫视纪录片</dd>
-            </div>
-            <div class="spec-item">
-              <dt>发行与奖项</dt>
-              <dd>《WuHu》专辑正式署名 · SMP 混音赛全国第 7 名</dd>
-            </div>
-            <div class="spec-item">
-              <dt>音频技术</dt>
-              <dd>自研插件 EQ560 (C++/JUCE) · Dante L2 · Wwise 101</dd>
-            </div>
-          </dl>
-        </div>
-
-        <!-- 右侧：首屏精选母带快速试听台（零滚动即点即播） -->
-        <aside class="hero-console surface-card spotlight-card hero-enter" style="--delay: 80ms" aria-label="代表作品快速试听台">
-          <div class="hero-console__head">
-            <div>
-              <p class="hero-console__eyebrow">即点即播</p>
-              <h2 class="hero-console__title">精选代表作试听</h2>
-            </div>
-            <span class="badge-subtle">30s 高潮秒开</span>
-          </div>
-
-          <div class="console-list">
-            <button type="button" class="console-track" data-track-target="pop-guide">
-              <span class="console-track__thumb">
-                <picture>
-                  <source srcset="assets/pop-guide-cover.webp" type="image/webp" />
-                  <img src="assets/pop-guide-cover.png" alt="" />
-                </picture>
-              </span>
-              <span class="console-track__info">
-                <span class="console-track__name">孤独生活指南</span>
-                <span class="console-track__meta">华语流行 · 人声制作与混音</span>
-              </span>
-              <span class="console-track__right">
-                <span class="console-track__state" aria-hidden="true">
-                  <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
-                  <span class="eq-bars"><i></i><i></i><i></i><i></i></span>
-                </span>
-              </span>
-            </button>
-
-            <button type="button" class="console-track" data-track-target="xiadengma">
-              <span class="console-track__thumb">
-                <picture>
-                  <source srcset="assets/xiadengma-cover.webp" type="image/webp" />
-                  <img src="assets/xiadengma-cover.png" alt="" />
-                </picture>
-              </span>
-              <span class="console-track__info">
-                <span class="console-track__name">下等马</span>
-                <span class="console-track__meta">华语流行 · 分轨混音与母带</span>
-              </span>
-              <span class="console-track__right">
-                <span class="console-track__state" aria-hidden="true">
-                  <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
-                  <span class="eq-bars"><i></i><i></i><i></i><i></i></span>
-                </span>
-              </span>
-            </button>
-
-            <button type="button" class="console-track" data-track-target="koishii">
-              <span class="console-track__thumb">
-                <picture>
-                  <source srcset="assets/koishii-cover.webp" type="image/webp" />
-                  <img src="assets/koishii-cover.png" alt="" />
-                </picture>
-              </span>
-              <span class="console-track__info">
-                <span class="console-track__name">Koishii</span>
-                <span class="console-track__meta">电子流行 · 分轨混音与母带</span>
-              </span>
-              <span class="console-track__right">
-                <span class="console-track__state" aria-hidden="true">
-                  <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
-                  <span class="eq-bars"><i></i><i></i><i></i><i></i></span>
-                </span>
-              </span>
-            </button>
-
-            <button type="button" class="console-track" data-track-target="lese">
-              <span class="console-track__thumb">
-                <picture>
-                  <source srcset="assets/lese-cover.webp" type="image/webp" />
-                  <img src="assets/lese-cover.jpg" alt="" />
-                </picture>
-              </span>
-              <span class="console-track__info">
-                <span class="console-track__name">爱又是什么乐色</span>
-                <span class="console-track__meta">流行摇滚 · 五湖乐队 · 已发行</span>
-              </span>
-              <span class="console-track__right">
-                <span class="console-track__state" aria-hidden="true">
-                  <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M8 5.5v13l10.5-6.5L8 5.5z"/></svg>
-                  <span class="eq-bars"><i></i><i></i><i></i><i></i></span>
-                </span>
-              </span>
-            </button>
-          </div>
-
-          <div class="hero-console__foot">
-            <a href="#works" class="ext-link">
-              <span>查看真实波形与完整版试听</span>
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-            </a>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ============ 2. WORKS 混音与母带作品（声音优先 · 真实 56 段波形） ============ -->
-    <section id="works" class="section section--tinted">
+    <!-- ============ 1. WORKS 混音与母带作品（首屏直出 · 真实 56 段波形） ============ -->
+    <section id="works" class="section section--first">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="section-eyebrow">代表作品</p>
-          <h2 class="section-title">混音与母带作品</h2>
-          <p class="section-lead">默认预加载 30 秒高潮片段，点击即播；支持在真实声学波形上点击或拖拽定位，也可一键切换完整版。</p>
+        <div class="section-head">
+          <h1 class="section-title">混音作品</h1>
         </div>
 
         <div class="works-grid" id="worksGrid">
           <!-- 作品 01：孤独生活指南 -->
-          <article class="work-card spotlight-card reveal" style="--stagger: 0" data-cat="pop" data-id="pop-guide" data-title="孤独生活指南" data-artist="华语流行 · 人声混音" data-cover="assets/pop-guide-cover.webp" data-preview="assets/pop-guide_preview.mp3" data-full="assets/pop-guide.mp3" data-preview-dur="30.04" data-full-dur="218.14">
+          <article class="work-card spotlight-card reveal" style="--stagger: 0" data-cat="pop" data-id="pop-guide" data-title="孤独生活指南" data-artist="华语流行 · Vocal Production" data-cover="assets/pop-guide-cover.webp" data-preview="assets/pop-guide_preview.mp3" data-full="assets/pop-guide.mp3" data-preview-dur="30.04" data-full-dur="218.14">
             <div class="work-card__header">
               <div class="work-card__art">
                 <picture>
@@ -247,20 +97,20 @@
               </div>
               <div class="work-card__summary">
                 <div class="work-card__top">
-                  <h3 class="work-card__title">孤独生活指南</h3>
+                  <h2 class="work-card__title">孤独生活指南</h2>
                   <span class="media-pill--playing-inline" aria-hidden="true">
                     <span class="eq-bars"><i></i><i></i><i></i><i></i></span>
                     <span>播放中</span>
                   </span>
                 </div>
                 <p class="work-card__meta">
-                  <span class="work-card__role">人声制作与混音</span>
+                  <span class="work-card__role">Vocal Production</span>
                   <span class="work-card__style">华语流行</span>
                 </p>
                 <div class="work-card__tags">
-                  <span>人声精修</span>
-                  <span>空间混响</span>
-                  <span>总线压缩</span>
+                  <span>Lead Vox</span>
+                  <span>Reverb Tail</span>
+                  <span>Bus Comp</span>
                 </div>
               </div>
             </div>
@@ -285,7 +135,7 @@
           </article>
 
           <!-- 作品 02：下等马 -->
-          <article class="work-card spotlight-card reveal" style="--stagger: 1" data-cat="pop" data-id="xiadengma" data-title="下等马" data-artist="华语流行 · 混音母带" data-cover="assets/xiadengma-cover.webp" data-preview="assets/xiadengma_preview.mp3" data-full="assets/xiadengma.mp3" data-preview-dur="30.04" data-full-dur="189.07">
+          <article class="work-card spotlight-card reveal" style="--stagger: 1" data-cat="pop" data-id="xiadengma" data-title="下等马" data-artist="华语流行 · Mixing &amp; Mastering" data-cover="assets/xiadengma-cover.webp" data-preview="assets/xiadengma_preview.mp3" data-full="assets/xiadengma.mp3" data-preview-dur="30.04" data-full-dur="189.07">
             <div class="work-card__header">
               <div class="work-card__art">
                 <picture>
@@ -301,20 +151,20 @@
               </div>
               <div class="work-card__summary">
                 <div class="work-card__top">
-                  <h3 class="work-card__title">下等马</h3>
+                  <h2 class="work-card__title">下等马</h2>
                   <span class="media-pill--playing-inline" aria-hidden="true">
                     <span class="eq-bars"><i></i><i></i><i></i><i></i></span>
                     <span>播放中</span>
                   </span>
                 </div>
                 <p class="work-card__meta">
-                  <span class="work-card__role">分轨混音 · 母带</span>
+                  <span class="work-card__role">Mixing &amp; Mastering</span>
                   <span class="work-card__style">华语流行</span>
                 </p>
                 <div class="work-card__tags">
-                  <span>人声修音</span>
-                  <span>鼓组总线</span>
-                  <span>动态侧链</span>
+                  <span>Vocal Tune</span>
+                  <span>Drum Bus</span>
+                  <span>Sidechain</span>
                 </div>
               </div>
             </div>
@@ -339,7 +189,7 @@
           </article>
 
           <!-- 作品 03：Koishii -->
-          <article class="work-card spotlight-card reveal" style="--stagger: 2" data-cat="electronic pop" data-id="koishii" data-title="Koishii" data-artist="电子流行 · 混音母带" data-cover="assets/koishii-cover.webp" data-preview="assets/koishii_preview.mp3" data-full="assets/koishii.mp3" data-preview-dur="30.04" data-full-dur="129.58">
+          <article class="work-card spotlight-card reveal" style="--stagger: 2" data-cat="electronic pop" data-id="koishii" data-title="Koishii" data-artist="电子流行 · Mixing &amp; Mastering" data-cover="assets/koishii-cover.webp" data-preview="assets/koishii_preview.mp3" data-full="assets/koishii.mp3" data-preview-dur="30.04" data-full-dur="129.58">
             <div class="work-card__header">
               <div class="work-card__art">
                 <picture>
@@ -355,20 +205,20 @@
               </div>
               <div class="work-card__summary">
                 <div class="work-card__top">
-                  <h3 class="work-card__title">Koishii</h3>
+                  <h2 class="work-card__title">Koishii</h2>
                   <span class="media-pill--playing-inline" aria-hidden="true">
                     <span class="eq-bars"><i></i><i></i><i></i><i></i></span>
                     <span>播放中</span>
                   </span>
                 </div>
                 <p class="work-card__meta">
-                  <span class="work-card__role">分轨混音 · 母带</span>
+                  <span class="work-card__role">Mixing &amp; Mastering</span>
                   <span class="work-card__style">电子流行</span>
                 </p>
                 <div class="work-card__tags">
-                  <span>立体声宽</span>
-                  <span>侧链律动</span>
-                  <span>母带限制</span>
+                  <span>Stereo Width</span>
+                  <span>Sidechain</span>
+                  <span>Limiter</span>
                 </div>
               </div>
             </div>
@@ -393,7 +243,7 @@
           </article>
 
           <!-- 作品 04：爱又是什么乐色 -->
-          <article class="work-card spotlight-card reveal" style="--stagger: 3" data-cat="rock" data-id="lese" data-title="爱又是什么乐色" data-artist="流行摇滚 · 五湖乐队" data-cover="assets/lese-cover.webp" data-preview="assets/lese_preview.mp3" data-full="assets/lese.mp3" data-preview-dur="30.02" data-full-dur="223.03">
+          <article class="work-card spotlight-card reveal" style="--stagger: 3" data-cat="rock" data-id="lese" data-title="爱又是什么乐色" data-artist="摇滚 · 五湖乐队" data-cover="assets/lese-cover.webp" data-preview="assets/lese_preview.mp3" data-full="assets/lese.mp3" data-preview-dur="30.02" data-full-dur="223.03">
             <div class="work-card__header">
               <div class="work-card__art work-card__art--square-fit" style="--art-bg: url('assets/lese-cover.webp')">
                 <picture>
@@ -410,7 +260,7 @@
               <div class="work-card__summary">
                 <div class="work-card__top">
                   <div class="work-card__title-group">
-                    <h3 class="work-card__title">爱又是什么乐色</h3>
+                    <h2 class="work-card__title">爱又是什么乐色</h2>
                     <span class="badge-subtle">已发行</span>
                   </div>
                   <span class="media-pill--playing-inline" aria-hidden="true">
@@ -419,12 +269,12 @@
                   </span>
                 </div>
                 <p class="work-card__meta">
-                  <span class="work-card__role">专辑母带制作</span>
-                  <span class="work-card__style">流行摇滚 · 五湖乐队</span>
+                  <span class="work-card__role">Mastering</span>
+                  <span class="work-card__style">摇滚 · 五湖乐队</span>
                 </p>
                 <div class="work-card__tags">
-                  <span>流媒体母带</span>
-                  <span>动态均衡</span>
+                  <span>Mastering</span>
+                  <span>Loudness</span>
                   <span translate="no">-11.9 LUFS</span>
                 </div>
               </div>
@@ -456,11 +306,10 @@
       </div>
     </section>
 
-    <!-- ============ 3. RECORDING 录音（双列横排 · 严格保留“录音”二字标题） ============ -->
-    <section id="recording" class="section">
+    <!-- ============ 2. RECORDING 录音（双列横排 · 严格保留“录音”二字标题） ============ -->
+    <section id="recording" class="section section--tinted">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="section-eyebrow">棚内实录</p>
+        <div class="section-head">
           <h2 class="section-title">录音</h2>
         </div>
 
@@ -538,13 +387,11 @@
       </div>
     </section>
 
-    <!-- ============ 4. PROJECTS 自研插件（EQ560 + Web Audio 实时 EQ 滤波试听） ============ -->
-    <section id="projects" class="section section--tinted">
+    <!-- ============ 3. PROJECTS 自研插件（EQ560 + Web Audio 实时 EQ 滤波试听） ============ -->
+    <section id="projects" class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="section-eyebrow">音频软件研发</p>
+        <div class="section-head">
           <h2 class="section-title">自研插件</h2>
-          <p class="section-lead">基于 C++ / JUCE 独立研发的桌面端音频处理插件，支持在网页中实时试听滤波塑形并免费下载跨平台安装包。</p>
         </div>
 
         <article class="plugin-showcase spotlight-card reveal">
@@ -642,14 +489,13 @@
       </div>
     </section>
 
-    <!-- ============ 5. ABOUT 关于与创作背景（去简历化 Apple Bento） ============ -->
-    <section id="about" class="section">
+    <!-- ============ 4. ABOUT 关于（去简历化 Apple Bento） ============ -->
+    <section id="about" class="section section--tinted">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="section-eyebrow">创作背景</p>
-          <h2 class="section-title">关于与创作背景</h2>
+        <div class="section-head">
+          <h2 class="section-title">关于</h2>
           <p class="section-lead">
-            独立音频制作与声音创作，天津传媒学院录音艺术专业科班背景。专注于音乐分轨混音与母带处理、播出级纪录片与商业配音棚内录制，以及空间与交互音频的工程落地。
+            独立音频制作，天津传媒学院录音艺术专业科班背景。日常承接音乐分轨混音与母带、纪录片与商业配音棚内录制，以及游戏交互音频整合。
           </p>
         </div>
 
@@ -703,35 +549,31 @@
 
         <!-- 四宫格专业背书（去简历腔） -->
         <div class="credits-bento">
-          <article class="surface-card spotlight-card credit-tile reveal" style="--stagger: 0">
-            <p class="credit-tile__eyebrow">播出与商业制作</p>
-            <h3 class="credit-tile__title">播出级媒体与商业制作</h3>
+          <article class="surface-card spotlight-card credit-tile">
+            <h3 class="credit-tile__title">纪录片与商业录音</h3>
             <p class="credit-tile__desc">
-              参与央视新闻微视频《向百年》（B 站 <span class="metric-num">55.6 万</span>+ 播放）、湖南卫视与芒果 TV 大型纪录片《云兴雷奋一百年》及华润置业等品牌广告棚内录音与声音后期。
+              参与央视新闻微视频《向百年》（B 站 <span class="metric-num">55.6 万</span>+ 播放）、湖南卫视与芒果 TV 纪录片《云兴雷奋一百年》及华润置业等品牌广告棚内录音与后期。
             </p>
           </article>
 
-          <article class="surface-card spotlight-card credit-tile reveal" style="--stagger: 1">
-            <p class="credit-tile__eyebrow">发行专辑署名</p>
-            <h3 class="credit-tile__title">全长发行专辑正式署名</h3>
+          <article class="surface-card spotlight-card credit-tile">
+            <h3 class="credit-tile__title">发行专辑署名</h3>
             <p class="credit-tile__desc">
-              参与五湖乐队 6 首流行摇滚专辑《WuHu》棚内录音、分轨混音与母带制作，获专辑正式署名，代表曲目已上线主流流媒体平台。
+              参与五湖乐队 6 首流行摇滚专辑《WuHu》棚内录音、分轨混音与母带制作，获专辑正式署名，曲目已上线主流流媒体平台。
             </p>
           </article>
 
-          <article class="surface-card spotlight-card credit-tile reveal" style="--stagger: 2">
-            <p class="credit-tile__eyebrow">专业赛事荣誉</p>
-            <h3 class="credit-tile__title">国家级专业音频赛事荣誉</h3>
+          <article class="surface-card spotlight-card credit-tile">
+            <h3 class="credit-tile__title">专业赛事</h3>
             <p class="credit-tile__desc">
               SMP 耳机混音大赛全国第 <span class="metric-num">7</span> 名；中国录音师协会“声音设计与作品创新技能大赛”（原全国混音大赛）全国 <span class="metric-num">50 强</span>。
             </p>
           </article>
 
-          <article class="surface-card spotlight-card credit-tile reveal" style="--stagger: 3">
-            <p class="credit-tile__eyebrow">官方认证与棚内实践</p>
-            <h3 class="credit-tile__title">官方认证与棚内实录沉淀</h3>
+          <article class="surface-card spotlight-card credit-tile">
+            <h3 class="credit-tile__title">行业认证与棚内经验</h3>
             <p class="credit-tile__desc">
-              持 <strong>Dante Level 2</strong> 数字音频网络二级官方认证与 <strong>Wwise 101</strong> 官方核心认证；持续两年以上专业录音棚话筒选型摆位、前置增益架构与多轨实录实践。
+              持 <strong>Dante Level 2</strong> 数字音频网络二级认证与 <strong>Wwise 101</strong> 官方认证；熟悉录音棚话筒选型摆位、话放增益与多轨同期实录流程。
             </p>
           </article>
         </div>
@@ -776,13 +618,11 @@
       </div>
     </section>
 
-    <!-- ============ 6. SERVICES 服务与报价（3 大主推方案卡 + 渐进式展开全部 9 项） ============ -->
-    <section id="services" class="section section--tinted">
+    <!-- ============ 5. SERVICES 服务与报价（3 大主推方案卡 + 渐进式展开全部 9 项） ============ -->
+    <section id="services" class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="section-eyebrow">合作方案</p>
+        <div class="section-head">
           <h2 class="section-title">服务与报价</h2>
-          <p class="section-lead">透明起步计价，从单曲混音母带到影视录音与交互音频项目均可独立承接。</p>
         </div>
 
         <div class="tier-grid">
@@ -938,13 +778,12 @@
       </div>
     </section>
 
-    <!-- ============ 7. CONTACT 项目咨询与合作 ============ -->
-    <section id="contact" class="section">
+    <!-- ============ 6. CONTACT 项目咨询与合作 ============ -->
+    <section id="contact" class="section section--tinted">
       <div class="container">
-        <div class="section-head reveal">
-          <p class="section-eyebrow">项目沟通</p>
-          <h2 class="section-title">项目咨询与合作</h2>
-          <p class="section-lead">欢迎混音母带、录音制作与声音设计合作咨询，扫码添加微信或发送邮件联系，通常 12 小时内回复。</p>
+        <div class="section-head">
+          <h2 class="section-title">联系</h2>
+          <p class="section-lead">扫码添加微信或发送邮件联系，通常 12 小时内回复。</p>
         </div>
 
         <div class="contact-grid">
@@ -1146,6 +985,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261231v7"></script>
+  <script src="script.js?v=20261231v8"></script>
 </body>
 </html>
