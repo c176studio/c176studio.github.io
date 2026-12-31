@@ -450,6 +450,10 @@ button, input, select, textarea {
   background: var(--fill);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 .btn--block {
   width: 100%;
   border-radius: var(--radius-md);
@@ -555,31 +559,11 @@ button, input, select, textarea {
   border-top-color: #ffffff;
 }
 
-/* ---------- Scroll Reveal & Entrance ---------- */
-.js-motion .hero-enter {
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
-  animation: heroRise 0.38s var(--ease-reveal) var(--delay, 0ms) forwards;
-}
-
-@keyframes heroRise {
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-.js-motion .reveal {
-  opacity: 0;
-  transform: translate3d(0, 12px, 0);
-  transition: opacity 0.36s var(--ease-reveal), transform 0.36s var(--ease-reveal);
-  transition-delay: calc(var(--stagger, 0) * 40ms);
-  will-change: opacity, transform;
-}
-
-.js-motion .reveal.is-revealed {
+/* ---------- Instant Content Presentation (No Opacity-0 Delay) ---------- */
+.hero-enter,
+.reveal {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
 }
 
 /* ---------- 1. Hero Asymmetric Stage + Quick Audition Console ---------- */
@@ -2464,6 +2448,13 @@ button, input, select, textarea {
   margin: 0;
 }
 
+.footer__copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
 .footer__legal {
   margin: 12px 0 0;
   padding-top: 12px;
@@ -2471,6 +2462,7 @@ button, input, select, textarea {
   font-size: 0.75rem;
   line-height: 1.6;
   color: var(--label-2);
+  text-wrap: pretty;
 }
 
 /* ---------- Floating Liquid Glass Player Dock ---------- */
@@ -2501,7 +2493,7 @@ button, input, select, textarea {
 
 .player-dock__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(240px, 1.45fr) auto;
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 1.3fr) auto;
   align-items: center;
   gap: 14px;
 }
@@ -2721,6 +2713,11 @@ button, input, select, textarea {
   color: var(--label-2);
 }
 
+.modal__copy-inquiry {
+  margin: -6px 0 16px;
+  font-size: 0.85rem;
+}
+
 .modal__channels {
   display: flex;
   align-items: center;
@@ -2854,6 +2851,16 @@ button, input, select, textarea {
 }
 
 @media (max-width: 560px) {
+  .footer__copy {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .footer__sep {
+    display: none;
+  }
+
   .player-dock {
     width: calc(100vw - 16px);
     padding: 10px 12px;
@@ -2920,11 +2927,6 @@ button, input, select, textarea {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-  .js-motion .hero-enter,
-  .js-motion .reveal {
-    opacity: 1 !important;
-    transform: none !important;
   }
 }
 
