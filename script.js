@@ -160,60 +160,7 @@
   );
   updateScrollEffects();
 
-  /* ---------- 2. Scroll Reveals & Metric Count-Up ---------- */
-  const revealEls = document.querySelectorAll('.reveal');
-  if (!prefersReducedMotion && 'IntersectionObserver' in window && revealEls.length) {
-    const revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('is-revealed');
-          revealObserver.unobserve(entry.target);
-        });
-      },
-      { rootMargin: '0px 0px 48px 0px', threshold: 0.01 }
-    );
-    const vh = window.innerHeight || 800;
-    revealEls.forEach((el) => {
-      if (el.getBoundingClientRect().top < vh + 48) {
-        el.classList.add('is-revealed');
-      } else {
-        revealObserver.observe(el);
-      }
-    });
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-revealed'));
-  }
-
-  const metricEls = document.querySelectorAll('.metric-num[data-count-to]');
-  if (!prefersReducedMotion && 'IntersectionObserver' in window && metricEls.length) {
-    const metricObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          metricObserver.unobserve(el);
-          const target = parseFloat(el.dataset.countTo || '0');
-          const decimals = parseInt(el.dataset.decimals || '0', 10);
-          const suffix = el.dataset.suffix || '';
-          const duration = 680;
-          const start = performance.now();
-
-          function step(now) {
-            const t = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - t, 3);
-            const val = target * eased;
-            el.textContent = (decimals > 0 ? val.toFixed(decimals) : Math.round(val).toString()) + suffix;
-            if (t < 1) requestAnimationFrame(step);
-            else el.textContent = (decimals > 0 ? target.toFixed(decimals) : Math.round(target).toString()) + suffix;
-          }
-          requestAnimationFrame(step);
-        });
-      },
-      { threshold: 0.35 }
-    );
-    metricEls.forEach((el) => metricObserver.observe(el));
-  }
+  /* ---------- 2. Instant Presentation (No Opacity-0 Reveal / Metric Count-Up) ---------- */
 
   /* ---------- 3. Anodized Card Sheen & EQ560 3D Tilt ---------- */
   const finePointer = Boolean(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
@@ -821,10 +768,9 @@
       if (loadError) {
         dockSub.textContent = '加载失败，请点击播放重试';
       } else if (isLoading) {
-        dockSub.textContent = `缓冲中… · ${activeMode === 'full' ? '完整版' : '30s 预览'}`;
+        dockSub.textContent = '缓冲中…';
       } else {
-        const modeText = activeMode === 'full' ? '完整版' : '30s 预览';
-        dockSub.textContent = `${modeText} · ${activeCard.dataset.artist || ''}`;
+        dockSub.textContent = activeCard.dataset.artist || '';
       }
     }
     updateMediaSession();
@@ -1320,6 +1266,18 @@
   const contactClose = document.getElementById('contactClose');
   const modalTitle = document.getElementById('modalTitle');
   const modalSub = document.getElementById('modalSub');
+  const copyInquiryBtn = document.getElementById('copyInquiryBtn');
+  let lastInquirySummary = '';
+
+  copyInquiryBtn?.addEventListener('click', async () => {
+    if (!lastInquirySummary) return;
+    try {
+      await navigator.clipboard.writeText(lastInquirySummary);
+      copyInquiryBtn.textContent = '已复制需求内容，可直接粘贴发送';
+    } catch (_) {
+      copyInquiryBtn.textContent = '请手动复制上方已保留的表单内容';
+    }
+  });
 
   function openContactModal() {
     if (!contactModal) return;
@@ -1343,13 +1301,23 @@
       formSubmitBtn.textContent = '正在发送…';
     }
 
+    const data = Object.fromEntries(new FormData(form).entries());
+    const typeLabel = data.type || '网站留言';
+    lastInquirySummary = [
+      `称呼：${data.name || ''}`,
+      `联系方式：${data.contact || ''}`,
+      `合作类型：${typeLabel}`,
+      data.deadline ? `项目周期：${data.deadline}` : '',
+      data.msg ? `需求说明：${data.msg}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+
     let delivered = false;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), 8500);
 
     try {
-      const data = Object.fromEntries(new FormData(form).entries());
-      const typeLabel = data.type || '网站留言';
       const fd = new FormData();
       fd.append('_subject', `c176 studio · 秦康民 | 项目合作咨询 (${typeLabel})`);
       fd.append('_template', 'table');
@@ -1382,12 +1350,17 @@
       contactModal?.classList.remove('is-fallback');
       if (modalTitle) modalTitle.textContent = '咨询已发送至邮箱';
       if (modalSub) modalSub.textContent = '你也可以扫码添加微信，沟通项目细节与互传文件会更快。';
+      if (copyInquiryBtn) copyInquiryBtn.hidden = true;
       form.reset();
     } else {
       contactModal?.classList.add('is-fallback');
       if (modalTitle) modalTitle.textContent = '请直接通过微信或邮箱联系';
       if (modalSub) {
-        modalSub.textContent = '在线邮件通道当前未能直达（已为你保留填写内容），请直接扫码加微信或复制邮箱联系，确保第一时间收到。';
+        modalSub.textContent = '在线邮件通道当前未能直达（已为你保留填写内容），可一键复制需求后直接加微信或发邮件联系。';
+      }
+      if (copyInquiryBtn) {
+        copyInquiryBtn.hidden = false;
+        copyInquiryBtn.textContent = '复制已填需求（方便粘贴至微信/邮件）';
       }
     }
 
