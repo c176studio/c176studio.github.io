@@ -7,12 +7,7 @@
   <meta name="keywords" content="c176 studio,秦康民,混音,母带,录音,声音设计,Pro Tools,REAPER,Wwise,Dolby Atmos,JUCE,EQ560" />
   <title>c176 studio · 秦康民 — 混音母带、录音制作与声音设计</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
-  <script>
-    if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('js-motion');
-    }
-  </script>
-  <link rel="stylesheet" href="styles.css?v=20261231v6" />
+  <link rel="stylesheet" href="styles.css?v=20261231v7" />
 </head>
 <body>
   <a class="skip-link" href="#main">跳至正文内容</a>
@@ -670,7 +665,7 @@
             </div>
             <h3 class="surface-card__title">音乐混音与母带</h3>
             <p class="surface-card__desc">
-              流行、摇滚、电子、爵士与器乐作品的分轨混音及母带处理。审美偏向清晰克制，保留人声与乐器的自然动态与细节，服务于作品本身的表达。
+              流行、摇滚与电子风格作品的分轨混音及母带处理。审美偏向清晰克制，保留人声与乐器的自然动态与细节，服务于作品本身的表达。
             </p>
           </article>
 
@@ -712,7 +707,7 @@
             <p class="credit-tile__eyebrow">播出与商业制作</p>
             <h3 class="credit-tile__title">播出级媒体与商业制作</h3>
             <p class="credit-tile__desc">
-              参与央视新闻微视频《向百年》（B 站 <span class="metric-num" data-count-to="55.6" data-decimals="1" data-suffix=" 万">55.6 万</span>+ 播放）、湖南卫视与芒果 TV 大型纪录片《云兴雷奋一百年》及华润置业等品牌广告棚内录音与声音后期。
+              参与央视新闻微视频《向百年》（B 站 <span class="metric-num">55.6 万</span>+ 播放）、湖南卫视与芒果 TV 大型纪录片《云兴雷奋一百年》及华润置业等品牌广告棚内录音与声音后期。
             </p>
           </article>
 
@@ -728,7 +723,7 @@
             <p class="credit-tile__eyebrow">专业赛事荣誉</p>
             <h3 class="credit-tile__title">国家级专业音频赛事荣誉</h3>
             <p class="credit-tile__desc">
-              SMP 耳机混音大赛全国第 <span class="metric-num" data-count-to="7" data-decimals="0">7</span> 名；中国录音师协会“声音设计与作品创新技能大赛”（原全国混音大赛）全国 <span class="metric-num" data-count-to="50" data-decimals="0" data-suffix=" 强">50 强</span>。
+              SMP 耳机混音大赛全国第 <span class="metric-num">7</span> 名；中国录音师协会“声音设计与作品创新技能大赛”（原全国混音大赛）全国 <span class="metric-num">50 强</span>。
             </p>
           </article>
 
@@ -1044,7 +1039,11 @@
   <footer class="footer">
     <div class="container">
       <div class="footer__inner">
-        <p class="footer__copy">© 2026 c176 studio · 秦康民 · 混音母带、录音制作与声音设计</p>
+        <p class="footer__copy">
+          <span>© 2026 c176 studio · 秦康民</span>
+          <span class="footer__sep" aria-hidden="true">·</span>
+          <span>混音母带、录音制作与声音设计</span>
+        </p>
         <p class="footer__sub">914228146@qq.com · 支持全球远程协作</p>
       </div>
       <p class="footer__legal">部分展示曲目仅作音频制作技术交流，著作权归原权利人所有；如有权益疑问请通过上述邮箱联系处理。</p>
@@ -1064,7 +1063,7 @@
             <span class="eq-bars eq-bars--dock" id="dockEqBars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
           </div>
           <div class="player-dock__sub-row">
-            <span class="player-dock__sub" id="dockSub">30s 预览 · 流行</span>
+            <span class="player-dock__sub" id="dockSub">华语流行 · 人声混音</span>
             <button type="button" class="dock-eq-pill" id="dockEqBadge" hidden title="点击切回直通 Bypass">EQ560 ×</button>
           </div>
         </div>
@@ -1126,6 +1125,7 @@
       </div>
       <h3 class="modal__title" id="modalTitle">咨询已发送至邮箱</h3>
       <p class="modal__sub" id="modalSub">你也可以扫码添加微信，沟通项目细节与互传文件会更快。</p>
+      <button type="button" class="btn btn--tinted btn--block modal__copy-inquiry" id="copyInquiryBtn" hidden>复制已填需求（方便粘贴至微信/邮件）</button>
 
       <div class="modal__channels">
         <div class="modal__qr">
@@ -1146,6 +1146,6 @@
     </div>
   </div>
 
-  <script src="script.js?v=20261231v6"></script>
+  <script src="script.js?v=20261231v7"></script>
 </body>
 </html>
