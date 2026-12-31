@@ -38,7 +38,6 @@
   /* ---------- 1. Topbar Scroll Morph, Scroll Progress & Gliding Nav Pill ---------- */
   const topbar = document.getElementById('topbar');
   const scrollProgress = document.getElementById('scrollProgress');
-  const heroParallax = document.getElementById('heroParallax');
   const desktopNav = document.getElementById('desktopNav');
   const navIndicator = document.getElementById('navIndicator');
   const desktopNavLinks = Array.from(document.querySelectorAll('#desktopNav .nav__link'));
@@ -114,7 +113,7 @@
           moveNavIndicator(matchedDesktop);
         });
       },
-      { rootMargin: '-32% 0px -56% 0px' }
+      { rootMargin: '-15% 0px -65% 0px' }
     );
     sections.forEach((sec) => sectionObserver.observe(sec));
   }
@@ -132,19 +131,6 @@
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       const ratio = Math.min(1, Math.max(0, y / maxScroll));
       scrollProgress.style.transform = `scaleX(${ratio.toFixed(4)})`;
-    }
-
-    if (heroParallax && !prefersReducedMotion) {
-      if (y < 620) {
-        const p = Math.min(1, Math.max(0, y / 520));
-        const scale = 1 - p * 0.032;
-        const shiftY = -p * 20;
-        const opacity = 1 - p * 0.55;
-        heroParallax.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-        heroParallax.style.opacity = opacity.toFixed(3);
-      } else {
-        heroParallax.style.opacity = '0.45';
-      }
     }
   }
 
@@ -200,37 +186,12 @@
     }
   }
 
-  /* ---------- 4. Works Category Segmented Filter ---------- */
-  const filterBtns = document.querySelectorAll('#works .segmented__btn');
+  /* ---------- 4. Works Collection ---------- */
   const workCards = Array.from(document.querySelectorAll('.work-card'));
-  const consoleTracks = Array.from(document.querySelectorAll('.console-track'));
-  const heroPlayBtn = document.getElementById('heroPlayBtn');
-  const heroPlayLabel = document.getElementById('heroPlayLabel');
 
   function getVisibleCards() {
     return workCards.filter((c) => !c.classList.contains('is-hidden'));
   }
-
-  function findCardById(id) {
-    return workCards.find((c) => c.dataset.id === id) || null;
-  }
-
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.cat;
-      filterBtns.forEach((b) => {
-        const active = b === btn;
-        b.setAttribute('aria-pressed', String(active));
-        b.setAttribute('aria-selected', String(active));
-      });
-
-      workCards.forEach((card) => {
-        const cats = (card.dataset.cat || '').split(' ');
-        const show = cat === 'all' || cats.includes(cat);
-        card.classList.toggle('is-hidden', !show);
-      });
-    });
-  });
 
   /* ---------- 5. Audio Engine + Real 56-Bar Waveforms + Live EQ560 Filter Chain ---------- */
   const audio = new Audio();
@@ -622,13 +583,6 @@
     card.addEventListener('focusin', warm, { once: true });
   });
 
-  consoleTracks.forEach((btn) => {
-    const card = findCardById(btn.dataset.trackTarget);
-    if (card?.dataset.preview) {
-      btn.addEventListener('pointerenter', () => prefetchPreview(card.dataset.preview), { passive: true, once: true });
-    }
-  });
-
   function setTrackProgress(trackEl, playedPct, bufferedPct) {
     if (!trackEl) return;
     trackEl.style.setProperty('--progress', `${Math.max(0, Math.min(100, playedPct)).toFixed(2)}%`);
@@ -715,8 +669,6 @@
     applyBars(dockEqBars);
     if (activeCard) {
       applyBars(activeCard.querySelector('.eq-bars'));
-      const activeConsole = consoleTracks.find((b) => b.dataset.trackTarget === activeCard.dataset.id);
-      if (activeConsole) applyBars(activeConsole.querySelector('.eq-bars'));
     }
   }
 
@@ -744,17 +696,6 @@
         if (tm) tm.textContent = `0:00 / ${formatTime(getKnownDuration(card, 'preview'))}`;
       }
     });
-
-    consoleTracks.forEach((btn) => {
-      const isCurrent = Boolean(activeCard && btn.dataset.trackTarget === activeCard.dataset.id);
-      btn.classList.toggle('is-active', isCurrent);
-      btn.classList.toggle('is-playing', isCurrent && isPlayingNow);
-    });
-
-    if (heroPlayBtn && heroPlayLabel) {
-      heroPlayBtn.classList.toggle('is-playing', isPlayingNow);
-      heroPlayLabel.textContent = isPlayingNow ? `暂停 · ${activeCard.dataset.title}` : '试听精选代表作';
-    }
 
     if (dock) {
       dock.classList.toggle('is-playing', isPlayingNow);
@@ -946,18 +887,6 @@
     loadAndPlay(list[nextIdx], activeMode, true);
   }
 
-  heroPlayBtn?.addEventListener('click', () => {
-    const target = activeCard || workCards[0];
-    if (target) togglePlayForCard(target);
-  });
-
-  consoleTracks.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const card = findCardById(btn.dataset.trackTarget);
-      if (card) togglePlayForCard(card);
-    });
-  });
-
   workCards.forEach((card) => {
     card.querySelectorAll('[data-action="play"]').forEach((btn) => {
       btn.addEventListener('click', () => togglePlayForCard(card));
@@ -1105,141 +1034,6 @@
         if (Number.isFinite(audio.duration)) audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
       });
     } catch (_) {}
-  }
-
-  /* ---------- 6. Living Acoustic Wave Hero Canvas ---------- */
-  const heroSection = document.getElementById('home');
-  const heroCanvas = document.getElementById('heroCanvas');
-  if (heroCanvas && heroSection) {
-    const ctx = heroCanvas.getContext('2d');
-    let heroVisible = true;
-    let waveRaf = 0;
-    let cw = 0;
-    let ch = 0;
-    let pointerX = 0.5;
-    let pointerY = 0.5;
-    let smoothX = 0.5;
-    let smoothY = 0.5;
-    let phase = 0;
-
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const rect = heroSection.getBoundingClientRect();
-      cw = rect.width;
-      ch = rect.height;
-      heroCanvas.width = Math.max(1, Math.floor(cw * dpr));
-      heroCanvas.height = Math.max(1, Math.floor(ch * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function drawAcousticWaves(staticFrame = false) {
-      if (!ctx || !cw || !ch) return;
-      ctx.clearRect(0, 0, cw, ch);
-
-      const isDark = Boolean(darkSchemeQuery && darkSchemeQuery.matches);
-      smoothX += (pointerX - smoothX) * 0.05;
-      smoothY += (pointerY - smoothY) * 0.05;
-      if (!staticFrame) {
-        phase += 0.011 + audioEnergy * 0.024;
-      }
-
-      const centerY = ch * 0.5 + (smoothY - 0.5) * 18;
-      const waves = [
-        { amp: 24, freq: 0.0046, speed: 1.0, width: 1.5, alpha: isDark ? 0.28 : 0.16, color: isDark ? '10,132,255' : '0,113,227' },
-        { amp: 17, freq: 0.0068, speed: -0.78, width: 1.2, alpha: isDark ? 0.22 : 0.12, color: isDark ? '100,210,255' : '45,125,235' },
-        { amp: 32, freq: 0.0032, speed: 0.56, width: 1.1, alpha: isDark ? 0.16 : 0.09, color: isDark ? '94,92,230' : '88,86,214' },
-        { amp: 12, freq: 0.0092, speed: 1.35, width: 1.0, alpha: isDark ? 0.14 : 0.08, color: isDark ? '180,218,255' : '0,91,193' },
-      ];
-
-      const step = cw < 640 ? 10 : 8;
-      const boost = 1 + audioEnergy * 1.15;
-
-      waves.forEach((w, idx) => {
-        ctx.beginPath();
-        const grad = ctx.createLinearGradient(0, 0, cw, 0);
-        grad.addColorStop(0, `rgba(${w.color}, 0)`);
-        grad.addColorStop(0.22, `rgba(${w.color}, ${w.alpha})`);
-        grad.addColorStop(0.5, `rgba(${w.color}, ${(w.alpha * 1.25).toFixed(3)})`);
-        grad.addColorStop(0.78, `rgba(${w.color}, ${w.alpha})`);
-        grad.addColorStop(1, `rgba(${w.color}, 0)`);
-
-        ctx.strokeStyle = grad;
-        ctx.lineWidth = w.width;
-
-        for (let x = 0; x <= cw; x += step) {
-          const normX = x / cw;
-          const distCenter = (normX - 0.5) * 2;
-          const envelope = Math.exp(-distCenter * distCenter * 2.2);
-          const pointerPull = Math.exp(-Math.pow((normX - smoothX) * 3.5, 2)) * 8;
-          const y =
-            centerY +
-            Math.sin(x * w.freq + phase * w.speed + idx * 1.4) * (w.amp * boost + pointerPull) * envelope +
-            Math.sin(x * w.freq * 2.1 - phase * 0.65) * (w.amp * 0.28 * boost) * envelope;
-
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      });
-    }
-
-    function loopWave() {
-      if (!heroVisible || document.hidden || prefersReducedMotion) {
-        waveRaf = 0;
-        return;
-      }
-      drawAcousticWaves(false);
-      waveRaf = requestAnimationFrame(loopWave);
-    }
-
-    function startWave() {
-      if (prefersReducedMotion) {
-        drawAcousticWaves(true);
-        return;
-      }
-      if (!waveRaf && heroVisible && !document.hidden) {
-        waveRaf = requestAnimationFrame(loopWave);
-      }
-    }
-
-    resizeCanvas();
-    startWave();
-
-    window.addEventListener(
-      'resize',
-      () => {
-        resizeCanvas();
-        if (prefersReducedMotion) drawAcousticWaves(true);
-      },
-      { passive: true }
-    );
-
-    if (finePointer) {
-      heroSection.addEventListener(
-        'pointermove',
-        (e) => {
-          const rect = heroSection.getBoundingClientRect();
-          pointerX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-          pointerY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
-        },
-        { passive: true }
-      );
-    }
-
-    if ('IntersectionObserver' in window) {
-      const heroVisObs = new IntersectionObserver(
-        (entries) => {
-          heroVisible = entries.some((e) => e.isIntersecting);
-          if (heroVisible) startWave();
-        },
-        { threshold: 0.02 }
-      );
-      heroVisObs.observe(heroSection);
-    }
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && heroVisible) startWave();
-    });
   }
 
   /* ---------- 7. Service Tier Card -> Contact Form Pre-Selection ---------- */
